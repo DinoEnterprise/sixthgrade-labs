@@ -1,262 +1,311 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sixthgrade Labs | The Artist First Distribution</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;500;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <style>
-        :root {
-            --accent: #a855f7;
-            --accent-glow: rgba(168, 85, 247, 0.4);
-            --bg: #000000;
-            --surface: #0a0a0a;
-            --glass: rgba(255, 255, 255, 0.05);
-            --text-main: #ffffff;
-            --text-muted: #71717a;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sixthgrade Labs | Distribusi Musik untuk Artis Independen</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f4fc;--ink:#150a24;--muted:#625a72;--line:#ddd5ec;
+  --purple:#7c3aed;--purple-deep:#4c1d95;--purple-soft:#ebe2ff;--pink:#f472b6;--card:#ffffff;--on-purple:#ffffff;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0e0817;--ink:#f3eefb;--muted:#a79fba;--line:#2a2040;--purple:#a678f5;--purple-deep:#c4a5ff;--purple-soft:#241546;--card:#161024;--on-purple:#0e0817;color-scheme:dark}
+}
+:root[data-theme="dark"]{--paper:#0e0817;--ink:#f3eefb;--muted:#a79fba;--line:#2a2040;--purple:#a678f5;--purple-deep:#c4a5ff;--purple-soft:#241546;--card:#161024;--on-purple:#0e0817;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--purple);color:var(--on-purple)}
+.btn-ghost{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-font-smoothing: antialiased;
-        }
+/* Header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
+.brand{font-weight:800;font-size:1.35rem;text-decoration:none}
+.brand i{font-style:normal;color:var(--pink)}
+.head-act{display:flex;align-items:center;gap:10px}
+.head-act .btn{padding:10px 20px;font-size:.92rem}
+.burger{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            overflow-x: hidden;
-            line-height: 1.5;
-        }
+/* Menu overlay */
+.menu{position:fixed;inset:0;z-index:40;background:var(--purple-deep);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 100px) 24px calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s,visibility .25s}
+:root[data-theme="dark"] .menu,:root:not([data-theme="light"]) .menu{--x:0}
+@media (prefers-color-scheme:dark){.menu{background:#1c0f38;color:#f3eefb}}
+.menu.open{visibility:visible;opacity:1;transform:none}
+.menu nav{display:grid;gap:4px;max-width:1120px;width:100%;margin:0 auto}
+.menu nav a{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.2rem,8vw,4rem);letter-spacing:-.03em;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.menu nav a:hover{color:var(--pink)}
+.menu .foot{max-width:1120px;width:100%;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:12px 28px;opacity:.85;font-size:.98rem}
+.menu .foot a{text-decoration:none}
 
-        /* --- Global Elements --- */
-        .btn {
-            padding: 16px 32px;
-            border-radius: 14px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-decoration: none;
-            display: inline-block;
-            border: none;
-        }
+/* Hero */
+.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero h1{font-weight:800;font-size:clamp(2.8rem,7.5vw,5.8rem)}
+.hero h1 em{font-style:normal;background:var(--purple);color:var(--on-purple);padding:0 .12em;border-radius:.12em}
+.hero p.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:50ch;margin:26px 0 34px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
 
-        .btn-primary {
-            background: #fff;
-            color: #000;
-        }
+.roy{display:inline-flex;align-items:center;gap:12px;background:var(--purple);color:var(--on-purple);padding:8px 22px 8px 8px;border-radius:999px;margin-bottom:26px;font-weight:600;font-size:1.02rem;box-shadow:0 12px 30px -12px rgba(124,58,237,.7)}
+.roy b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.03em;background:var(--card);color:var(--purple-deep);padding:4px 16px;border-radius:999px}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px -30px rgba(124,58,237,.45)}
+.rel-top{display:flex;gap:16px;align-items:center;margin-bottom:20px}
+.cover{width:84px;height:84px;border-radius:18px;background:linear-gradient(140deg,var(--purple),var(--pink));flex:none}
+.rel-top b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem}
+.rel-top span{color:var(--muted);font-size:.92rem}
+.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:500}
+.tag{font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--purple-soft);color:var(--purple-deep)}
+.tag.ok{background:#d9f7e6;color:#116b3a}
+@media (prefers-color-scheme:dark){.tag.ok{background:#12301f;color:#6fe0a0}}
+.bar{height:8px;border-radius:8px;background:var(--purple-soft);margin-top:18px;overflow:hidden}
+.bar i{display:block;height:100%;width:78%;background:var(--purple);border-radius:8px}
+@media (prefers-reduced-motion:no-preference){.bar i{animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes fill{from{width:0}}}
 
-        .btn-primary:hover {
-            transform: scale(1.03);
-            box-shadow: 0 0 30px rgba(255,255,255,0.2);
-        }
+.stores{border-block:1px solid var(--line);padding:22px 0}
+.stores .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;color:var(--muted);font-weight:600}
+.stores b{color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
 
-        /* --- Navigation --- */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            padding: 25px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            z-index: 1000;
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--glass);
-        }
+section{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.sec-head p{color:var(--muted);margin-top:16px;font-size:1.1rem}
 
-        .logo {
-            font-weight: 800;
-            font-size: 1.3rem;
-            letter-spacing: -1px;
-            color: #fff;
-        }
+.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.f h3{font-size:1.35rem;font-weight:800;margin-bottom:10px}
+.f p{color:var(--muted)}
+.f.big{grid-column:span 4;background:var(--purple);color:var(--on-purple);border:0;padding:40px}
+.f.big p{color:inherit;opacity:.88;max-width:44ch}
+.f.big .num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(4rem,10vw,7.5rem);letter-spacing:-.05em;line-height:.9;margin-bottom:14px}
+.f.s2{grid-column:span 2}
+.f.soft{background:var(--purple-soft);border:0}
 
-        /* --- Hero Section --- */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 0 24px;
-            background: 
-                radial-gradient(circle at 50% 40%, var(--accent-glow), transparent 50%);
-        }
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);counter-reset:s}
+.steps li{padding:26px 22px 0 0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:var(--on-purple);font-weight:600;margin:-44px 0 20px;position:relative}
+.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin-bottom:8px}
+.steps span{color:var(--muted);font-size:.98rem}
 
-        .tag {
-            background: var(--glass);
-            padding: 8px 20px;
-            border-radius: 100px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            border: 1px solid rgba(255,255,255,0.1);
-            margin-bottom: 30px;
-            color: var(--accent);
-        }
+.plan{background:var(--purple-deep);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media (prefers-color-scheme:dark){.plan{background:#1c0f38;color:#f3eefb;border:1px solid var(--line)}}
+.plan h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.plan .price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(4rem,11vw,7rem);letter-spacing:-.05em;line-height:1;margin:18px 0 8px}
+.plan .price small{font-size:1.3rem;letter-spacing:0;font-weight:500;opacity:.65}
+.plan ul{list-style:none;display:grid;gap:14px}
+.plan li{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.2)}
+.plan li::before{content:"✓";color:var(--pink);font-weight:800}
+.plan .btn{background:#fff;color:#2a1160;margin-top:28px}
+.plan .fine{opacity:.65;font-size:.88rem;margin-top:16px}
 
-        .hero h1 {
-            font-size: clamp(3rem, 10vw, 6rem);
-            font-weight: 800;
-            letter-spacing: -4px;
-            line-height: 0.9;
-            margin-bottom: 25px;
-        }
+.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.about h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
+.about p{color:var(--muted);font-size:1.1rem;margin-bottom:18px}
+.about p strong{color:var(--ink)}
 
-        .hero p {
-            color: var(--text-muted);
-            font-size: clamp(1rem, 2vw, 1.2rem);
-            max-width: 550px;
-            margin-bottom: 40px;
-        }
+.faq details{border-top:1px solid var(--line);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--purple);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);margin-top:12px;max-width:62ch}
 
-        /* --- Pricing/Membership Card --- */
-        .pricing-section {
-            padding: 100px 5%;
-            display: flex;
-            justify-content: center;
-        }
+.final h2{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;max-width:14ch;margin-bottom:32px}
 
-        .premium-card {
-            background: var(--surface);
-            width: 100%;
-            max-width: 550px;
-            border-radius: 40px;
-            padding: 60px 40px;
-            border: 1px solid var(--glass);
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 20px 80px rgba(0,0,0,0.5);
-        }
+footer{border-top:1px solid var(--line);padding:56px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer p,footer a{color:var(--muted);font-size:.95rem}
+footer .col{display:grid;gap:8px;align-content:start}
+footer .col b{font-size:.95rem}
+footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
-        .premium-card::after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
-            opacity: 0.2;
-            pointer-events: none;
-        }
-
-        .price-title {
-            font-size: 1rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .price-value {
-            font-size: 5rem;
-            font-weight: 800;
-            margin: 10px 0;
-            letter-spacing: -3px;
-        }
-
-        .feature-grid {
-            margin: 40px 0;
-            text-align: left;
-            display: grid;
-            gap: 20px;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            font-size: 1.1rem;
-            color: var(--text-main);
-        }
-
-        .feature-item i {
-            color: var(--accent);
-        }
-
-        /* --- Footer --- */
-        footer {
-            padding: 80px 5%;
-            text-align: center;
-            border-top: 1px solid var(--glass);
-        }
-
-        /* --- Mobile Responsiveness --- */
-        @media (max-width: 768px) {
-            .hero h1 { letter-spacing: -2px; }
-            .premium-card { padding: 40px 24px; border-radius: 30px; }
-            .price-value { font-size: 4rem; }
-        }
-    </style>
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:48px}
+  .feat{grid-template-columns:1fr}
+  .f.big,.f.s2{grid-column:auto}
+  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
+  .plan{grid-template-columns:1fr;padding:36px 26px}
+  .about{grid-template-columns:1fr;gap:12px}
+  section{padding:68px 0}
+}
+@media (max-width:520px){.steps{grid-template-columns:1fr}.head-act .btn-ghost{display:none}}
+</style>
 </head>
 <body>
 
-    <nav>
-        <div class="logo">Sixthgrade Labs</div>
-        <a href="../register" class="btn btn-primary" style="padding: 10px 24px; border-radius: 10px; font-size: 0.8rem;">JOIN NOW</a>
-    </nav>
+<header>
+  <div class="wrap">
+    <a href="#" class="brand">Sixthgrade<i>.</i>Labs</a>
+    <div class="head-act">
+      <a class="btn btn-ghost" href="https://app.dynoticcollective.com/login">Masuk</a>
+      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
 
-    <section class="hero">
-        <span class="tag">Zero Upfront Cost</span>
-        <h1>Your music. <br>Worldwide.</h1>
-        <p>No subscriptions. No hidden fees. Start your career with the industry's most flexible distribution partner.</p>
-        <a href="mailto:admin@sixthgradelabs.web.id" class="btn btn-primary">Contact</a>
-    </section>
+<div class="menu" id="menu">
+  <nav aria-label="Menu utama">
+    <a href="#fitur">Fitur</a>
+    <a href="#cara">Cara kerja</a>
+    <a href="#harga">Harga</a>
+    <a href="#tentang">About</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="foot">
+    <a href="mailto:support@sixthgradelabs.web.id">support@sixthgradelabs.web.id</a>
+    <a href="https://instagram.com/sixthgrade.hq">Instagram @sixthgrade.hq</a>
+    <a href="https://app.dynoticcollective.com/login">Masuk</a>
+  </div>
+</div>
 
-    <section class="pricing-section" id="join">
-        <div class="premium-card">
-            <p class="price-title">The Community Plan</p>
-            <div class="price-value">$0<span style="font-size: 1.5rem; color: var(--text-muted); letter-spacing: 0;">/year</span></div>
-            <p style="color: var(--text-muted); margin-bottom: 30px;">Professional distribution, accessible for everyone.</p>
-            
-            <div class="feature-grid">
-                <div class="feature-item">
-                    <i data-lucide="users" size="24"></i>
-                    <span><strong>Unlimited</strong> Artist Profiles</span>
-                </div>
-                <div class="feature-item">
-                    <i data-lucide="upload-cloud" size="24"></i>
-                    <span><strong>Unlimited</strong> Music Releases</span>
-                </div>
-                <div class="feature-item">
-                    <i data-lucide="zap" size="24"></i>
-                    <span><strong>Fast Response</strong> Support</span>
-                </div>
-                <div class="feature-item">
-                    <i data-lucide="pie-chart" size="24"></i>
-                    <span><strong>Keep 85%</strong> of Your Royalties</span>
-                </div>
-                <div class="feature-item">
-                    <i data-lucide="globe-2" size="24"></i>
-                    <span>150+ Digital Stores (Spotify, Apple, etc.)</span>
-                </div>
-            </div>
+<main>
+<div class="hero wrap">
+  <div>
+    <div class="roy"><b>80%</b> royalti untukmu, tanpa biaya tahunan</div>
+    <h1>Rilis lagumu ke <em>seluruh dunia.</em></h1>
+    <p class="lead">Sixthgrade Labs mendistribusikan musikmu ke Spotify, Apple Music, dan lebih dari 150 toko digital lain. Tanpa biaya tahunan, dan 80% royalti tetap milikmu.</p>
+    <div class="cta-row">
+      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar sekarang</a>
+      <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
+    </div>
+  </div>
+  <div class="rel" aria-hidden="true">
+    <div class="rel-top"><div class="cover"></div><div><b>Rilisan baru</b><span>Single · siap dikirim</span></div></div>
+    <div class="row"><span>Spotify</span><span class="tag ok">Terkirim</span></div>
+    <div class="row"><span>Apple Music</span><span class="tag ok">Terkirim</span></div>
+    <div class="row"><span>YouTube Music</span><span class="tag">Diproses</span></div>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
 
-            <a href="../register" class="btn btn-primary" style="width: 100%; background: var(--accent); color: white;">Get Started</a>
-            <p style="margin-top: 25px; font-size: 0.8rem; color: var(--text-muted);">Joining is subject to track review and quality control.</p>
-        </div>
-    </section>
+<div class="stores">
+  <div class="wrap">
+    <span>Tayang di</span><b>Spotify</b><b>Apple Music</b><b>YouTube Music</b><b>Amazon Music</b><b>Deezer</b><b>TikTok</b><span>dan 150+ toko lainnya</span>
+  </div>
+</div>
 
-    <footer>
-        <div class="logo" style="margin-bottom: 20px;">Sixthgrade Labs</div>
-        <p style="color: var(--text-muted); font-size: 0.9rem;">Distribution, Marketing, and Artist Growth.</p>
-        <div style="display: flex; justify-content: center; gap: 30px; margin-top: 40px; color: var(--text-muted);">
-            <i data-lucide="instagram" size="20"></i>
-            <i data-lucide="twitter" size="20"></i>
-            <i data-lucide="youtube" size="20"></i>
-        </div>
-        <p style="margin-top: 40px; font-size: 0.7rem; color: #333;">© 2026 Sixthgrade Labs. We grow when you grow.</p>
-    </footer>
+<section id="fitur">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Semua yang kamu butuhkan untuk rilis.</h2>
+      <p>Satu tempat untuk mengunggah, mengirim, dan memantau musikmu.</p>
+    </div>
+    <div class="feat">
+      <div class="f big">
+        <div class="num">80%</div>
+        <h3>Royalti tetap milikmu</h3>
+        <p>Kamu menyimpan 80% dari royalti setiap rilisan. Tidak ada biaya langganan yang memotong pendapatan.</p>
+      </div>
+      <div class="f s2 soft"><h3>Rilisan tanpa batas</h3><p>Unggah single, EP, atau album sebanyak yang kamu mau.</p></div>
+      <div class="f s2"><h3>Profil artis tanpa batas</h3><p>Kelola banyak artis atau proyek dari satu akun.</p></div>
+      <div class="f s2"><h3>150+ toko digital</h3><p>Spotify, Apple Music, dan platform streaming lain di seluruh dunia.</p></div>
+      <div class="f s2"><h3>Dukungan cepat</h3><p>Tim kami menjawab lewat email dan Instagram.</p></div>
+    </div>
+  </div>
+</section>
 
-    <script>
-        lucide.createIcons();
-    </script>
+<section id="cara" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Dari file ke toko dalam empat langkah.</h2></div>
+    <ol class="steps">
+      <li><b>Daftar</b><span>Hubungi kami lewat Instagram untuk membuat akunmu.</span></li>
+      <li><b>Unggah</b><span>Masukkan lagu, cover, dan detail rilisan di dashboard.</span></li>
+      <li><b>Review</b><span>Tim kami memeriksa kualitas dan kelengkapan metadata.</span></li>
+      <li><b>Tayang</b><span>Rilisanmu dikirim ke seluruh toko digital mitra.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="harga" style="padding-top:24px">
+  <div class="wrap">
+    <div class="plan">
+      <div>
+        <h2>Community Plan</h2>
+        <div class="price">$0<small>/tahun</small></div>
+        <p style="opacity:.75;max-width:36ch">Distribusi profesional yang bisa dijangkau semua artis.</p>
+        <a class="btn" href="https://instagram.com/sixthgrade.hq">Mulai gratis</a>
+        <p class="fine">Pendaftaran melalui proses review kualitas lagu.</p>
+      </div>
+      <ul>
+        <li>Profil artis tanpa batas</li>
+        <li>Rilisan musik tanpa batas</li>
+        <li>80% royalti untukmu</li>
+        <li>150+ toko digital</li>
+        <li>Dukungan respons cepat</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tentang" style="padding-top:24px">
+  <div class="wrap about">
+    <h2>Artis dulu, selalu.</h2>
+    <div>
+      <p><strong>Sixthgrade Labs</strong> adalah mitra distribusi untuk artis independen. Kami percaya musik yang bagus tidak seharusnya terhalang biaya di awal.</p>
+      <p>Selain distribusi, kami membantu pemasaran dan pertumbuhan karier artis. Kami tumbuh ketika kamu tumbuh.</p>
+      <p>Punya pertanyaan? Tulis ke <a href="mailto:support@sixthgradelabs.web.id"><strong>support@sixthgradelabs.web.id</strong></a>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:24px">
+  <div class="wrap faq">
+    <div class="sec-head"><h2>Pertanyaan umum</h2></div>
+    <details><summary>Apakah benar gratis?</summary><p>Community Plan tidak punya biaya tahunan. Kamu tidak perlu membayar di muka untuk merilis musik.</p></details>
+    <details><summary>Berapa royalti yang saya terima?</summary><p>Kamu menyimpan 80% dari royalti rilisanmu.</p></details>
+    <details><summary>Lagu seperti apa yang diterima?</summary><p>Setiap rilisan melewati review kualitas. Pastikan lagu, cover, dan metadatamu lengkap dan orisinal.</p></details>
+    <details><summary>Bagaimana cara mendaftar?</summary><p>Hubungi kami di Instagram @sixthgrade.hq. Setelah akunmu siap, masuk lewat halaman login dashboard.</p></details>
+  </div>
+</section>
+
+<section class="final" style="padding-top:24px">
+  <div class="wrap">
+    <h2>Siap merilis lagu berikutnya?</h2>
+    <div class="cta-row">
+      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar sekarang</a>
+      <a class="btn btn-ghost" href="https://app.dynoticcollective.com/login">Masuk ke dashboard</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="col"><span class="brand" style="font-size:1.2rem">Sixthgrade<i>.</i>Labs</span><p>Distribusi, pemasaran, dan pertumbuhan artis.</p></div>
+    <div class="col"><b>Kontak</b><a href="mailto:support@sixthgradelabs.web.id">support@sixthgradelabs.web.id</a><a href="https://instagram.com/sixthgrade.hq">Instagram @sixthgrade.hq</a></div>
+    <div class="col"><b>Akun</b><a href="https://app.dynoticcollective.com/login">Masuk</a><a href="https://instagram.com/sixthgrade.hq">Daftar</a></div>
+  </div>
+  <div class="wrap" style="margin-top:32px"><p>© 2026 Sixthgrade Labs. Kami tumbuh ketika kamu tumbuh.</p></div>
+</footer>
+
+<script>
+(function(){
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  function set(o){
+    m.classList.toggle('open',o);
+    b.setAttribute('aria-expanded',o);
+    b.setAttribute('aria-label',o?'Tutup menu':'Buka menu');
+    document.body.classList.toggle('lock',o);
+  }
+  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
+  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+})();
+</script>
 </body>
 </html>
