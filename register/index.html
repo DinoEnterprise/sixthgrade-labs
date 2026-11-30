@@ -2,1100 +2,627 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Release Submissions | Dynotic Admin</title>
-<link rel="icon" type="image/png" href="https://dynoticcollective.com/assets/favicon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="https://dynoticcollective.com/assets/favicon-android.png">
-<link rel="apple-touch-icon" sizes="180x180" href="https://dynoticcollective.com/assets/favicon-iphone.png">
-<meta name="theme-color" content="#f3f3f8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Registrasi | Sixthgrade Labs</title>
+<meta name="theme-color" content="#1c0a40">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f3f8;--paper:#fff;--ink:#14141a;--muted:#6f7280;--line:#e6e6ee;--dark:#0d0d12;--accent:#7772a8;--accent-2:#a9a3f2;--side:260px;--ease:cubic-bezier(.16,1,.3,1)}
-*{margin:0;padding:0;box-sizing:border-box;font-family:"Outfit",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-[hidden]{display:none!important}
+:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--ink:#1b1033;--bad:#ff8a9a;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:110px}
+body{min-height:100dvh;font-family:"DM Sans",system-ui,sans-serif;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%) fixed}
+body.ld{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.02}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:12px}
 .i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
-.sidebar{display:none;position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--dark);color:#fff;padding:26px 18px 20px;flex-direction:column;z-index:60;overflow-y:auto}
-.sidebar .logo img{height:32px;max-width:180px;object-fit:contain;filter:brightness(0) invert(1);display:block;margin:0 8px 30px}
-.side-nav{display:flex;flex-direction:column;gap:4px}
-.side-nav a{display:flex;align-items:center;gap:13px;padding:12px 14px;border-radius:14px;font-size:14px;font-weight:500;color:rgba(255,255,255,.62);transition:background .2s,color .2s}
-.side-nav a .i{width:19px;height:19px}
-.side-nav a:hover{background:rgba(255,255,255,.07);color:#fff}
-.side-nav a.active{background:rgba(255,255,255,.1);color:#fff;font-weight:700}
-.topbar{position:sticky;top:0;z-index:50;height:68px;padding:0 16px;display:flex;align-items:center;gap:12px;background:rgba(243,243,248,.85);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid transparent;transition:border-color .2s}
-.topbar.scrolled{border-bottom-color:var(--line)}
-.logo-m img{height:30px;max-width:170px;object-fit:contain;display:block}
-.page-title{display:none;font-size:20px;font-weight:800;letter-spacing:-.03em}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
-.avatar-btn{width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;border:2px solid var(--paper);box-shadow:0 0 0 1px var(--line);transition:transform .2s var(--ease)}
-.avatar-btn:active{transform:scale(.93)}
-.wrap{width:100%;max-width:960px;margin:0 auto;padding:6px 16px 0}
-.head{padding:10px 2px 18px}
-.head small{display:block;font-size:13px;color:var(--muted);font-weight:500}
-.head h1{margin-top:2px;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.04em;line-height:1.1}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px}
-.card h3{font-size:16px;font-weight:700;letter-spacing:-.01em}
-.card .desc{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.6}
-.card-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.toggle-card{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:999px;background:var(--bg)}
-.toggle-card .i{width:16px;height:16px;transition:transform .25s var(--ease)}
-.toggle-card.open .i{transform:rotate(45deg)}
-.form{display:none;margin-top:14px;grid-template-columns:1fr;gap:10px}
-.form.show{display:grid}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
-.field>label,.lbl{font-size:12px;font-weight:600;color:#3b3d49}
-.field>label small{font-weight:500;color:var(--muted)}
-.help{font-size:11px;color:var(--muted);line-height:1.5}
-.input,.select{width:100%;height:50px;padding:0 16px;border-radius:14px;border:1.5px solid var(--line);background:#fff;font-size:15px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
-.input::placeholder{color:#b3b5c0}
-.input:focus,.select:focus{border-color:var(--ink);box-shadow:0 0 0 4px rgba(119,114,168,.16)}
-.textarea{height:auto;min-height:220px;padding:14px 16px;line-height:1.6;resize:vertical;font-size:14px}
-.btn{height:50px;padding:0 20px;border-radius:14px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .2s var(--ease),opacity .2s,background .2s}
-.btn:active{transform:scale(.97)}
-.btn-dark{background:var(--ink);color:#fff}
-.btn-dark:hover{background:#000}
-.btn-light{background:var(--bg);color:var(--ink)}
-.btn-light:hover{background:#e9e9f1}
-.btn-danger{background:#d63c3c;color:#fff}
-.btn-danger:hover{background:#bf2f2f}
-.btn-success{background:#15803d;color:#fff}
-.btn-success:hover{background:#116a32}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-#msg{margin-top:4px;font-size:13px;font-weight:600;min-height:18px}
-.yt-preview{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:16px;padding:10px}
-.yt-preview img{width:84px;aspect-ratio:1/1;object-fit:cover;border-radius:12px;background:#e5e7eb;flex-shrink:0}
-.yt-preview .pt{font-size:13px;min-width:0;overflow-wrap:anywhere}
-.platform-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.platform-option{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px;font-size:13px}
-.platform-option input{accent-color:#111}
-.a-wrap{position:relative}
-.a-res{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:220px;overflow-y:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 50px rgba(20,20,40,.16);z-index:100;padding:6px}
-.a-item{display:flex;flex-direction:column;gap:2px;width:100%;padding:10px 12px;border-radius:10px;text-align:left}
-.a-item:hover{background:var(--bg)}
-.a-item b{font-size:13px;overflow-wrap:anywhere}.a-item span{font-size:11px;color:var(--muted)}
-.a-empty{padding:12px;font-size:12px;color:var(--muted)}
-.search{position:relative;margin:14px 0 6px}
-.search .i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a3a5b0;pointer-events:none}
-.search .input{padding-left:44px}
-.users{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-.user{display:flex;gap:12px;align-items:center;padding:13px;background:#fff;border:1px solid var(--line);border-radius:18px;min-width:0;transition:border-color .2s,box-shadow .2s}
-.user:hover{border-color:#d3d1e6;box-shadow:0 12px 28px rgba(20,20,40,.07)}
-.u-ava{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ebeaf6,#dcdaee);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;overflow:hidden}
-.u-ava img{width:100%;height:100%;object-fit:cover}
-.u-info{min-width:0;flex:1}
-.u-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
-.u-email{margin-top:2px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.u-meta{margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.status{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
-.st-active{background:#d9f5e8;color:#15803d}
-.st-pending{background:#fff1d6;color:#b7791f}
-.st-off{background:#fde2e2;color:#b91c1c}
-.st-sch{background:#ece7fd;color:#6d28d9}
-.st-proc{background:#dbeafe;color:#1d4ed8}
-.empty{text-align:center;padding:22px 10px;font-size:13px;color:var(--muted)}
-.u-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.detail-btn{height:36px;padding:0 12px;border-radius:11px;border:1.5px solid var(--line);font-size:12px;font-weight:700;display:inline-flex;align-items:center}
-.detail-btn:hover{border-color:var(--ink)}
-.menu-wrap{position:relative}
-.menu-btn{width:36px;height:36px;border-radius:11px;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
-.menu-btn:hover{background:var(--bg);color:var(--ink)}
-.menu-btn{background:var(--bg);transition:background .2s,transform .2s var(--ease)}
-.menu-btn:active{transform:scale(.92)}
-.menu-btn .i{width:18px;height:18px}
-.menu-dropdown{display:none;position:absolute;right:0;top:44px;width:248px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 28px 70px rgba(20,20,40,.22);padding:8px;z-index:90;transform-origin:top right}
-.menu-dropdown.up{top:auto;bottom:44px;transform-origin:bottom right}
-.menu-dropdown.show{display:block;animation:menu .22s var(--ease)}
-.menu-dropdown button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:14px;text-align:left;transition:background .15s}
-.menu-dropdown button:hover{background:var(--bg)}
-.menu-dropdown .mi{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.menu-dropdown .mi .i{width:17px;height:17px}
-.menu-dropdown b{display:block;font-size:13px;font-weight:700}
-.menu-dropdown small{display:block;margin-top:1px;font-size:11px;color:var(--muted);font-weight:500}
-.menu-dropdown hr{border:0;height:1px;background:var(--line);margin:6px 8px}
-.menu-dropdown .danger b{color:#c02a2a}
-@keyframes menu{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
-.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px}
-.pager .btn{flex:1;height:44px}
-.pager span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.bottom{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 28px);max-width:540px;height:70px;padding:0 8px;background:rgba(13,13,18,.94);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:26px;box-shadow:0 18px 40px rgba(13,13,18,.3);display:flex;align-items:center;justify-content:space-around;z-index:70}
-.b-item{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;font-size:10px;font-weight:500;color:rgba(255,255,255,.5);transition:color .2s,transform .15s}
-.b-item .i{width:20px;height:20px}
-.b-item:active{transform:scale(.92)}
-.b-item.active{color:#fff;font-weight:700}
-.b-item.active .i{color:var(--accent-2)}
-.pop{position:fixed;top:70px;right:14px;width:230px;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(20,20,40,.16);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
-.pop.show{opacity:1;visibility:visible;transform:none}
-.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
-.pop-info .avatar{width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
-.pop-info strong{display:block;font-size:14px}
-.pop-info span{display:block;margin-top:2px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:140px}
-.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
-.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:13px;font-weight:500;text-align:left}
-.pop button.opt:hover{background:var(--bg)}
-.pop .i{width:17px;height:17px;color:var(--muted)}
-.pop .logout,.pop .logout .i{color:#d83a3a}
 
-/* ---------- MODAL ---------- */
-.modal{display:none;position:fixed;inset:0;background:rgba(13,13,18,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:300;align-items:center;justify-content:center;padding:20px}
-.modal.show{display:flex;animation:fade .2s ease}
-#customConfirm,#customAlert{z-index:330}
-.box{position:relative;width:100%;max-width:410px;max-height:92dvh;overflow-y:auto;background:#fff;border:1px solid rgba(255,255,255,.6);border-radius:28px;padding:26px;box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 30px 80px rgba(13,13,18,.32);animation:pop .3s var(--ease)}
-.box.wide{max-width:620px}
-.box.wide.k-approve{background:linear-gradient(180deg,#eefaf3 0,#fff 170px)}
-.box.wide.k-reject{background:linear-gradient(180deg,#fff0f0 0,#fff 170px)}
-.mail{margin-top:16px;border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;transition:border-color .2s,box-shadow .2s}
-.mail:focus-within{border-color:var(--ink);box-shadow:0 0 0 4px rgba(119,114,168,.14)}
-.mail-row{display:flex;gap:10px;align-items:center;padding:0 16px;min-height:48px;border-bottom:1px solid var(--line);background:#fcfcfe}
-.mail-row>label,.mail-row>span.k{font-size:12px;font-weight:600;color:var(--muted);width:54px;flex-shrink:0}
-.mail-row .to{font-size:13px;font-weight:600;overflow-wrap:anywhere;padding:12px 0}
-.mail-row input{flex:1;min-width:0;border:0;outline:0;background:none;height:48px;font-size:14px;font-weight:700;color:var(--ink)}
-.mail textarea{display:block;width:100%;border:0;outline:0;resize:vertical;min-height:230px;padding:16px;font-size:14px;line-height:1.7;color:var(--ink);background:#fff}
-.send-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
-.send-row .lbl{margin-right:2px}
-.seg{display:inline-flex;padding:3px;background:var(--bg);border-radius:12px}
-.seg button{height:34px;padding:0 14px;border-radius:9px;font-size:12px;font-weight:700;color:var(--muted);transition:all .2s}
-.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(20,20,40,.1)}
-.send-row .copy{margin-left:auto;height:38px;padding:0 14px;font-size:12px;border-radius:12px}
-.mail-hint{margin-top:8px;font-size:11px;color:var(--muted)}
-.m-icon{width:54px;height:54px;border-radius:18px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;flex-shrink:0}
-.m-icon .i{width:25px;height:25px;stroke-width:2.2}
-.tone-info{background:linear-gradient(135deg,#efedfb,#dedbf3);color:#5b55a0}
-.tone-success{background:linear-gradient(135deg,#e2f8ec,#c4efd6);color:#15803d}
-.tone-warn{background:linear-gradient(135deg,#fff4dc,#fde5b3);color:#b7791f}
-.tone-danger{background:linear-gradient(135deg,#fee8e8,#fbcfcf);color:#c02a2a}
-.m-title{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.2}
-.m-msg{margin-top:8px;font-size:14px;line-height:1.65;color:var(--muted);white-space:pre-line;overflow-wrap:anywhere}
-.m-btns{display:flex;gap:10px;margin-top:24px}
-.m-btns .btn{flex:1;height:50px}
-.m-top{display:flex;gap:14px;align-items:flex-start}
-.m-top .m-icon{margin-bottom:0}
-.m-top-t{flex:1;min-width:0}
-.m-top-t .m-msg{margin-top:4px;font-size:13px}
-.x-btn{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
-.x-btn:hover{background:var(--bg);color:var(--ink)}
-.sec{margin:20px 0 8px;display:block}
-.tpls{display:flex;flex-direction:column;gap:8px}
-.tpl{display:flex;gap:12px;align-items:center;width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:16px;text-align:left;transition:border-color .2s,background .2s,box-shadow .2s}
-.tpl:hover{border-color:#cfcde2}
-.tpl.sel{border-color:var(--ink);background:#faf9ff;box-shadow:0 0 0 4px rgba(119,114,168,.12)}
-.tpl .ti{width:40px;height:40px;border-radius:13px;background:var(--bg);color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
-.tpl.sel .ti{background:var(--ink);color:#fff}
-.tpl .tx{flex:1;min-width:0}
-.tpl .chk{width:20px;height:20px;border-radius:50%;border:2px solid #d3d4de;flex-shrink:0;transition:all .2s}
-.tpl.sel .chk{border-color:var(--ink);background:radial-gradient(var(--ink) 0 42%,#fff 48%)}
-.tpl .dot{display:none;width:20px;height:20px;border-radius:50%;border:2px solid #cfd0da;margin-top:1px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
-.tpl b{display:block;font-size:14px;font-weight:700}
-.tpl span.d{display:block;margin-top:2px;font-size:12px;color:var(--muted);line-height:1.5}
-.cmp-fields{display:flex;flex-direction:column;gap:12px;margin-top:16px}
-.notice{margin-top:12px;padding:11px 14px;border-radius:14px;font-size:12px;line-height:1.6;font-weight:500;background:#fff4dc;color:#8a5a0c}
-.notice.err{background:#fee8e8;color:#9d2020}
-.m-btns.stack{flex-wrap:wrap}
-.m-btns.stack .btn-main{flex:1 1 100%;order:-1}
-.rel-chip{display:flex;gap:12px;align-items:center;margin-top:16px;padding:10px;background:var(--bg);border-radius:16px}
-.rel-chip .u-ava{width:42px;height:42px;border-radius:12px}
-.rel-chip b{display:block;font-size:13px;overflow-wrap:anywhere}
-.rel-chip span{display:block;font-size:12px;color:var(--muted);overflow-wrap:anywhere}
-.acc-list{margin-top:10px;max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.acc-list .a-item{border:1.5px solid var(--line);border-radius:14px}
-.acc-list .a-item.sel{border-color:var(--ink);background:#faf9ff}
-.acc-list .a-item:disabled{opacity:.45;cursor:not-allowed}
-.loading{position:fixed;inset:0;background:rgba(243,243,248,.8);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:500}
-.loading.show{display:flex}
-.loader-box{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);padding:16px 22px;border-radius:18px;font-size:14px;font-weight:600;box-shadow:0 20px 50px rgba(20,20,40,.14)}
-.loader-box::before{content:"";width:18px;height:18px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--ink);animation:spin .7s linear infinite}
-@keyframes pop{from{opacity:0;transform:scale(.95) translateY(12px)}to{opacity:1;transform:none}}
-@keyframes sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-@keyframes fade{from{opacity:0}to{opacity:1}}
+#waves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.bl1{width:620px;height:620px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(192,38,211,.5),transparent 65%)}
+.bl2{width:560px;height:560px;bottom:-240px;right:0;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%)}
+.gridbg{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a78bfa,#e879f9,#7c3aed);transition:transform .5s var(--ease)}
+
+.glass{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 60%);border:1px solid rgba(255,255,255,.22);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(20,4,60,.3)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(196,181,253,.28),transparent 62%)}
+.spot:hover::before{opacity:1}
+
+.nav{position:relative;z-index:5;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,40px) 0}
+.nav-in{max-width:1160px;margin:0 auto;height:62px;padding:0 9px 0 20px;display:flex;align-items:center;gap:16px;border-radius:999px;background:rgba(36,12,82,.84);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);animation:up .9s var(--ease) both}
+.brand img{height:32px;width:auto;max-width:190px;object-fit:contain;display:block}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:box-shadow .25s,background .25s,transform .3s var(--ease)}
+.b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff}
+.b-glass:hover{background:rgba(255,255,255,.2)}
+.b-white{background:#fff;color:var(--royal);box-shadow:0 12px 30px rgba(20,4,60,.25)}
+
+.page{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center;min-height:calc(100dvh - 90px)}
+
+/* kiri */
+.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500;animation:up .9s var(--ease) both}
+.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff;animation:pulse 2s infinite}
+h1{margin-top:22px;font-size:clamp(42px,6.4vw,84px);font-weight:800}
+.w{display:inline-block;opacity:0;transform:translateY(60%) rotate(5deg);animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards}
+.w.g{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc,#ddd1ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards,shine 6s linear infinite}
+.lead{margin-top:20px;max-width:460px;font-size:clamp(15px,1.6vw,17px);color:rgba(255,255,255,.75);animation:up 1s var(--ease) .7s both}
+.steps{margin-top:30px;display:grid;gap:12px;max-width:420px;list-style:none}
+.steps li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);animation:up 1s var(--ease) calc(.85s + var(--i)*.12s) both}
+.steps b{display:block;color:#fff;font-weight:600;font-size:15px}
+.steps .n{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#c026d3);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;box-shadow:0 8px 20px rgba(124,58,237,.5)}
+.chips{position:relative;height:70px;margin-top:26px;max-width:420px}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;animation:float 7s ease-in-out infinite}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.c1{left:0;top:4px;--c:#86efac}.c2{left:36%;top:26px;--c:#ddd1ff;animation-delay:-2s}.c3{right:0;top:0;--c:#f9a8d4;animation-delay:-4s}
+
+/* kartu form */
+.card{padding:clamp(24px,3.4vw,40px);border-radius:32px;transform-style:preserve-3d;transition:transform .5s var(--ease);animation:up 1.1s var(--ease) .4s both}
+.card h2{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+.card .sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.7)}
+form{margin-top:24px}
+.field{margin-bottom:15px;opacity:0;transform:translateY(18px);animation:up .8s var(--ease) calc(.7s + var(--i)*.08s) forwards}
+.field label{display:block;margin-bottom:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.input{position:relative}
+.input .lead-i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:rgba(255,255,255,.5);pointer-events:none;transition:color .2s}
+.input input{width:100%;height:54px;padding:0 16px 0 46px;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:rgba(20,6,52,.45);font:inherit;font-size:16px;color:#fff;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.input input.pw{padding-right:52px}
+.input input::placeholder{color:rgba(255,255,255,.38)}
+.input input:hover{border-color:rgba(255,255,255,.34)}
+.input input:focus{border-color:var(--lilac);background:rgba(20,6,52,.65);box-shadow:0 0 0 4px rgba(167,139,250,.25)}
+.input:focus-within .lead-i{color:#e9a8ff}
+.input.invalid input{border-color:var(--bad)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);transition:background .2s,color .2s}
+.eye:hover{background:rgba(255,255,255,.12);color:#fff}
+.eye .i{width:19px;height:19px}
+.fe{display:none;margin-top:7px;font-size:12px;font-weight:500;color:var(--bad)}
+.field.bad .fe{display:block}
+.meter{display:flex;gap:5px;margin-top:9px}
+.meter i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.16);transition:background .25s}
+.meter[data-s="1"] i:nth-child(-n+1){background:#ff6b7f}
+.meter[data-s="2"] i:nth-child(-n+2){background:#f59e0b}
+.meter[data-s="3"] i:nth-child(-n+3){background:#a3e635}
+.meter[data-s="4"] i:nth-child(-n+4){background:#4ade80}
+#strengthText{margin-top:6px;font-size:12px;color:rgba(255,255,255,.55);min-height:16px}
+.two{display:grid;grid-template-columns:1fr;gap:0}
+
+.submit{position:relative;overflow:hidden;width:100%;height:58px;margin-top:6px;border-radius:999px;background:linear-gradient(135deg,#a78bfa,#7c3aed 55%,#c026d3);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 32px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s var(--ease),box-shadow .25s}
+.submit::after{content:"";position:absolute;inset:-40% -20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 5s ease-in-out 1.5s infinite}
+.submit:hover{box-shadow:0 16px 40px rgba(192,38,211,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.submit:active{scale:.97}
+.submit:disabled{opacity:.7;cursor:not-allowed}
+.submit .i{width:18px;height:18px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.submit.loading .spin{display:block}
+.submit.loading .arrow{display:none}
+#error{margin-top:14px;min-height:20px;font-size:13px;font-weight:500;color:var(--bad);text-align:center}
+.legal{margin-top:4px;text-align:center;font-size:12px;line-height:1.7;color:rgba(255,255,255,.5)}
+#notification{display:none;margin-top:14px;padding:15px;border-radius:18px;gap:12px;align-items:flex-start;background:rgba(255,138,154,.14);border:1px solid rgba(255,138,154,.4);animation:noticeIn .3s var(--ease)}
+#notification.show{display:flex}
+.n-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,138,154,.25);color:var(--bad);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.n-icon .i{width:17px;height:17px}
+.n-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.n-msg{font-size:13px;line-height:1.6;color:rgba(255,255,255,.8)}
+.n-link{display:inline-flex;margin-top:9px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.signup{margin-top:20px;text-align:center;font-size:14px;color:rgba(255,255,255,.65)}
+.signup a{font-weight:700;color:#fff}
+.signup a:hover{text-decoration:underline}
+
+/* sukses */
+.done{display:none;text-align:center;padding:10px 0}
+.done.show{display:block;animation:up .8s var(--ease) both}
+.ok{position:relative;width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(124,58,237,.6)}
+.ok .i{width:38px;height:38px;stroke-width:3}
+.ok::before,.ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lilac);animation:ripple 2.4s ease-out infinite}
+.ok::after{animation-delay:1.2s}
+.done p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.75)}
+.done .btn{margin-top:24px;min-height:50px}
+
+.foot{position:relative;z-index:2;text-align:center;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));font-size:12px;color:rgba(255,255,255,.5)}
+.foot a{display:inline-flex;align-items:center;gap:6px}
+.foot a:hover{color:#fff}
+.foot .i{width:14px;height:14px}
+
+/* preloader & kursor */
+#pre{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 40%,#5b21b6,#1c0a40);transition:transform 1s var(--ease),border-radius 1s var(--ease)}
+#pre.out{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 14% 14%;pointer-events:none}
+.pre-in{display:grid;justify-items:center;gap:26px;animation:up .8s var(--ease) both}
+.pre-in img{height:54px;width:auto;max-width:240px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(192,132,252,.7))}
+.pre-bars{display:flex;align-items:flex-end;gap:5px;height:34px}
+.pre-bars i{width:5px;height:100%;border-radius:3px;background:linear-gradient(#f0abfc,#a78bfa);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.pre-bars i:nth-child(2n){animation-delay:.15s}.pre-bars i:nth-child(3n){animation-delay:.3s}.pre-bars i:nth-child(5n){animation-delay:.45s}
+body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .field,body.ld .nav-in{animation-play-state:paused}
+#cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid #a78bfa;pointer-events:none;z-index:150;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+#cur.act{opacity:1}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(167,139,250,.35)}
+@media(pointer:coarse){#cur{display:none}}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wordin{to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-250% 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(min-width:700px){.form{grid-template-columns:1fr 1fr}.form .full{grid-column:1/-1}}
-@media(min-width:1000px){
-body{padding-bottom:40px;padding-left:var(--side)}
-.sidebar{display:flex}.bottom{display:none}
-.topbar{height:78px;padding:0 36px}.logo-m{display:none}.page-title{display:block}
-.wrap{padding:6px 36px 0}.pop{top:76px;right:34px}
-.users{grid-template-columns:repeat(2,minmax(0,1fr))}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}50%{box-shadow:0 0 0 9px rgba(233,168,255,0),0 0 16px #e9a8ff}}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@media(min-width:1200px){.two{grid-template-columns:1fr 1fr;gap:0 12px}}
+@media(max-width:900px){
+  .page{grid-template-columns:1fr;min-height:0}
+  .chips{display:none}
+  .steps{display:none}
+  h1{font-size:clamp(38px,11vw,60px)}
 }
-@media(max-width:700px){
-.wrap{padding:0 14px}.card{padding:16px;border-radius:20px}.pop{right:12px;top:66px}.user{padding:12px;gap:10px}.u-ava{display:none}
-.modal{align-items:flex-end;padding:0}
-.box,.box.wide{max-width:none;max-height:94dvh;border-radius:28px 28px 0 0;padding:14px 20px calc(22px + env(safe-area-inset-bottom));animation:sheet .35s var(--ease)}
-.box::before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:#d9dae3;margin:0 auto 16px}
-.rel-chip .u-ava{display:flex}
+@media(max-width:600px){
+  .nav-in{height:56px;padding-left:16px}
+  .brand img{height:26px;max-width:130px}
+  .nav-r span{display:none}
+  .input input{height:52px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .w,.tag,.lead,.steps li,.card,.field,.nav-in{opacity:1!important;transform:none!important}
+}
 </style>
+<noscript><style>#pre{display:none}body.ld{overflow:auto}</style></noscript>
 </head>
-<body>
+<body class="ld">
+
+<div id="pre" aria-hidden="true"><div class="pre-in"><img src="/assets/logo-sixthgrade.png" alt=""><div class="pre-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="waves" aria-hidden="true"></canvas>
+<div class="blob bl1"></div><div class="blob bl2"></div><div class="gridbg"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
-<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-<symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
-<symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-5.4A8 8 0 1 1 21 12z"/></symbol>
-<symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
-<symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
-<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
-<symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="12" cy="19" r="1.2"/></symbol>
-<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
-<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
-<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
-<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></symbol>
-<symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-<symbol id="i-swap" viewBox="0 0 24 24"><path d="M17 3l4 4-4 4M21 7H8M7 21l-4-4 4-4M3 17h13"/></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-<symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
-<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A16.7 16.7 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 </svg>
 
-<aside class="sidebar">
-  <a href="../home" class="logo"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <nav class="side-nav" aria-label="Main navigation">
-    <a href="../home"><svg class="i"><use href="#i-home"/></svg>Home</a>
-    <a href="../users"><svg class="i"><use href="#i-users"/></svg>Artists &amp; Accounts</a>
-    <a href="../releases" class="active"><svg class="i"><use href="#i-disc"/></svg>Release Submissions</a>
-    <a href="../message"><svg class="i"><use href="#i-chat"/></svg>Support Inbox</a>
-    <a href="../income"><svg class="i"><use href="#i-chart"/></svg>Royalty Management</a>
-  </nav>
-</aside>
-
-<header class="topbar" id="topbar">
-  <a href="../home" class="logo-m"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="Dynotic Distribution"></a>
-  <h2 class="page-title">Release Submissions</h2>
-  <div class="top-actions">
-    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Menu admin" aria-expanded="false">A</button>
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand"><img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a>
+    <div class="nav-r"><span>Sudah punya akun?</span><a class="btn b-glass" href="/login">Masuk</a></div>
   </div>
 </header>
 
-<div class="pop" id="profileMenu" role="menu">
-  <div class="pop-info"><div class="avatar">A</div><div><strong>Admin</strong><span id="adminEmail">-</span></div></div>
-  <hr>
-  <button class="opt logout" type="button" onclick="logout()" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Logout</button>
-</div>
+<main class="page">
 
-<main class="wrap">
-  <div class="head"><small>Dynotic Admin Panel</small><h1>Release Submissions</h1></div>
-
-  <!-- ADD RELEASE -->
-  <section class="card">
-    <div class="card-head">
-      <div><h3>Tambah Rilisan Manual</h3><p class="desc">Untuk rilisan yang diproses manual, misalnya dari pengajuan WhatsApp.</p></div>
-      <button class="toggle-card" id="toggleForm" type="button"><svg class="i"><use href="#i-plus"/></svg>Baru</button>
-    </div>
-    <div class="form" id="addForm">
-      <div class="field full">
-        <label for="manualEmail">Cari akun artist *</label>
-        <div class="a-wrap">
-          <input class="input" id="manualEmail" type="text" placeholder="Cari email atau nama artist..." autocomplete="off">
-          <div id="artistRes" class="a-res" hidden></div>
-        </div>
-        <input type="hidden" id="manualArtistUid">
-        <span class="help" id="selectedInfo">Ketik email atau nama artist, lalu pilih akun yang sesuai.</span>
-      </div>
-
-      <div class="field full">
-        <div class="yt-preview">
-          <img id="ytThumb" alt="Preview" src="https://placehold.co/320x180?text=YouTube+Preview">
-          <div class="pt"><strong id="ytTitle">Preview YouTube</strong>
-            <div class="help" id="ytChannel">Tempel link YouTube untuk memuat preview.</div>
-            <div class="help" id="ytMsg"></div></div>
-        </div>
-      </div>
-      <div class="field full">
-        <label for="manualYoutube">Link YouTube *</label>
-        <input class="input" id="manualYoutube" type="url" placeholder="https://www.youtube.com/watch?v=...">
-        <button type="button" class="btn btn-light" id="fetchYt" style="height:42px;margin-top:4px">Ambil metadata YouTube</button>
-      </div>
-      <div class="field"><label for="manualTitle">Judul lagu *</label><input class="input" id="manualTitle" maxlength="180" placeholder="Judul rilisan"></div>
-      <div class="field"><label for="manualArtist">Nama artis *</label><input class="input" id="manualArtist" maxlength="180" placeholder="Nama artis rilisan"></div>
-      <div class="field"><label for="manualUpc">UPC</label><input class="input" id="manualUpc" maxlength="20" inputmode="numeric" placeholder="Kosongkan jika belum ada"></div>
-      <div class="field"><label for="manualDate">Tanggal rilis *</label><input class="input" id="manualDate" type="date"></div>
-      <div class="field"><label for="manualLabel">Label</label><input class="input" id="manualLabel" value="Dynotic" maxlength="120"></div>
-      <div class="field"><label for="manualStatus">Status rilisan *</label>
-        <select class="select" id="manualStatus">
-          <option value="approved">Approved</option><option value="schedule">Schedule</option>
-          <option value="process">Process</option><option value="proposal">Proposal</option><option value="rejected">Rejected</option>
-        </select></div>
-      <div class="field full">
-        <span class="lbl">Platform distribusi</span>
-        <div class="platform-grid" id="platformGrid">
-          <label class="platform-option"><input type="checkbox" value="Spotify" checked> Spotify</label>
-          <label class="platform-option"><input type="checkbox" value="Apple Music"> Apple Music</label>
-          <label class="platform-option"><input type="checkbox" value="YouTube Music" checked> YouTube Music</label>
-          <label class="platform-option"><input type="checkbox" value="Amazon Music"> Amazon Music</label>
-          <label class="platform-option"><input type="checkbox" value="Deezer"> Deezer</label>
-          <label class="platform-option"><input type="checkbox" value="TikTok"> TikTok</label>
-          <label class="platform-option"><input type="checkbox" value="Instagram / Facebook"> Instagram / Facebook</label>
-          <label class="platform-option"><input type="checkbox" value="Other"> Other</label>
-        </div>
-        <span class="help">Hanya metadata di dashboard; tidak mengirim musik ke platform otomatis. Audio tidak diunggah, thumbnail YouTube hanya preview.</span>
-      </div>
-      <button class="btn btn-dark full" id="saveBtn" type="button">Simpan Rilisan</button>
-      <div id="msg" class="full"></div>
+  <section>
+    <span class="tag"><b></b>Pendaftaran artist</span>
+    <h1><span class="w" style="--i:0">Mulai</span> <span class="w" style="--i:1">rilis</span><br><span class="w g" style="--i:2">musikmu</span> <span class="w g" style="--i:3">sekarang.</span></h1>
+    <p class="lead">Buat akun artist untuk mengelola rilisan dan katalog di satu tempat.</p>
+    <ol class="steps">
+      <li class="glass spot" style="--i:0"><span class="n">1</span><div><b>Isi data dirimu</b>Nama, email, dan link sosial media.</div></li>
+      <li class="glass spot" style="--i:1"><span class="n">2</span><div><b>Tunggu aktivasi</b>Admin meninjau lalu mengaktifkan akunmu.</div></li>
+      <li class="glass spot" style="--i:2"><span class="n">3</span><div><b>Masuk dan rilis</b>Login setelah akunmu aktif.</div></li>
+    </ol>
+    <div class="chips" aria-hidden="true">
+      <span class="chip glass c1">Spotify</span><span class="chip glass c2">Apple Music</span><span class="chip glass c3">TikTok</span>
     </div>
   </section>
 
-  <!-- RELEASES -->
-  <section class="card">
-    <h3>Semua Rilisan</h3>
-    <div class="search">
-      <svg class="i"><use href="#i-search"/></svg>
-      <input class="input" id="searchInput" placeholder="Cari judul, artis, atau email...">
+  <section class="card glass spot" id="card">
+
+    <div id="formWrap">
+      <h2>Create your account</h2>
+      <p class="sub">Daftar sebagai artist Sixthgrade Labs. Akun aktif setelah disetujui admin.</p>
+
+      <form id="regForm" novalidate>
+
+        <div class="field" id="f-fullname" style="--i:0">
+          <label for="fullname">Nama lengkap</label>
+          <div class="input"><svg class="i lead-i"><use href="#i-user"/></svg>
+            <input id="fullname" type="text" placeholder="Nama sesuai identitas" autocomplete="name" maxlength="80"></div>
+          <div class="fe"></div>
+        </div>
+
+        <div class="field" id="f-email" style="--i:1">
+          <label for="email">Email</label>
+          <div class="input"><svg class="i lead-i"><use href="#i-mail"/></svg>
+            <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>
+          <div class="fe"></div>
+        </div>
+
+        <div class="field" id="f-password" style="--i:2">
+          <label for="password">Password</label>
+          <div class="input"><svg class="i lead-i"><use href="#i-lock"/></svg>
+            <input id="password" class="pw" type="password" placeholder="Minimal 6 karakter" autocomplete="new-password">
+            <button type="button" class="eye" id="eye" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+          </div>
+          <div class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div id="strengthText">Gunakan 8+ karakter dengan huruf besar, angka, atau simbol.</div>
+          <div class="fe"></div>
+        </div>
+
+        <div class="two">
+          <div class="field" id="f-youtube" style="--i:3">
+            <label for="youtube">YouTube</label>
+            <div class="input"><svg class="i lead-i"><use href="#i-youtube"/></svg>
+              <input id="youtube" type="url" placeholder="youtube.com/@username" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div class="fe"></div>
+          </div>
+          <div class="field" id="f-instagram" style="--i:4">
+            <label for="instagram">Instagram</label>
+            <div class="input"><svg class="i lead-i"><use href="#i-instagram"/></svg>
+              <input id="instagram" type="url" placeholder="instagram.com/username" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div class="fe"></div>
+          </div>
+        </div>
+
+        <button type="submit" class="submit" id="registerBtn" data-mag>
+          <span class="spin"></span>
+          <span id="btnText">Create account</span>
+          <svg class="i arrow"><use href="#i-arrow-r"/></svg>
+        </button>
+
+        <div id="error" role="alert" aria-live="polite"></div>
+
+        <div id="notification" role="alert">
+          <div class="n-icon"><svg class="i"><use href="#i-alert"/></svg></div>
+          <div>
+            <div class="n-title" id="noticeTitle"></div>
+            <div class="n-msg" id="noticeMessage"></div>
+            <a class="n-link" href="/login">Masuk ke akun</a>
+          </div>
+        </div>
+
+        <p class="legal">Dengan mendaftar, kamu setuju data dipakai untuk keperluan distribusi musik di Sixthgrade Labs.</p>
+      </form>
+
+      <p class="signup">Sudah punya akun? <a href="/login">Login</a></p>
     </div>
-    <div class="users" id="releaseList"><div class="empty" style="grid-column:1/-1">Memuat rilisan...</div></div>
-    <div class="pager" id="pager">
-      <button class="btn btn-light" id="prevPage" type="button">Prev</button>
-      <span id="pageInfo">Page 1 of 1</span>
-      <button class="btn btn-light" id="nextPage" type="button">Next</button>
+
+    <div class="done" id="done">
+      <div class="ok"><svg class="i"><use href="#i-check"/></svg></div>
+      <h2>Pendaftaran terkirim</h2>
+      <p>Akunmu sedang menunggu aktivasi dari admin. Kamu bisa login setelah akunmu diaktifkan.</p>
+      <a class="btn b-white" href="/">Kembali ke beranda</a>
     </div>
+
   </section>
 </main>
 
-<nav class="bottom" aria-label="Main navigation">
-  <a href="../home" class="b-item"><svg class="i"><use href="#i-home"/></svg>Home</a>
-  <a href="../users" class="b-item"><svg class="i"><use href="#i-users"/></svg>Artists</a>
-  <a href="../releases" class="b-item active"><svg class="i"><use href="#i-disc"/></svg>Releases</a>
-  <a href="../message" class="b-item"><svg class="i"><use href="#i-chat"/></svg>Inbox</a>
-  <a href="../income" class="b-item"><svg class="i"><use href="#i-chart"/></svg>Royalty</a>
-</nav>
+<div class="foot"><a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>sixthgrade.hq@gmail.com</a></div>
 
-<!-- ALERT -->
-<div id="customAlert" class="modal" role="dialog" aria-modal="true" aria-labelledby="alertTitle"><div class="box">
-  <div id="alertIcon" class="m-icon"></div>
-  <div id="alertTitle" class="m-title"></div>
-  <div id="alertMessage" class="m-msg"></div>
-  <div class="m-btns"><button class="btn btn-dark" type="button" onclick="closeCustomAlert()">Mengerti</button></div>
-</div></div>
-
-<!-- CONFIRM -->
-<div id="customConfirm" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle"><div class="box">
-  <div id="confirmIcon" class="m-icon"></div>
-  <div id="confirmTitle" class="m-title"></div>
-  <div id="confirmMessage" class="m-msg"></div>
-  <div class="m-btns">
-    <button class="btn btn-light" type="button" onclick="closeCustomConfirm(false)">Batal</button>
-    <button id="confirmActionButton" class="btn btn-dark" type="button" onclick="closeCustomConfirm(true)">Lanjutkan</button>
-  </div>
-</div></div>
-
-<!-- EMAIL COMPOSER (APPROVE / REJECT) -->
-<div id="composerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle"><div class="box wide">
-  <div class="m-top">
-    <div id="cmpIcon" class="m-icon"></div>
-    <div class="m-top-t"><div id="cmpTitle" class="m-title"></div><div id="cmpSub" class="m-msg"></div></div>
-    <button class="x-btn" type="button" onclick="closeComposer()" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <span class="lbl sec">Pilih template email</span>
-  <div class="tpls" id="cmpTpls"></div>
-  <div class="cmp-fields">
-    <div class="field" id="cmpPubWrap" hidden>
-      <label for="cmpPublisher">Publisher</label>
-      <select class="select" id="cmpPublisher"></select>
-    </div>
-  </div>
-  <div class="mail">
-    <div class="mail-row"><span class="k">Kepada</span><span class="to" id="cmpTo"></span></div>
-    <div class="mail-row"><label for="cmpSubject">Subjek</label><input id="cmpSubject" autocomplete="off"></div>
-    <textarea id="cmpBody" rows="11" aria-label="Isi email"></textarea>
-  </div>
-  <div class="mail-hint">Isi email bisa diedit sebelum dikirim.</div>
-  <div class="send-row">
-    <span class="lbl">Format kirim</span>
-    <div class="seg" id="cmpMode" role="group" aria-label="Format kirim">
-      <button type="button" data-m="std">Standar</button>
-      <button type="button" data-m="zoho">Zoho</button>
-    </div>
-    <button class="btn btn-light copy" type="button" id="cmpCopy">Salin email</button>
-  </div>
-  <div class="notice" id="cmpNote" hidden></div>
-  <div class="m-btns stack">
-    <button class="btn btn-light" type="button" onclick="closeComposer()">Batal</button>
-    <button class="btn btn-light" type="button" id="cmpStatusOnly">Ubah status saja</button>
-    <button class="btn btn-main btn-dark" type="button" id="cmpSend"></button>
-  </div>
-</div></div>
-
-<!-- ACCOUNT PICKER -->
-<div id="accountModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="accTitle"><div class="box">
-  <div class="m-top">
-    <div class="m-icon tone-info"><svg class="i"><use href="#i-swap"/></svg></div>
-    <div class="m-top-t"><div id="accTitle" class="m-title">Ganti Akun Artist</div><div class="m-msg">Pilih akun tujuan. Rilisan akan dipindahkan dari akun lama.</div></div>
-    <button class="x-btn" type="button" onclick="closeAccountPicker()" aria-label="Tutup"><svg class="i"><use href="#i-x"/></svg></button>
-  </div>
-  <div class="rel-chip" id="accChip"></div>
-  <div class="search" style="margin:16px 0 0">
-    <svg class="i"><use href="#i-search"/></svg>
-    <input class="input" id="accSearch" placeholder="Cari email atau nama artist..." autocomplete="off">
-  </div>
-  <div class="acc-list" id="accList"></div>
-  <div class="m-btns">
-    <button class="btn btn-light" type="button" onclick="closeAccountPicker()">Batal</button>
-    <button class="btn btn-dark" type="button" id="accNext" disabled>Lanjutkan</button>
-  </div>
-</div></div>
-
-<div class="loading" id="customLoading"><div class="loader-box">Memproses...</div></div>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
 
 <script>
-firebase.initializeApp({
-  apiKey:"AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
-  authDomain:"dynopay-2513c.firebaseapp.com",
-  databaseURL:"https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
-});
-const auth=firebase.auth(), db=firebase.database();
-const $=id=>document.getElementById(id);
-const LOGIN_URL="../login";
-const perPage=10;
-let releasesData=[], filteredData=[], currentPage=1;
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ================= SIDIK JARI DOMAIN =================
+   Ikut tersimpan di users/{uid} supaya dashboard admin tahu
+   pendaftar berasal dari website mana. Ganti hanya di sini. */
+const LABEL_ID   = "sixthgrade";
+const LABEL_NAME = "Sixthgrade Labs";
 
-/* ---------- PENGATURAN TEMPLATE EMAIL ---------- */
-const SONG_LICENSE_URL="https://app.dynoticcollective.com/catalog/releases/licensed-songs/";
-const SIGN_DEFAULT="Nazwa Patricia";
-const SIGN_C2M="Risna Wati\nCover to Master Team";
-const PUBLISHERS=["MAHAR PUSTAKA NUSANTARA","Pragita Prabawa Pustaka","Nadaku Musik","Royal Publikasi Indo","Alfa Pustaka Nada","Pustaka Jeka","Pustaka Cipta Kreasi","Star Cipta Musikindo","Sora Music Publisher","Proaktif Digital Kreasi","18 Musik","Sony Music Publishing Indonesia","NAGASWARA"];
-
-/* ---------- SISTEM MODAL ---------- */
-const TONES={info:"info",success:"check",warn:"alert",danger:"alert"};
-function setIcon(el,tone,icon){
-  el.className="m-icon tone-"+tone;
-  el.innerHTML='<svg class="i"><use href="#i-'+(icon||TONES[tone]||"info")+'"/></svg>';
-}
-let alertResolver=null;
-function showAlert(message,title="Informasi",tone="info"){
-  return new Promise(resolve=>{
-    alertResolver=resolve;
-    $("alertTitle").textContent=title;$("alertMessage").textContent=message;setIcon($("alertIcon"),tone);
-    $("customAlert").classList.add("show");
+if(!firebase.apps.length){
+  firebase.initializeApp({
+    apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
+    authDomain: "dynopay-2513c.firebaseapp.com",
+    databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
   });
 }
-function closeCustomAlert(){
-  $("customAlert").classList.remove("show");
-  if(alertResolver){const f=alertResolver;alertResolver=null;f()}
-}
-let confirmResolver=null;
-function showConfirm(message,title="Konfirmasi",o={}){
-  const {tone="info",icon="help",ok="Lanjutkan",danger=false}=o;
-  return new Promise(resolve=>{
-    confirmResolver=resolve;
-    $("confirmTitle").textContent=title;$("confirmMessage").textContent=message;setIcon($("confirmIcon"),tone,icon);
-    const b=$("confirmActionButton");b.textContent=ok;b.className="btn "+(danger?"btn-danger":"btn-dark");
-    $("customConfirm").classList.add("show");
-  });
-}
-function closeCustomConfirm(r){
-  $("customConfirm").classList.remove("show");
-  if(confirmResolver){const f=confirmResolver;confirmResolver=null;f(r)}
-}
-function showLoading(t="Memproses..."){document.querySelector("#customLoading .loader-box").textContent=t;$("customLoading").classList.add("show")}
-function hideLoading(){$("customLoading").classList.remove("show")}
-document.addEventListener("click",e=>{
-  if(e.target.id==="customAlert")closeCustomAlert();
-  if(e.target.id==="customConfirm")closeCustomConfirm(false);
-  if(e.target.id==="composerModal")closeComposer();
-  if(e.target.id==="accountModal")closeAccountPicker();
-});
-document.addEventListener("keydown",e=>{
-  if(e.key!=="Escape")return;
-  if($("customAlert").classList.contains("show"))return closeCustomAlert();
-  if($("customConfirm").classList.contains("show"))return closeCustomConfirm(false);
-  if($("composerModal").classList.contains("show"))return closeComposer();
-  if($("accountModal").classList.contains("show"))return closeAccountPicker();
-});
 
-/* ---------- PROFIL & LOGOUT ---------- */
-const menu=$("profileMenu"),pbtn=$("profileBtn");
-function setMenu(o){menu.classList.toggle("show",o);pbtn.setAttribute("aria-expanded",String(o))}
-pbtn.addEventListener("click",e=>{e.stopPropagation();setMenu(!menu.classList.contains("show"))});
-document.addEventListener("click",e=>{if(!menu.contains(e.target)&&!pbtn.contains(e.target))setMenu(false)});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
-async function logout(){
-  setMenu(false);
-  if(await showConfirm("Sesi admin akan diakhiri dan Anda perlu login kembali.","Keluar dari Admin Panel?",{tone:"warn",icon:"logout",ok:"Logout"}))
-    auth.signOut().then(()=>{location.href=LOGIN_URL});
+const auth = firebase.auth();
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+const FIELDS = ["fullname","email","password","youtube","instagram"];
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = window.matchMedia("(pointer:fine)").matches;
+
+let submitting = false;
+
+/* ---------- field state ---------- */
+function setBad(id, msg){
+  const f = $("f-" + id);
+  f.classList.add("bad");
+  f.querySelector(".input").classList.add("invalid");
+  f.querySelector(".fe").textContent = msg;
+}
+function clearBad(id){
+  const f = $("f-" + id);
+  f.classList.remove("bad");
+  f.querySelector(".input").classList.remove("invalid");
+}
+function clearAll(){
+  FIELDS.forEach(clearBad);
+  $("error").textContent = "";
+  $("notification").classList.remove("show");
 }
 
-/* ---------- TOPBAR ---------- */
-const topbar=$("topbar");
-const onScroll=()=>topbar.classList.toggle("scrolled",scrollY>6);
-onScroll();addEventListener("scroll",onScroll,{passive:true});
-
-/* ---------- FORM TOGGLE ---------- */
-$("toggleForm").addEventListener("click",()=>{
-  const open=$("addForm").classList.toggle("show");
-  $("toggleForm").classList.toggle("open",open);
-  if(open)loadArtistOptions();
-});
-
-/* ---------- AUTH CHECK ---------- */
-auth.onAuthStateChanged(user=>{
-  if(!user){location.href=LOGIN_URL;return}
-  $("adminEmail").textContent=user.email||"-";
-  db.ref("admins/"+user.uid).once("value").then(async snap=>{
-    if(!snap.exists()){
-      await showAlert("Akun ini tidak terdaftar sebagai admin.","Akses Ditolak","danger");
-      auth.signOut();return;
-    }
-    loadReleases();
-  }).catch(err=>console.error("Admin verification error:",err));
-});
-
-/* ---------- CARI AKUN ARTIST (FORM MANUAL) ---------- */
-let artistOptions=[],selectedArtist=null;
-function loadArtistOptions(){
-  const input=$("manualEmail");
-  input.value="";selectedArtist=null;$("manualArtistUid").value="";
-  $("selectedInfo").textContent="Ketik email atau nama artist, lalu pilih akun yang sesuai.";
-  $("artistRes").hidden=true;input.placeholder="Memuat daftar akun...";
-  db.ref("users").once("value").then(snap=>{
-    artistOptions=[];
-    snap.forEach(c=>{const d=c.val()||{};if(d.email)artistOptions.push({uid:c.key,email:d.email,name:d.nama||d.name||d.displayName||d.artist||""})});
-    artistOptions.sort((a,b)=>a.email.localeCompare(b.email));
-    input.placeholder=artistOptions.length?"Cari email atau nama artist...":"Tidak ada akun artist ditemukan";
-  }).catch(err=>{console.error(err);input.placeholder="Gagal memuat akun. Coba lagi."});
+/* bar atas = progres pengisian form */
+function updateProg(){
+  const n = FIELDS.filter(id => $(id).value.trim().length > 0).length;
+  $("prog").style.transform = "scaleX(" + (n / FIELDS.length) + ")";
 }
-$("manualEmail").addEventListener("input",()=>{
-  const q=$("manualEmail").value.trim().toLowerCase(),res=$("artistRes");
-  selectedArtist=null;$("manualArtistUid").value="";
-  $("selectedInfo").textContent="Pilih akun dari hasil pencarian.";
-  res.innerHTML="";
-  if(!q){res.hidden=true;return}
-  const m=artistOptions.filter(u=>u.email.toLowerCase().includes(q)||u.name.toLowerCase().includes(q)).slice(0,20);
-  if(!m.length)res.innerHTML='<div class="a-empty">Akun tidak ditemukan.</div>';
-  m.forEach(u=>{
-    const b=document.createElement("button");b.type="button";b.className="a-item";
-    b.innerHTML="<b>"+esc(u.email)+"</b><span>"+esc(u.name||"Nama artist tidak tersedia")+"</span>";
-    b.addEventListener("click",()=>{
-      selectedArtist=u;$("manualArtistUid").value=u.uid;$("manualEmail").value=u.email;
-      $("selectedInfo").textContent="Akun terpilih: "+u.email+(u.name?" · "+u.name:"");
-      res.hidden=true;res.innerHTML="";
-    });
-    res.appendChild(b);
-  });
-  res.hidden=false;
-});
-document.addEventListener("click",e=>{const w=document.querySelector(".a-wrap");if(w&&!w.contains(e.target))$("artistRes").hidden=true});
-
-/* ---------- YOUTUBE ---------- */
-const PH="https://placehold.co/320x180?text=YouTube+Preview";
-function parseYouTubeId(input){
-  try{
-    const u=new URL(input.trim());let id="";
-    if(u.hostname==="youtu.be"||u.hostname.endsWith(".youtu.be"))id=u.pathname.split("/").filter(Boolean)[0]||"";
-    else if(u.hostname.includes("youtube.com")){
-      if(u.pathname==="/watch")id=u.searchParams.get("v")||"";
-      else if(/^\/(embed|shorts|live)\/[^/]+/.test(u.pathname))id=u.pathname.split("/")[2]||"";
-    }
-    return /^[A-Za-z0-9_-]{11}$/.test(id)?id:"";
-  }catch(e){return ""}
-}
-async function fetchYoutubeMetadata(){
-  const id=parseYouTubeId($("manualYoutube").value);
-  if(!id){$("ytMsg").textContent="Masukkan link YouTube yang valid terlebih dahulu.";return}
-  $("ytThumb").src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  $("ytMsg").textContent="Mencoba mengambil metadata publik...";
-  try{
-    const r=await fetch("https://www.youtube.com/oembed?url="+encodeURIComponent("https://www.youtube.com/watch?v="+id)+"&format=json");
-    if(!r.ok)throw new Error("Metadata tidak tersedia");
-    const m=await r.json();
-    if(!$("manualTitle").value.trim())$("manualTitle").value=m.title||"";
-    if(!$("manualArtist").value.trim())$("manualArtist").value=m.author_name||"";
-    $("ytTitle").textContent=m.title||"Video YouTube terdeteksi";
-    $("ytChannel").textContent=m.author_name||`Video ID: ${id}`;
-    $("ytMsg").textContent="Metadata berhasil diambil. Judul dan artis masih bisa diedit.";
-  }catch(e){
-    $("ytTitle").textContent="Thumbnail siap";
-    $("ytChannel").textContent="Judul/channel tidak dapat diambil otomatis.";
-    $("ytMsg").textContent="Silakan isi judul dan artis secara manual.";
-  }
-}
-$("manualYoutube").addEventListener("input",()=>{
-  const id=parseYouTubeId($("manualYoutube").value);
-  if(id){$("ytThumb").src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;$("ytTitle").textContent="Video YouTube terdeteksi";$("ytChannel").textContent=`Video ID: ${id}`}
-});
-$("manualYoutube").addEventListener("change",fetchYoutubeMetadata);
-$("fetchYt").addEventListener("click",fetchYoutubeMetadata);
-$("ytThumb").addEventListener("error",()=>{$("ytThumb").src="https://placehold.co/320x180?text=Thumbnail+Unavailable"});
-
-/* ---------- SIMPAN RILISAN MANUAL ---------- */
-$("saveBtn").addEventListener("click",async()=>{
-  const msg=$("msg"),btn=$("saveBtn");
-  const uid=selectedArtist?selectedArtist.uid:"",email=selectedArtist?selectedArtist.email:"";
-  const youtube=$("manualYoutube").value.trim(),videoId=parseYouTubeId(youtube);
-  const title=$("manualTitle").value.trim(),artist=$("manualArtist").value.trim(),date=$("manualDate").value;
-  if(!uid)return showAlert("Pilih email akun artist terlebih dahulu.","Akun Belum Dipilih","warn");
-  if(!videoId)return showAlert("Link YouTube tidak valid. Gunakan link video YouTube yang benar.","Link Tidak Valid","warn");
-  if(!title||!artist||!date)return showAlert("Judul, artis, dan tanggal rilis wajib diisi.","Data Belum Lengkap","warn");
-  const platforms=[...document.querySelectorAll("#platformGrid input:checked")].map(e=>e.value);
-  const release={
-    title,artist,cover:`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,date,
-    ean:$("manualUpc").value.trim(),status:$("manualStatus").value,
-    label:$("manualLabel").value.trim()||"Dynotic",time:Date.now(),
-    youtube,youtubeVideoId:videoId,platforms,manualEntry:true,entrySource:"admin_manual",email
-  };
-  btn.disabled=true;btn.textContent="Menyimpan...";msg.textContent="";
-  try{
-    await db.ref("releases/"+uid).push().set(release);
-    msg.style.color="#15803d";msg.textContent="✔ Rilisan berhasil disimpan ke akun "+email+".";
-    ["manualEmail","manualYoutube","manualTitle","manualArtist","manualUpc","manualDate"].forEach(id=>$(id).value="");
-    selectedArtist=null;$("manualArtistUid").value="";$("artistRes").hidden=true;
-    $("selectedInfo").textContent="Ketik email atau nama artist, lalu pilih akun yang sesuai.";
-    $("manualLabel").value="Dynotic";$("manualStatus").value="approved";
-    document.querySelectorAll("#platformGrid input").forEach(e=>e.checked=["Spotify","YouTube Music"].includes(e.value));
-    $("ytThumb").src=PH;$("ytTitle").textContent="Preview YouTube";
-    $("ytChannel").textContent="Tempel link YouTube untuk memuat preview.";$("ytMsg").textContent="";
-    await loadReleases();
-  }catch(err){
-    console.error(err);msg.style.color="#d13a3a";
-    msg.textContent="❌ Gagal menyimpan rilisan. Periksa koneksi dan izin Firebase.";
-  }finally{btn.disabled=false;btn.textContent="Simpan Rilisan"}
-});
-
-/* ---------- LOAD & RENDER ---------- */
-function applyFilter(){
-  const q=$("searchInput").value.toLowerCase().trim();
-  filteredData=releasesData.filter(d=>(d.email||"").toLowerCase().includes(q)||(d.artist||"").toLowerCase().includes(q)||(d.title||"").toLowerCase().includes(q));
-}
-function loadReleases(){
-  return Promise.all([db.ref("users").once("value"),db.ref("releases").once("value")]).then(([us,rs])=>{
-    const emails={};
-    us.forEach(u=>{emails[u.key]=(u.val()||{}).email||"-"});
-    const all=[];
-    rs.forEach(u=>{u.forEach(r=>{const v=r.val()||{};all.push({uid:u.key,rid:r.key,email:emails[u.key]||v.email||"-",...v})})});
-    all.sort((a,b)=>(b.time||0)-(a.time||0));
-    releasesData=all;applyFilter();
-    let saved=1;try{saved=parseInt(localStorage.getItem("lastPage"),10)||1;localStorage.removeItem("lastPage")}catch(e){}
-    renderPage(saved);
-  }).catch(err=>{
-    console.error("Gagal memuat releases:",err);
-    $("releaseList").innerHTML='<div class="empty" style="color:#d13a3a;grid-column:1/-1">Gagal memuat rilisan. Periksa koneksi atau izin Firebase.</div>';
-  });
-}
-function statusBadge(s){
-  if(s==="approved")return'<span class="status st-active">Approved</span>';
-  if(s==="schedule")return'<span class="status st-sch">Schedule</span>';
-  if(s==="rejected")return'<span class="status st-off">Rejected</span>';
-  if(s==="proses"||s==="process")return'<span class="status st-proc">Process</span>';
-  return'<span class="status st-pending">'+esc((s||"pending").charAt(0).toUpperCase()+(s||"pending").slice(1))+'</span>';
-}
-function closeMenus(){document.querySelectorAll(".menu-dropdown.show").forEach(m=>m.classList.remove("show"))}
-document.addEventListener("click",closeMenus);
-
-function releaseRow(d){
-  const el=document.createElement("div");el.className="user";
-  const ava=d.cover?'<img src="'+esc(d.cover)+'" alt="" loading="lazy">':esc((d.title||"-").charAt(0).toUpperCase());
-  el.innerHTML=
-    '<div class="u-ava">'+ava+'</div>'+
-    '<div class="u-info"><div class="u-name">'+esc(d.title||"-")+'</div>'+
-      '<div class="u-email">'+esc(d.artist||"-")+' · '+esc(d.email||"-")+'</div>'+
-      '<div class="u-meta">'+statusBadge(d.status)+'</div></div>'+
-    '<div class="u-actions"><button class="detail-btn" type="button" data-a="detail">Detail</button>'+
-      '<div class="menu-wrap"><button class="menu-btn" type="button" aria-label="Menu aksi"><svg class="i"><use href="#i-dots"/></svg></button>'+
-      '<div class="menu-dropdown">'+
-        '<button type="button" data-a="process"><i class="mi tone-info"><svg class="i"><use href="#i-clock"/></svg></i><span><b>Proses</b><small>Tandai sedang diproses</small></span></button>'+
-        '<button type="button" data-a="approve"><i class="mi tone-success"><svg class="i"><use href="#i-check"/></svg></i><span><b>Approve</b><small>Pilih template dan kirim email</small></span></button>'+
-        '<button type="button" data-a="schedule"><i class="mi tone-info"><svg class="i"><use href="#i-cal"/></svg></i><span><b>Schedule</b><small>Tunggu jadwal rilis</small></span></button>'+
-        '<button type="button" data-a="reject"><i class="mi tone-danger"><svg class="i"><use href="#i-xc"/></svg></i><span><b>Reject</b><small>Pilih alasan dan kirim email</small></span></button>'+
-        '<hr>'+
-        '<button type="button" data-a="account"><i class="mi tone-warn"><svg class="i"><use href="#i-swap"/></svg></i><span><b>Ganti Akun Artist</b><small>Pindahkan ke akun lain</small></span></button>'+
-        '<button type="button" data-a="delete" class="danger"><i class="mi tone-danger"><svg class="i"><use href="#i-trash"/></svg></i><span><b>Delete</b><small>Hapus permanen</small></span></button>'+
-      '</div></div></div>';
-  const dd=el.querySelector(".menu-dropdown");
-  el.querySelector(".detail-btn").addEventListener("click",()=>openPlatform(d.uid,d.rid));
-  el.querySelector(".menu-btn").addEventListener("click",e=>{
-    e.stopPropagation();const was=dd.classList.contains("show");closeMenus();dd.classList.remove("up");dd.classList.toggle("show",!was);
-    if(!was&&dd.getBoundingClientRect().bottom>innerHeight-90)dd.classList.add("up");
-  });
-  dd.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{
-    closeMenus();const a=b.dataset.a;
-    if(a==="process")processRelease(d.uid,d.rid);
-    if(a==="approve")openComposer("approve",d.uid,d.rid);
-    if(a==="schedule")scheduleRelease(d.uid,d.rid);
-    if(a==="reject")openComposer("reject",d.uid,d.rid);
-    if(a==="account")openAccountPicker(d.uid,d.rid);
-    if(a==="delete")deleteRelease(d.uid,d.rid);
-  }));
-  return el;
-}
-function renderPage(page){
-  const list=$("releaseList");list.innerHTML="";
-  const total=Math.max(1,Math.ceil(filteredData.length/perPage));
-  currentPage=Math.min(Math.max(1,page||1),total);
-  const rows=filteredData.slice((currentPage-1)*perPage,currentPage*perPage);
-  if(!rows.length){list.innerHTML='<div class="empty" style="grid-column:1/-1">Tidak ada rilisan ditemukan.</div>'}
-  else rows.forEach(d=>list.appendChild(releaseRow(d)));
-  $("pageInfo").textContent="Page "+currentPage+" of "+total;
-  $("prevPage").disabled=currentPage===1;$("nextPage").disabled=currentPage>=total;
-}
-$("prevPage").addEventListener("click",()=>renderPage(currentPage-1));
-$("nextPage").addEventListener("click",()=>renderPage(currentPage+1));
-let searchTimer;
-$("searchInput").addEventListener("input",()=>{
-  clearTimeout(searchTimer);
-  searchTimer=setTimeout(()=>{applyFilter();renderPage(1)},250);
-});
-function openPlatform(uid,rid){
-  if(!uid||!rid)return showAlert("ID akun atau ID rilisan tidak ditemukan.","Data Tidak Lengkap","warn");
-  try{localStorage.setItem("lastPage",currentPage)}catch(e){}
-  location.href=`/releases/release-details?uid=${encodeURIComponent(uid)}&rid=${encodeURIComponent(rid)}`;
-}
-
-/* ---------- STATUS ---------- */
-function applyStatus(uid,rid,status){
-  return db.ref(`releases/${uid}/${rid}/status`).set(status).then(()=>{
-    const item=releasesData.find(r=>r.uid===uid&&r.rid===rid);if(item)item.status=status;
-    const f=filteredData.find(r=>r.uid===uid&&r.rid===rid);if(f)f.status=status;
-    renderPage(currentPage);
-  });
-}
-function statusError(e){return showAlert("Status rilisan tidak bisa diperbarui.\n\n"+e.message,"Gagal Memperbarui Status","danger")}
-async function processRelease(uid,rid){
-  if(await showConfirm("Rilisan akan ditandai sedang diproses.","Tandai sebagai Proses?",{tone:"info",icon:"clock",ok:"Tandai Proses"}))
-    applyStatus(uid,rid,"proses").catch(statusError);
-}
-async function scheduleRelease(uid,rid){
-  if(await showConfirm("Rilisan sudah disetujui, tetapi masih menunggu jadwal rilis.","Tetapkan ke Schedule?",{tone:"info",icon:"cal",ok:"Schedule"}))
-    applyStatus(uid,rid,"schedule").catch(statusError);
-}
-
-/* ---------- TEMPLATE EMAIL ---------- */
-function fmtDate(s){
-  if(!s||s==="-")return "-";
-  const d=new Date(s+"T00:00:00");
-  return isNaN(d)?s:d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-}
-function detailsBlock(c){
-  return `Detail Rilisan\nJudul : ${c.title}\nArtis : ${c.artist}\nTanggal Rilis : ${c.date}\nUPC : ${c.upc}`;
-}
-function getTemplates(kind,c){
-  const d=detailsBlock(c);
-  if(kind==="approve")return[
-    {id:"original",ic:"check",name:"Original",desc:"Approve standar. Rilisan diproses untuk distribusi.",
-     subject:`Rilisan Disetujui - ${c.title}`,
-     body:`Halo,\n\nKabar baik! Rilisan Anda telah disetujui dan diproses untuk distribusi.\n\n${d}\n\nMohon menunggu selagi rilisan Anda kami proses.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
-    {id:"rescheduled",ic:"cal",name:"Dijadwalkan Ulang",desc:"Approve dengan tanggal rilis yang disesuaikan.",
-     subject:`Pembaruan Jadwal Rilis - ${c.title}`,
-     body:`Halo,\n\nRilisan Anda telah disetujui, dengan penyesuaian jadwal rilis.\n\n${d}\n\nTanggal rilis di atas mengikuti jadwal terbaru yang tercatat di sistem kami.\n\nKami mohon maaf atas ketidaknyamanan ini dan terima kasih atas pengertian Anda.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
-    {id:"publisher",ic:"info",name:"Publisher (Cover to Master)",desc:"Pengajuan lagu disetujui oleh publisher yang dipilih.",pub:true,
-     subject:`Cover to Master Approval – ${c.title}`,
-     body:`Salam Dynotic Collective,\n\nKami informasikan bahwa pengajuan penggunaan lagu dengan judul "${c.title}" telah disetujui oleh publisher ${c.publisher}.\n\nUntuk informasi mengenai jadwal rilis, akan kami informasikan melalui email setelah proses penjadwalan selesai dilakukan.\n\nJika ada pertanyaan, silakan hubungi kami melalui email:\nadmin@dynotic.web.id\n\nSalam hormat,\n${SIGN_C2M}`}
-  ];
-  return[
-    {id:"license",ic:"disc",name:"Lagu tidak ada di daftar Songs Licensed",desc:"Lagu belum terdaftar di daftar Songs Licensed kami (Cover to Master).",
-     subject:`Rilisan Ditolak - Lagu Tidak Tersedia di Daftar Songs Licensed - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena lagu yang diajukan tidak tersedia di daftar Songs Licensed kami.\n\n${d}\n\nHarap mengecek daftar Songs Licensed melalui link di bawah ini:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu tersebut tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
-    {id:"samename",ic:"info",name:"Judul sama, lagu berbeda",desc:"Judul ada di daftar Songs Licensed, tetapi itu lagu yang berbeda (Cover to Master).",
-     subject:`Rilisan Ditolak - Judul Sama, Lagu Berbeda - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui. Judul lagu yang diajukan memang ada di daftar Songs Licensed kami, tetapi lagu tersebut berbeda dengan lagu yang Anda ajukan (komposer dan versinya tidak sama). Dengan begitu, lagu yang Anda ajukan belum terdaftar di daftar Songs Licensed kami.\n\n${detailsBlock(c)}\n\nMohon periksa kembali daftar Songs Licensed melalui link di bawah ini, dan pastikan judul serta komposer lagunya sesuai dengan lagu yang Anda maksud:\n${SONG_LICENSE_URL}\n\nAnda dapat mengajukan kembali setelah memastikan lagu yang dimaksud tersedia di daftar tersebut.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
-    {id:"composer",ic:"users",name:"Komposer tidak tersedia",desc:"Komposer tidak tersedia atau sudah tidak bekerja sama lagi (Cover to Master).",
-     subject:`Rilisan Ditolak - Komposer Tidak Tersedia - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, pengajuan rilisan Anda belum dapat kami setujui karena komposer dari lagu yang diajukan tidak tersedia, atau sudah tidak bekerja sama lagi dengan kami.\n\n${d}\n\nSilakan memilih lagu lain dari komposer yang masih bekerja sama dengan kami, lalu ajukan kembali.\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_C2M}`},
-    {id:"copyright",ic:"alert",name:"Hak cipta / lisensi",desc:"Reject umum karena potensi pelanggaran hak cipta atau masalah lisensi.",
-     subject:`Rilisan Ditolak - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, rilisan Anda tidak dapat kami setujui karena berpotensi melanggar hak cipta atau terdapat masalah lisensi.\n\n${d}\n\nSilakan tinjau kembali rilisan Anda dan hubungi tim support kami jika membutuhkan penjelasan lebih lanjut.\n\nSalam hormat,\n${SIGN_DEFAULT}`},
-    {id:"other",ic:"chat",name:"Alasan lain (tulis sendiri)",desc:"Template kosong, isi alasan penolakan secara manual.",
-     subject:`Rilisan Ditolak - ${c.title}`,
-     body:`Halo,\n\nMohon maaf, rilisan Anda belum dapat kami setujui dengan alasan berikut:\n\n[Tulis alasan penolakan di sini]\n\n${d}\n\nJika ada pertanyaan, silakan hubungi tim support kami.\n\nSalam hormat,\n${SIGN_DEFAULT}`}
-  ];
-}
-
-/* ---------- COMPOSER (APPROVE / REJECT) ---------- */
-let C=null;
-async function openComposer(kind,uid,rid){
-  const item=releasesData.find(r=>r.uid===uid&&r.rid===rid);
-  if(!item)return showAlert("Rilisan tidak ditemukan. Muat ulang halaman.","Rilisan Tidak Ditemukan","warn");
-  showLoading("Menyiapkan template...");
-  let rel=item;
-  try{rel=(await db.ref(`releases/${uid}/${rid}`).once("value")).val()||item}
-  catch(err){console.error(err);hideLoading();return showAlert("Tanggal rilis dan UPC tidak bisa diambil. Periksa koneksi lalu coba lagi.","Gagal Membuka Template","danger")}
-  hideLoading();
-  const ctx={title:rel.title||"-",artist:rel.artist||"-",date:fmtDate(rel.date),upc:String(rel.ean||rel.upc||"").trim()||"-",publisher:PUBLISHERS[0]};
-  C={kind,uid,rid,ctx,email:item.email||"",idx:0,tpls:[]};
-  const ok=kind==="approve";
-  setIcon($("cmpIcon"),ok?"success":"danger",ok?"check":"xc");
-  $("cmpTitle").textContent=ok?"Approve Rilisan":"Reject Rilisan";
-  $("cmpSub").textContent=ctx.title+" · "+ctx.artist;
-  $("cmpTo").textContent=C.email&&C.email!=="-"?C.email:"Email artis tidak ditemukan";
-  const bx=$("composerModal").querySelector(".box");bx.classList.toggle("k-approve",ok);bx.classList.toggle("k-reject",!ok);
-  const send=$("cmpSend");
-  send.textContent=ok?"Approve & Kirim Email":"Reject & Kirim Email";
-  send.className="btn btn-main "+(ok?"btn-success":"btn-danger");
-  const sel=$("cmpPublisher");
-  sel.innerHTML=PUBLISHERS.map(p=>'<option value="'+esc(p)+'">'+esc(p)+'</option>').join("");
-  C.tpls=getTemplates(kind,ctx);
-  selectTemplate(0);
-  $("composerModal").classList.add("show");
-}
-function selectTemplate(i){
-  C.idx=i;C.tpls=getTemplates(C.kind,C.ctx);
-  const t=C.tpls[i];
-  $("cmpTpls").innerHTML="";
-  C.tpls.forEach((x,n)=>{
-    const b=document.createElement("button");b.type="button";b.className="tpl"+(n===i?" sel":"");
-    b.setAttribute("aria-pressed",String(n===i));
-    b.innerHTML='<span class="ti"><svg class="i"><use href="#i-'+x.ic+'"/></svg></span><span class="tx"><b>'+esc(x.name)+'</b><span class="d">'+esc(x.desc)+'</span></span><span class="chk"></span>';
-    b.addEventListener("click",()=>selectTemplate(n));
-    $("cmpTpls").appendChild(b);
-  });
-  $("cmpPubWrap").hidden=!t.pub;
-  $("cmpSubject").value=t.subject;$("cmpBody").value=t.body;
-  updateNote();
-}
-$("cmpPublisher").addEventListener("change",()=>{
-  if(!C)return;C.ctx.publisher=$("cmpPublisher").value;selectTemplate(C.idx);
-});
-function emailOk(){return /^\S+@\S+\.\S+$/.test(C.email||"")}
-function pendingPlaceholder(){
-  const b=$("cmpBody").value;
-  if(b.includes("GANTI-DENGAN-LINK"))return "Link Songs Licensed belum diisi. Ganti nilai SONG_LICENSE_URL di kode, atau edit langsung teks di atas.";
-  if(b.includes("[Tulis alasan"))return "Alasan penolakan belum ditulis. Ganti teks dalam tanda kurung siku.";
-  return "";
-}
-function updateNote(){
-  const n=$("cmpNote"),p=pendingPlaceholder();
-  let msg="",err=false;
-  if(!emailOk()){msg="Email artis tidak valid atau tidak ditemukan, jadi email tidak bisa dibuka. Anda tetap bisa mengubah status saja.";err=true}
-  else if(p)msg=p;
-  n.hidden=!msg;n.textContent=msg;n.className="notice"+(err?" err":"");
-  $("cmpSend").disabled=!emailOk();
-}
-$("cmpBody").addEventListener("input",updateNote);
-function closeComposer(){$("composerModal").classList.remove("show");C=null}
-async function submitComposer(sendMail){
-  if(!C)return;
-  const subject=$("cmpSubject").value.trim(),body=$("cmpBody").value;
-  if(sendMail){
-    const p=pendingPlaceholder();
-    if(p)return showAlert(p,"Template Belum Lengkap","warn");
-    if(!subject||!body.trim())return showAlert("Subjek dan isi email tidak boleh kosong.","Email Belum Lengkap","warn");
-  }
-  const {kind,uid,rid,email}=C;
-  const ok=kind==="approve";
-  const proceed=await showConfirm(
-    ok?"Status rilisan akan diubah menjadi Approved"+(sendMail?" dan email dikirim ke artis.":".")
-      :"Status rilisan akan diubah menjadi Rejected"+(sendMail?" dan email dikirim ke artis.":".")+"\n\nTindakan ini tidak bisa dibatalkan.",
-    ok?"Approve rilisan ini?":"Reject rilisan ini?",
-    {tone:ok?"success":"danger",icon:ok?"check":"xc",ok:ok?"Ya, Approve":"Ya, Reject",danger:!ok});
-  if(!proceed)return;
-  showLoading("Memperbarui status...");
-  try{
-    await applyStatus(uid,rid,ok?"approved":"rejected");
-    hideLoading();closeComposer();
-    if(sendMail)openMail(email,subject,body);
-  }catch(e){hideLoading();statusError(e)}
-}
-let mailMode="std";
-try{mailMode=localStorage.getItem("mailMode")==="zoho"?"zoho":"std"}catch(e){}
-function paintMode(){document.querySelectorAll("#cmpMode button").forEach(b=>b.classList.toggle("on",b.dataset.m===mailMode))}
-document.querySelectorAll("#cmpMode button").forEach(b=>b.addEventListener("click",()=>{
-  mailMode=b.dataset.m;try{localStorage.setItem("mailMode",mailMode)}catch(e){}paintMode();
+FIELDS.forEach(id => $(id).addEventListener("input", () => {
+  clearBad(id);
+  $("error").textContent = "";
+  $("notification").classList.remove("show");
+  updateProg();
 }));
-paintMode();
-function openMail(email,subject,body){
-  const b=mailMode==="zoho"?body.replace(/\r?\n/g,"<br>"):body.replace(/\r?\n/g,"\r\n");
-  location.href=`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(b)}`;
-}
-function bodyToHtml(body){
-  return body.split(/\n{2,}/).map(par=>'<p style="margin:0 0 14px">'+esc(par).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1">$1</a>').replace(/\n/g,"<br>")+"</p>").join("");
-}
-$("cmpCopy").addEventListener("click",async()=>{
-  const body=$("cmpBody").value,btn=$("cmpCopy");
-  let ok=false;
-  try{
-    if(window.ClipboardItem&&navigator.clipboard.write){
-      await navigator.clipboard.write([new ClipboardItem({"text/html":new Blob([bodyToHtml(body)],{type:"text/html"}),"text/plain":new Blob([body],{type:"text/plain"})})]);ok=true;
-    }else{await navigator.clipboard.writeText(body);ok=true}
-  }catch(e){try{await navigator.clipboard.writeText(body);ok=true}catch(e2){}}
-  btn.textContent=ok?"Tersalin ✓":"Gagal menyalin";
-  setTimeout(()=>{btn.textContent="Salin email"},1800);
-});
-$("cmpSend").addEventListener("click",()=>submitComposer(true));
-$("cmpStatusOnly").addEventListener("click",()=>submitComposer(false));
 
-/* ---------- GANTI AKUN ARTIST ---------- */
-let accUsers=null,accSel=null,accCtx=null;
-function renderAccList(){
-  const q=$("accSearch").value.trim().toLowerCase(),list=$("accList");
-  list.innerHTML="";
-  if(!accUsers){list.innerHTML='<div class="a-empty">Memuat daftar akun...</div>';return}
-  const m=accUsers.filter(u=>!q||u.email.toLowerCase().includes(q)||u.name.toLowerCase().includes(q)).slice(0,30);
-  if(!m.length){list.innerHTML='<div class="a-empty">Akun tidak ditemukan.</div>';return}
-  m.forEach(u=>{
-    const cur=u.uid===accCtx.uid;
-    const b=document.createElement("button");b.type="button";
-    b.className="a-item"+(accSel&&accSel.uid===u.uid?" sel":"");b.disabled=cur;
-    b.innerHTML="<b>"+esc(u.email)+"</b><span>"+esc(cur?"Akun saat ini":(u.name||"Nama artist tidak tersedia"))+"</span>";
-    b.addEventListener("click",()=>{accSel=u;$("accNext").disabled=false;renderAccList()});
-    list.appendChild(b);
-  });
+/* ---------- social URL ---------- */
+function normalizeUrl(v){
+  v = v.trim();
+  if(!v) return "";
+  return /^https?:\/\//i.test(v) ? v : "https://" + v;
 }
-async function openAccountPicker(uid,rid){
-  const item=releasesData.find(r=>r.uid===uid&&r.rid===rid);
-  if(!item)return showAlert("Rilisan tidak ditemukan. Muat ulang halaman.","Rilisan Tidak Ditemukan","warn");
-  accCtx={uid,rid};accSel=null;$("accNext").disabled=true;$("accSearch").value="";
-  const ava=item.cover?'<img src="'+esc(item.cover)+'" alt="">':esc((item.title||"-").charAt(0).toUpperCase());
-  $("accChip").innerHTML='<div class="u-ava">'+ava+'</div><div style="min-width:0"><b>'+esc(item.title||"-")+'</b><span>'+esc(item.artist||"-")+' · '+esc(item.email||"-")+'</span></div>';
-  $("accountModal").classList.add("show");
-  if(!accUsers){
-    renderAccList();
+function validSocial(v, type){
+  try{
+    const u = new URL(normalizeUrl(v));
+    const h = u.hostname.toLowerCase().replace(/^(www\.|m\.)/, "");
+    const hosts = type === "youtube" ? ["youtube.com","youtu.be"] : ["instagram.com"];
+    return hosts.includes(h) && u.pathname.replace(/\//g, "").length > 0;
+  }catch(e){ return false; }
+}
+
+/* ---------- password ---------- */
+$("eye").addEventListener("click", () => {
+  const p = $("password");
+  const show = p.type === "password";
+  p.type = show ? "text" : "password";
+  $("eye").setAttribute("aria-pressed", String(show));
+  $("eye").setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+  $("eye").innerHTML = '<svg class="i"><use href="#' + (show ? "i-eye-off" : "i-eye") + '"/></svg>';
+  p.focus();
+});
+function strength(p){
+  if(!p) return 0;
+  let s = 0;
+  if(p.length >= 6) s++;
+  if(p.length >= 10) s++;
+  if(/[a-z]/.test(p) && /[A-Z]/.test(p)) s++;
+  if(/\d/.test(p) && /[^A-Za-z0-9]/.test(p)) s++;
+  else if(/\d|[^A-Za-z0-9]/.test(p) && p.length >= 8) s++;
+  return Math.min(4, p.length < 6 ? 1 : Math.max(1, s));
+}
+const LABELS = ["Gunakan 8+ karakter dengan huruf besar, angka, atau simbol.","Terlalu lemah","Cukup","Bagus","Kuat"];
+$("password").addEventListener("input", e => {
+  const v = e.target.value, s = strength(v);
+  $("meter").dataset.s = v ? s : 0;
+  $("strengthText").textContent = v ? LABELS[s] : LABELS[0];
+});
+
+/* ---------- UI ---------- */
+function setLoading(on){
+  $("registerBtn").disabled = on;
+  $("registerBtn").classList.toggle("loading", on);
+  $("btnText").textContent = on ? "Mengirim..." : "Create account";
+}
+function showNotice(title, msg){
+  $("error").textContent = "";
+  $("noticeTitle").textContent = title;
+  $("noticeMessage").textContent = msg;
+  $("notification").classList.add("show");
+}
+
+/* ---------- REGISTER ---------- */
+async function register(){
+
+  if(submitting) return;
+  clearAll();
+
+  const fullname = $("fullname").value.trim();
+  const email = $("email").value.trim();
+  const password = $("password").value;
+  const youtube = normalizeUrl($("youtube").value);
+  const instagram = normalizeUrl($("instagram").value);
+
+  let firstBad = null;
+  const bad = (id, msg) => { setBad(id, msg); if(!firstBad) firstBad = id; };
+
+  if(!fullname) bad("fullname", "Nama lengkap wajib diisi.");
+  else if(fullname.length < 3) bad("fullname", "Nama minimal 3 karakter.");
+
+  if(!email) bad("email", "Email wajib diisi.");
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) bad("email", "Format email tidak valid.");
+
+  if(!password) bad("password", "Password wajib diisi.");
+  else if(password.length < 6) bad("password", "Password minimal 6 karakter.");
+
+  if(!youtube) bad("youtube", "Link YouTube wajib diisi.");
+  else if(!validSocial(youtube, "youtube")) bad("youtube", "Masukkan link channel YouTube yang valid.");
+
+  if(!instagram) bad("instagram", "Link Instagram wajib diisi.");
+  else if(!validSocial(instagram, "instagram")) bad("instagram", "Masukkan link profil Instagram yang valid.");
+
+  if(firstBad){
+    $("error").textContent = "Periksa kembali data yang ditandai.";
+    $(firstBad).focus();
+    return;
+  }
+
+  submitting = true;
+  setLoading(true);
+
+  let user = null;
+
+  try{
+
+    const credential = await auth.createUserWithEmailAndPassword(email, password);
+    user = credential.user;
+
     try{
-      const us=await db.ref("users").once("value");
-      accUsers=[];
-      us.forEach(c=>{const d=c.val()||{};if(d.email)accUsers.push({uid:c.key,email:d.email,name:d.nama||d.name||d.displayName||d.artist||""})});
-      accUsers.sort((a,b)=>a.email.localeCompare(b.email));
-    }catch(err){
-      console.error(err);closeAccountPicker();
-      return showAlert("Daftar akun tidak bisa dimuat. Periksa koneksi dan izin Firebase.","Gagal Memuat Akun","danger");
+      await db.ref("users/" + user.uid).set({
+        uid: user.uid,
+        nama: fullname,
+        email: email,
+        youtube: youtube,
+        instagram: instagram,
+        saldo: 0,
+        status: "non-active",              // menunggu aktivasi manual dari admin
+        labelId: LABEL_ID,                 // sidik jari: label/sublabel asal
+        labelName: LABEL_NAME,
+        registeredFrom: location.hostname, // sidik jari: domain tempat mendaftar
+        timestamp: new Date().toISOString()
+      });
+    }catch(dbErr){
+      // Hindari akun Auth yatim tanpa data profil
+      console.error("Gagal menyimpan profil:", dbErr);
+      try{ await user.delete(); }catch(e){ console.error(e); }
+      throw { code:"app/profile-failed" };
     }
-  }
-  renderAccList();
-  setTimeout(()=>$("accSearch").focus(),150);
-}
-function closeAccountPicker(){$("accountModal").classList.remove("show")}
-$("accSearch").addEventListener("input",renderAccList);
-$("accNext").addEventListener("click",async()=>{
-  if(!accSel||!accCtx)return;
-  const {uid,rid}=accCtx,target=accSel;
-  closeAccountPicker();
-  try{
-    showLoading("Memeriksa rilisan...");
-    const snap=await db.ref(`releases/${uid}/${rid}`).once("value");
-    hideLoading();
-    if(!snap.exists())return showAlert("Rilisan lama tidak ditemukan. Muat ulang halaman.","Rilisan Tidak Ditemukan","warn");
-    const release=snap.val()||{};
-    const ok=await showConfirm("Judul: "+(release.title||"-")+"\nArtis: "+(release.artist||"-")+"\nKe akun: "+target.email+"\n\nData rilisan akan dipindahkan dari akun lama ke akun tujuan.","Pindahkan Rilisan?",{tone:"info",icon:"swap",ok:"Pindahkan"});
-    if(!ok)return;
-    showLoading("Memindahkan rilisan...");
-    const newKey=db.ref(`releases/${target.uid}`).push().key;
-    release.email=target.email;
-    await db.ref().update({[`releases/${target.uid}/${newKey}`]:release,[`releases/${uid}/${rid}`]:null});
-    hideLoading();
-    showAlert("Rilisan berhasil dipindahkan ke akun "+target.email+".","Rilisan Dipindahkan","success");
-    loadReleases();
-  }catch(err){
-    hideLoading();console.error("Gagal memindahkan rilisan:",err);
-    showAlert("Rilisan tidak bisa dipindahkan. Periksa koneksi dan izin Firebase.\n\n"+err.message,"Gagal Memindahkan","danger");
-  }
-});
 
-/* ---------- HAPUS ---------- */
-async function deleteRelease(uid,rid){
-  if(!await showConfirm("Rilisan akan dihapus permanen dan tidak bisa dikembalikan.","Hapus rilisan ini?",{tone:"danger",icon:"trash",ok:"Hapus",danger:true}))return;
-  showLoading("Menghapus rilisan...");
-  db.ref(`releases/${uid}/${rid}`).remove().then(()=>{
-    hideLoading();showAlert("Rilisan berhasil dihapus.","Rilisan Dihapus","success");loadReleases();
-  }).catch(e=>{hideLoading();showAlert("Rilisan tidak bisa dihapus.\n\n"+e.message,"Gagal Menghapus","danger")});
-}
+    // Tanpa verifikasi email: akun menunggu aktivasi admin, jadi keluar dulu
+    try{ await auth.signOut(); }catch(e){ console.error(e); }
 
-/* ===== EMAIL BERDESAIN UNGU (sama seperti email royalti) ===== */
-const MAIL_BRAND = "Dynotic Collective";
-const MAIL_LOGO = "https://dynoticcollective.com/assets/logo/logo2.png";
-const MAIL_F = "font-family:Arial,Helvetica,sans-serif;";
-/* URL Cloudflare Worker pengirim email Zoho (sama seperti halaman Royalty) */
-const MAIL_API = "https://dynotic-mail.dynotic-bot.workers.dev";
+    $("prog").style.transform = "scaleX(1)";
+    $("formWrap").style.display = "none";
+    $("done").classList.add("show");
+    window.scrollTo({ top:0, behavior:"smooth" });
 
-function mailHtml(subject, body){
-  const rejected = /ditolak/i.test(subject);
-  const pill = rejected ? ["\u2022 DITOLAK", "#fee2e2", "#b91c1c"] : ["\u2713 DISETUJUI", "#dcfce7", "#166534"];
-  const parts = String(body).split(/\n*Salam hormat,\n/);
-  const main = parts[0], sig = (parts[1] || "").split("\n").filter(Boolean);
-  const link = t => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" style="color:#5b5499;font-weight:bold">$1</a>');
-  const P = "margin:0 0 18px;font-size:14px;line-height:24px;color:#3b3d49;" + MAIL_F;
-  const html = main.split(/\n{2,}/).map(par => {
-    if(/^Detail Rilisan\n/.test(par)){
-      const rows = par.split("\n").slice(1).map(l => {
-        const i = l.indexOf(":"); if(i < 0) return "";
-        return '<tr><td width="110" valign="top" style="padding:6px 0;font-size:13px;line-height:20px;color:#6f7280;' + MAIL_F + '">' + esc(l.slice(0, i).trim()) + '</td>' +
-          '<td valign="top" style="padding:6px 0;font-size:13px;line-height:20px;font-weight:bold;color:#14141a;' + MAIL_F + '">' + esc(l.slice(i + 1).trim()) + '</td></tr>';
-      }).join("");
-      return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f6f5fc" style="margin:0 0 20px;background:#f6f5fc;border:1px solid #ececf3;border-radius:12px"><tr><td style="padding:12px 18px">' +
-        '<p style="margin:0 0 4px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.6px;color:#8a8d9b;' + MAIL_F + '">DETAIL RILISAN</p>' +
-        '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' + rows + '</table></td></tr></table>';
+  }catch(error){
+
+    console.error(error);
+
+    switch(error.code){
+      case "auth/email-already-in-use":
+        setBad("email", "Email ini sudah terdaftar.");
+        $("email").focus();
+        showNotice("Email sudah terdaftar", "Silakan login dengan email ini. Kalau lupa password, hubungi admin.");
+        break;
+      case "auth/invalid-email":
+        setBad("email", "Format email tidak valid.");
+        break;
+      case "auth/weak-password":
+        setBad("password", "Password terlalu lemah.");
+        break;
+      case "auth/operation-not-allowed":
+        $("error").textContent = "Pendaftaran email belum diaktifkan. Hubungi support.";
+        break;
+      case "auth/too-many-requests":
+        $("error").textContent = "Terlalu banyak percobaan. Silakan coba lagi nanti.";
+        break;
+      case "auth/network-request-failed":
+        $("error").textContent = "Koneksi bermasalah. Periksa internet kamu lalu coba lagi.";
+        break;
+      case "app/profile-failed":
+        $("error").textContent = "Data profil gagal disimpan. Silakan coba lagi.";
+        break;
+      default:
+        $("error").textContent = "Pendaftaran gagal. Silakan coba kembali.";
     }
-    return '<p style="' + P + '">' + link(par).replace(/\n/g, "<br>") + '</p>';
-  }).join("");
-  const sigHtml = sig.map((l, i) => i === 0
-    ? '<b style="font-size:15px">' + esc(l) + '</b>'
-    : '<span style="color:#5b5499;font-weight:bold">' + esc(l) + '</span>').join("<br>");
-  const logo = '<img src="' + MAIL_LOGO + '" alt="' + MAIL_BRAND + '" height="30" style="display:block;border:0;height:30px;width:auto;max-width:200px;font-size:15px;font-weight:bold;color:#ffffff;' + MAIL_F + '">';
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#eceaf5" style="background:#eceaf5"><tr><td align="center" style="padding:28px 12px">' +
-    '<table role="presentation" width="580" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:580px;max-width:100%;background:#ffffff;border:1px solid #dcd9ee">' +
-    '<tr><td bgcolor="#5b5499" style="background:#5b5499;background-image:radial-gradient(circle at 92% -10%,rgba(169,163,242,.55) 0%,rgba(169,163,242,0) 55%),linear-gradient(135deg,#7772a8 0%,#4a4388 100%);padding:0">' +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">' +
-    '<tr><td style="padding:30px 34px 22px">' + logo + '</td></tr>' +
-    '<tr><td style="padding:0 34px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td height="1" bgcolor="#8d88bd" style="height:1px;line-height:1px;font-size:1px;background:#8d88bd">&nbsp;</td></tr></table></td></tr>' +
-    '<tr><td style="padding:28px 34px 34px">' +
-      '<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 16px"><tr><td bgcolor="' + pill[1] + '" style="background:' + pill[1] + ';border-radius:20px;padding:6px 13px;font-size:11px;line-height:14px;font-weight:bold;letter-spacing:1.2px;color:' + pill[2] + ';' + MAIL_F + '">' + pill[0] + '</td></tr></table>' +
-      '<p style="margin:0;font-size:26px;line-height:33px;font-weight:bold;letter-spacing:-.5px;color:#ffffff;' + MAIL_F + '">' + esc(subject) + '</p></td></tr></table></td></tr>' +
-    '<tr><td style="padding:34px;' + MAIL_F + 'color:#14141a">' + html +
-    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:10px 0 0;border-top:1px solid #ececf3"><tr><td style="padding:22px 0 0;font-size:14px;line-height:22px;color:#14141a;' + MAIL_F + '">Salam hormat,<br>' + sigHtml + '</td></tr></table></td></tr>' +
-    '<tr><td bgcolor="#14141a" style="background:#14141a;padding:24px 34px;' + MAIL_F + '">' +
-    '<p style="margin:0 0 6px;font-size:12px;line-height:16px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#ffffff;' + MAIL_F + '">' + MAIL_BRAND + '</p>' +
-    '<p style="margin:0 0 10px;font-size:11px;line-height:17px;color:#9a9db0;' + MAIL_F + '">Email ini dikirim dari ' + MAIL_BRAND + '. Apabila ada pertanyaan, cukup balas email ini.</p>' +
-    '<p style="margin:0;font-size:11px;line-height:16px;color:#6f7280;' + MAIL_F + '">&copy; ' + new Date().getFullYear() + ' ' + MAIL_BRAND + '</p></td></tr>' +
-    '</table></td></tr></table>';
-}
 
-/* kirim lewat Cloudflare Worker (Zoho), butuh login admin Firebase */
-async function sendViaWorker(to, subject, html){
-  if(!to) throw new Error("Email artis kosong");
-  const t = await auth.currentUser.getIdToken();
-  const r = await fetch(MAIL_API, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: "Bearer " + t },
-    body: JSON.stringify({ to, subject, html })
-  });
-  const j = await r.json().catch(() => ({}));
-  if(!r.ok) throw new Error(j.error || ("HTTP " + r.status));
-}
-
-/* menggantikan openMail lama: kirim email berdesain lewat Worker, cadangan: buka aplikasi email */
-async function openMail(email, subject, body){
-  showLoading("Mengirim email...");
-  try{
-    await sendViaWorker(email, subject, mailHtml(subject, body));
-    hideLoading();
-    showAlert("Email berdesain terkirim ke " + email + ".", "Email Terkirim", "success");
-  }catch(e){
-    console.error(e); hideLoading();
-    await showAlert("Email tidak bisa dikirim lewat Worker (" + (e.message || "gagal") + "). Aplikasi email akan dibuka sebagai cadangan.", "Pengiriman Gagal", "warn");
-    location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body.replace(/\r?\n/g, "\r\n"));
+    setLoading(false);
+    submitting = false;
   }
 }
+$("regForm").addEventListener("submit", e => { e.preventDefault(); register(); });
 
-/* tombol Salin email: salin versi berdesain (untuk ditempel manual bila perlu) */
+/* ================= ANIMASI ================= */
+
+/* preloader */
 (function(){
-  const copy = $("cmpCopy"), copyNew = copy.cloneNode(true);
-  copy.replaceWith(copyNew);
-  copyNew.addEventListener("click", async () => {
-    let ok = false;
-    try{
-      const subject = $("cmpSubject").value.trim(), body = $("cmpBody").value;
-      await navigator.clipboard.write([new ClipboardItem({
-        "text/html": new Blob([mailHtml(subject, body)], { type:"text/html" }),
-        "text/plain": new Blob([body], { type:"text/plain" })
-      })]);
-      ok = true;
-    }catch(e){ console.error(e); }
-    copyNew.textContent = ok ? "Tersalin \u2713" : "Gagal menyalin";
-    setTimeout(() => { copyNew.textContent = "Salin email"; }, 1800);
-  });
-  const hint = document.querySelector(".mail-hint");
-  if(hint) hint.textContent = "Isi email bisa diedit. Email dikirim berdesain lewat Worker; jika gagal, aplikasi email dibuka.";
+  const pre = $("pre");
+  let seen = false;
+  try{ seen = sessionStorage.getItem("sg-pre") === "1"; }catch(e){}
+  function end(){
+    document.body.classList.remove("ld");
+    pre.classList.add("out");
+    setTimeout(() => { pre.style.display = "none"; }, 1100);
+    try{ sessionStorage.setItem("sg-pre", "1"); }catch(e){}
+  }
+  if(seen || still){ pre.style.display = "none"; document.body.classList.remove("ld"); }
+  else setTimeout(end, 1500);
 })();
 
+/* spotlight kartu mengikuti pointer */
+document.querySelectorAll(".spot").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+/* tombol magnetik + kartu miring halus */
+if(fine && !still){
+  document.querySelectorAll("[data-mag]").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .08) + "px," + ((e.clientY - r.top - r.height / 2) * .22) + "px)";
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+  const card = $("card");
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = "perspective(1000px) rotateY(" + (x * 4) + "deg) rotateX(" + (-y * 4) + "deg)";
+  });
+  card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+
+  /* kursor cincin */
+  const cur = $("cur");
+  let cx = 0, cy = 0, tx = 0, ty = 0, raf = false;
+  function loop(){
+    cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+    cur.style.transform = "translate(" + cx + "px," + cy + "px)";
+    if(Math.abs(tx - cx) + Math.abs(ty - cy) > .5) requestAnimationFrame(loop); else raf = false;
+  }
+  window.addEventListener("pointermove", e => {
+    tx = e.clientX; ty = e.clientY;
+    cur.classList.add("act");
+    cur.classList.toggle("big", !!e.target.closest("a,button"));
+    if(!raf){ raf = true; requestAnimationFrame(loop); }
+  }, { passive:true });
+  document.addEventListener("pointerleave", () => cur.classList.remove("act"));
+}
+
+/* gelombang + partikel di latar */
+(function(){
+  const cv = $("waves"), g = cv.getContext("2d");
+  let W = 0, H = 0, t = 0, mx = .5, my = .5, mpx = -999, mpy = -999, skip = false, run = true;
+  const P = [];
+  for(let i = 0; i < 30; i++) P.push({ x:Math.random(), y:Math.random(), v:.00012 + Math.random() * .0003, s:.6 + Math.random() * 1.8, p:Math.random() * 6 });
+  function size(){ const d = 1.25; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(){
+    skip = !skip;
+    if(skip && run && !still){ requestAnimationFrame(draw); return; }
+    g.clearRect(0, 0, W, H);
+    P.forEach(q => {
+      q.y -= q.v; if(q.y < -.02){ q.y = 1.02; q.x = Math.random(); }
+      const x = q.x * W, y = q.y * H, a = Math.max(.06, .3 + .3 * Math.sin(t * 2 + q.p));
+      g.fillStyle = "rgba(255,255,255," + a + ")"; g.beginPath(); g.arc(x, y, q.s, 0, 6.283); g.fill();
+      const dx = x - mpx, dy = y - mpy;
+      if(dx * dx + dy * dy < 18000){ g.strokeStyle = "rgba(240,171,252,.38)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(mpx, mpy); g.stroke(); }
+    });
+    for(let k = 0; k < 4; k++){
+      g.beginPath();
+      const amp = 16 + k * 8 + (1 - my) * 26, base = H * (.7 + k * .035);
+      for(let x = 0; x <= W; x += 10){
+        const y = base + Math.sin(x * .006 + t * (.8 + k * .16) + k) * amp + Math.sin(x * .014 - t * .9 + mx * 6) * amp * .45;
+        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      const gr = g.createLinearGradient(0, 0, W, 0);
+      gr.addColorStop(0, "rgba(167,139,250,0)"); gr.addColorStop(.5, "rgba(240,171,252," + (.5 - k * .07) + ")"); gr.addColorStop(1, "rgba(129,140,248,0)");
+      g.strokeStyle = gr; g.lineWidth = 1.6; g.stroke();
+    }
+    t += .024;
+    if(run && !still) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener("resize", () => { size(); if(still) draw(); });
+  addEventListener("pointermove", e => { mx = e.clientX / W; my = e.clientY / H; mpx = e.clientX; mpy = e.clientY; }, { passive:true });
+  document.addEventListener("visibilitychange", () => { const v = !document.hidden; if(v && !run && !still){ run = true; draw(); } run = v; });
+})();
 </script>
+
 </body>
 </html>
