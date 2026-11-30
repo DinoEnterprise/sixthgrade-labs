@@ -4,281 +4,470 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sixthgrade Labs | Distribusi Musik untuk Artis Independen</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="description" content="Sixthgrade Labs membantu artis independen mengirim rilisan, mengelola katalog, dan memantau saldo dari satu dashboard.">
+<meta name="theme-color" content="#2a0f5c">
+<meta property="og:title" content="Sixthgrade Labs">
+<meta property="og:description" content="Rilis sekali, terdengar di mana-mana.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
+<link rel="apple-touch-icon" href="/assets/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#f7f4fc;--ink:#150a24;--muted:#625a72;--line:#ddd5ec;
-  --purple:#7c3aed;--purple-deep:#4c1d95;--purple-soft:#ebe2ff;--pink:#f472b6;--card:#ffffff;--on-purple:#ffffff;
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
-  color-scheme:light;
+:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--paper:#fcfbff;--tint:#f1eaff;--ink:#1b1033;--muted:#645a7c;--line:#e5dcf8;--max:1160px;--pad:clamp(18px,4vw,40px);--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.02}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:12px}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a78bfa,#e879f9,#7c3aed)}
+
+.glass{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.2),rgba(255,255,255,.06) 60%);border:1px solid rgba(255,255,255,.2);border-radius:28px;-webkit-backdrop-filter:blur(26px) saturate(1.6);backdrop-filter:blur(26px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(20,4,60,.4);color:#fff}
+.lite{position:relative;background:linear-gradient(155deg,#fff,rgba(243,238,255,.8));border:1px solid var(--line);border-radius:28px;box-shadow:inset 0 1px 0 #fff,0 18px 50px rgba(91,33,182,.09)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.28),transparent 62%)}
+.spot:hover::before{opacity:1}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;transition:box-shadow .25s,background .25s,transform .3s var(--ease)}
+.btn:active{scale:.97}
+.btn svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.b-main{background:linear-gradient(135deg,#a78bfa,#7c3aed 55%,#c026d3);color:#fff;box-shadow:0 12px 32px rgba(124,58,237,.45),inset 0 1px 0 rgba(255,255,255,.4)}
+.b-white{background:#fff;color:var(--royal);box-shadow:0 12px 30px rgba(20,4,60,.25)}
+.b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.b-glass:hover{background:rgba(255,255,255,.2)}
+
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:70;padding:0 var(--pad);pointer-events:none}
+.nav-in{pointer-events:auto;max-width:var(--max);margin:0 auto;height:62px;padding:0 9px 0 20px;display:flex;align-items:center;gap:16px;border-radius:999px;color:#fff;background:rgba(36,12,82,.5);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);transition:background .3s,box-shadow .3s}
+.nav.sc .nav-in{background:rgba(28,10,64,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 40px rgba(28,10,64,.3)}
+.brand img{height:32px;width:auto;max-width:190px;object-fit:contain}
+.links{display:flex;gap:2px;margin-left:auto}
+.links a{padding:9px 14px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72);transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.14);color:#fff}
+.nav-cta{display:flex;gap:8px}
+.nav .btn{min-height:44px;padding:0 20px;font-size:14px}
+
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;padding:clamp(130px,15vw,170px) 0 clamp(90px,11vw,150px);border-radius:0 0 clamp(36px,6vw,80px) clamp(36px,6vw,80px);background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%)}
+#waves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.blob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;animation:drift 24s ease-in-out infinite alternate}
+.bl1{width:520px;height:520px;background:#c026d3;opacity:.35;top:-200px;left:-140px}
+.bl2{width:460px;height:460px;background:#818cf8;opacity:.35;bottom:-220px;right:10%;animation-duration:30s}
+.gridbg{position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,70px);align-items:center}
+.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500;animation:up .9s var(--ease) both}
+.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff;animation:pulse 2s infinite}
+h1{margin-top:24px;font-size:clamp(44px,7.4vw,96px);font-weight:800}
+.w{display:inline-block;opacity:0;transform:translateY(60%) rotate(5deg);filter:blur(10px);animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards}
+.w.g{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc,#ddd1ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards,shine 6s linear infinite}
+.lead{margin-top:24px;max-width:480px;font-size:clamp(16px,1.7vw,18px);color:rgba(255,255,255,.75);animation:up 1s var(--ease) .75s both}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;animation:up 1s var(--ease) .9s both}
+.cue{position:absolute;left:50%;bottom:34px;width:24px;height:40px;margin-left:-12px;border:2px solid rgba(255,255,255,.4);border-radius:14px}
+.cue::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:3px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+
+.stage{position:relative;aspect-ratio:1;width:100%;max-width:490px;margin-left:auto;perspective:1000px;animation:up 1.2s var(--ease) .5s both}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s var(--ease)}
+.ring{position:absolute;inset:6%;border-radius:50%;border:1px solid rgba(255,255,255,.22);transform:translateZ(-60px)}
+.ring.r2{inset:-4%;border-style:dashed;border-color:rgba(255,255,255,.14);animation:spin 60s linear infinite}
+.core{position:absolute;inset:14%;display:flex;align-items:center;justify-content:center;border-radius:42px;transform:translateZ(30px);overflow:hidden}
+.core::after{content:"";position:absolute;inset:-40% -20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 6s ease-in-out 1.2s infinite}
+.core img{width:62%;max-height:62%;object-fit:contain;filter:drop-shadow(0 10px 30px rgba(124,58,237,.7))}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;animation:float 7s ease-in-out infinite}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.c1{top:2%;left:-2%;--c:#86efac;transform:translateZ(90px)}
+.c2{top:30%;right:-6%;--c:#ddd1ff;transform:translateZ(110px);animation-delay:-2s}
+.c3{bottom:20%;left:-8%;--c:#f9a8d4;transform:translateZ(100px);animation-delay:-4s}
+.c4{bottom:2%;right:4%;--c:#7dd3fc;transform:translateZ(80px);animation-delay:-1s}
+
+/* big marquee strips */
+.strips{padding:clamp(50px,7vw,90px) 0 0;overflow:hidden;transform:rotate(-2deg);margin-bottom:-10px}
+.strip{display:flex;width:max-content;gap:34px;margin-bottom:6px;animation:slide 40s linear infinite}
+.strip.rev{animation-direction:reverse;animation-duration:46s}
+.strip span{display:flex;align-items:center;gap:34px;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.04em;font-size:clamp(40px,7vw,92px);line-height:1.1;color:transparent;-webkit-text-stroke:1.5px #b9a2f0;white-space:nowrap}
+.strip span:nth-child(3n+2){color:var(--violet);-webkit-text-stroke:0}
+.strip i{width:16px;height:16px;border-radius:4px;rotate:45deg;background:linear-gradient(135deg,#a78bfa,#e879f9);flex:none;animation:spin 8s linear infinite}
+
+section{padding:clamp(64px,8vw,112px) 0 0}
+.h2{font-size:clamp(32px,4.8vw,58px);font-weight:800;max-width:740px}
+.sub{margin-top:16px;max-width:500px;color:var(--muted)}
+.head{margin-bottom:clamp(30px,4vw,52px)}
+
+/* orbit (purple) */
+.orb-sec{padding:0;margin-top:clamp(64px,8vw,112px)}
+.orb{position:relative;overflow:hidden;color:#fff;padding:clamp(50px,7vw,100px) 0;border-radius:clamp(36px,6vw,80px);background:radial-gradient(90% 120% at 85% 20%,#6d28d9,#2a0f5c 65%,var(--deep))}
+.orb .h2{color:#fff}
+.orb .sub{color:rgba(255,255,255,.7)}
+.orb-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.orbit{position:relative;aspect-ratio:1;width:100%;max-width:520px;margin-left:auto}
+.o-core{position:absolute;inset:36%;display:flex;align-items:center;justify-content:center;border-radius:50%;z-index:2;box-shadow:0 0 80px rgba(192,132,252,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.o-core img{width:62%;object-fit:contain}
+.o-ring{position:absolute;inset:var(--in);border-radius:50%;border:1px dashed rgba(255,255,255,.25);animation:spin var(--t) linear infinite}
+.o-ring.rv2{animation-direction:reverse}
+.o-chip{position:absolute;left:50%;top:0;transform:translate(-50%,-50%)}
+.o-chip.b{top:100%}
+.o-chip span{display:block;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:spin var(--t) linear infinite reverse}
+.o-ring.rv2 .o-chip span{animation-direction:normal}
+
+/* stacked features */
+.stack{display:grid;gap:26px}
+.sc{position:sticky;top:calc(98px + var(--n)*24px);display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;min-height:360px;padding:clamp(26px,4vw,50px);border-radius:34px;box-shadow:0 -14px 50px rgba(91,33,182,.1),0 30px 70px rgba(91,33,182,.14)}
+.sc h3{font-size:clamp(26px,3.4vw,40px);font-weight:800}
+.sc p{margin-top:14px;max-width:420px;color:var(--muted);font-size:16px}
+.sc.s1{background:#fff;border:1px solid var(--line)}
+.sc.s2{background:#efe7ff;border:1px solid #dccdfb}
+.sc.s3{background:linear-gradient(140deg,#7c3aed,#4c1d95);color:#fff}
+.sc.s3 p{color:rgba(255,255,255,.78)}
+.sc.s4{background:linear-gradient(140deg,#2a0f5c,var(--deep));color:#fff}
+.sc.s4 p{color:rgba(255,255,255,.7)}
+.il{position:relative;height:260px;display:flex;align-items:center;justify-content:center}
+.rip{position:absolute;width:90px;height:90px;border-radius:50%;border:2px solid var(--violet);opacity:0;animation:ripple 3.6s ease-out infinite;animation-delay:calc(var(--i)*1.2s)}
+.cdot{position:relative;width:78px;height:78px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);box-shadow:0 14px 40px rgba(124,58,237,.5)}
+.fd{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--lilac);animation:float 5s ease-in-out infinite}
+.tile{position:absolute;width:150px;height:190px;border-radius:22px;border:1px solid #cdb9f7;background:linear-gradient(160deg,#fff,#e6dbff);box-shadow:0 20px 40px rgba(91,33,182,.2);animation:fan 4s ease-in-out infinite alternate}
+.tile::before,.tile::after{content:"";position:absolute;left:18px;height:10px;border-radius:6px;background:#d4c2fa}
+.tile::before{top:130px;width:70%}.tile::after{top:152px;width:44%}
+.tile:nth-child(1){--x:-70;--r:-12}.tile:nth-child(2){--x:0;--r:0;background:linear-gradient(160deg,#c4b5fd,#7c3aed);border-color:#a78bfa}.tile:nth-child(3){--x:70;--r:12}
+.bal{width:100%;max-width:320px;overflow:visible}
+.bal .ln{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 4.5s ease-in-out infinite}
+.bal .ar{fill:url(#ag);opacity:0;animation:areain 4.5s ease-in-out infinite}
+.bal circle{fill:#fff;opacity:0;animation:areain 4.5s ease-in-out infinite}
+.chat{display:grid;gap:12px;width:100%;max-width:300px}
+.bub{padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);width:78%;opacity:0;animation:pop 8s ease-in-out infinite}
+.bub.me{margin-left:auto;background:linear-gradient(135deg,#a78bfa,#7c3aed);border:0}
+.bub i{display:block;height:8px;border-radius:5px;background:rgba(255,255,255,.4);margin-bottom:7px}
+.bub i:last-child{width:60%;margin:0}
+.bub:nth-child(2){animation-delay:1.2s}.bub:nth-child(3){animation-delay:2.4s}
+.typing{display:flex;gap:5px;width:62px}
+.typing u{width:8px;height:8px;border-radius:50%;background:#fff;animation:bounce 1s ease-in-out infinite}
+.typing u:nth-child(2){animation-delay:.15s}.typing u:nth-child(3){animation-delay:.3s}
+
+/* dashboard preview (no sample data) */
+.dash{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:center}
+.ticks{display:grid;gap:14px;margin-top:26px}
+.ticks li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.ticks b{display:block;color:var(--ink);font-size:16px}
+.ticks svg{flex:none;width:26px;height:26px;padding:6px;border-radius:50%;background:var(--violet);stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.win{padding:0;overflow:hidden;border-radius:26px;background:#fff;box-shadow:0 40px 90px rgba(76,29,149,.28);border:1px solid var(--line);transition:transform .6s var(--ease)}
+.bar{display:flex;align-items:center;gap:7px;padding:14px 18px;background:linear-gradient(90deg,#4c1d95,#7c3aed);color:rgba(255,255,255,.85);font-size:12px}
+.bar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.4)}
+.bar span{margin-left:10px}
+.win-body{display:grid;grid-template-columns:150px 1fr;min-height:340px}
+.side{padding:18px 14px;background:var(--tint);border-right:1px solid var(--line);display:grid;gap:6px;align-content:start;font-size:13px;font-weight:500;color:var(--muted)}
+.side div{padding:9px 12px;border-radius:12px}
+.side .on{background:#fff;color:var(--royal);font-weight:700;box-shadow:0 4px 14px rgba(91,33,182,.12)}
+.main{padding:20px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{padding:16px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#fff,var(--tint))}
+.sk{display:block;height:9px;border-radius:6px;background:linear-gradient(90deg,#ece4fc 20%,#f8f4ff 45%,#ece4fc 70%);background-size:220% 100%;animation:shimmer 2.2s linear infinite}
+.kpi .sk+.sk{margin-top:10px;height:18px;width:70%}
+.cht{display:block;width:100%;height:110px;margin:16px 0 8px;overflow:visible}
+.cht .ln{fill:none;stroke:#7c3aed;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2s var(--ease) .3s}
+.cht .ar{fill:url(#cg);opacity:0;transition:opacity 1.4s 1s}
+.on-view .cht .ln{stroke-dashoffset:0}.on-view .cht .ar{opacity:1}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.row .dot{width:32px;height:32px;border-radius:10px;background:var(--tint);flex:none}
+.row .sk{flex:1;max-width:55%}
+.row em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;background:#e7f9ee;color:#17803d}
+.row em.w2{background:#fff3d6;color:#9a6700}
+
+/* timeline */
+.tl{position:relative;max-width:920px;margin:0 auto;--p:0}
+.tl-line{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--line);border-radius:3px}
+.tl-line i{position:absolute;left:0;top:0;width:100%;height:calc(var(--p)*100%);border-radius:3px;background:linear-gradient(#a78bfa,#c026d3);box-shadow:0 0 18px rgba(192,38,211,.6)}
+.tl-item{position:relative;display:grid;grid-template-columns:1fr 64px 1fr;align-items:center;margin-bottom:44px}
+.tl-item:last-child{margin-bottom:0}
+.tl-dot{grid-column:2;justify-self:center;width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--line);transition:all .5s var(--ease);z-index:1}
+.tl-card{grid-column:1;padding:24px 26px;opacity:.4;transform:translateX(-26px);transition:all .8s var(--ease)}
+.tl-item:nth-child(even) .tl-card{grid-column:3;transform:translateX(26px)}
+.tl-item:nth-child(odd) .tl-card{text-align:right}
+.tl-card h3{font-size:22px;font-weight:700}
+.tl-card p{margin-top:6px;font-size:15px;color:var(--muted)}
+.lit .tl-dot{background:linear-gradient(135deg,#a78bfa,#c026d3);border-color:#fff;scale:1.35;box-shadow:0 0 0 6px rgba(167,139,250,.28),0 0 24px rgba(192,38,211,.7)}
+.lit .tl-card{opacity:1;transform:none;border-color:var(--lilac)}
+
+/* faq */
+.faqgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,64px);align-items:start}
+.faq{display:grid;gap:12px}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:20px;transition:border-color .3s,box-shadow .3s}
+.faq details[open]{border-color:var(--lilac);box-shadow:0 14px 40px rgba(91,33,182,.1)}
+.faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;font-weight:700;font-size:16px;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{width:18px;height:18px;flex:none;stroke:var(--violet);fill:none;stroke-width:2.2;stroke-linecap:round;transition:transform .3s var(--ease)}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq p{padding:0 22px 22px;color:var(--muted);font-size:15px;max-width:600px;animation:up .5s var(--ease)}
+
+/* cta */
+.cta{position:relative;padding:clamp(48px,8vw,100px) clamp(22px,5vw,60px);text-align:center;overflow:hidden;border-radius:clamp(30px,4vw,56px);color:#fff;background:linear-gradient(120deg,#4c1d95,#7c3aed,#c026d3,#4c1d95);background-size:300% 100%;animation:bgmove 12s ease-in-out infinite alternate}
+.cta .blob{opacity:.4}
+.cta h2{position:relative;margin:0 auto;font-size:clamp(34px,6vw,72px);font-weight:800;max-width:780px}
+.cta p{position:relative;margin:18px auto 0;max-width:480px;color:rgba(255,255,255,.8)}
+.cta .acts{position:relative;justify-content:center;animation:none}
+
+footer{margin-top:clamp(64px,8vw,112px);background:var(--deep);color:#fff;border-radius:clamp(30px,5vw,60px) clamp(30px,5vw,60px) 0 0;padding:clamp(40px,6vw,64px) 0 calc(20px + env(safe-area-inset-bottom,0px));overflow:hidden}
+.ft{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
+.ft img{height:34px;width:auto;max-width:190px;object-fit:contain}
+.ft p{margin-top:16px;max-width:300px;font-size:13px;color:rgba(255,255,255,.55)}
+.ft h4{font-size:13px;font-weight:600;color:rgba(255,255,255,.45);margin-bottom:14px}
+.ft a{display:block;margin-bottom:11px;font-size:14px;color:rgba(255,255,255,.8);transition:color .2s,transform .2s}
+.ft a:hover{color:#fff;transform:translateX(3px)}
+.mega{margin-top:36px;text-align:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.05em;line-height:.85;font-size:clamp(48px,13.5vw,200px);white-space:nowrap;background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:rgba(255,255,255,.45)}
+
+.rv{opacity:0;transform:translateY(46px) scale(.97);filter:blur(8px);transition:opacity .9s var(--ease) var(--d,0s),transform .9s var(--ease) var(--d,0s),filter .9s var(--ease) var(--d,0s)}
+.rv.show{opacity:1;transform:none;filter:none}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wordin{to{opacity:1;transform:none;filter:none}}
+@keyframes shine{to{background-position:-250% 0}}
+@keyframes drift{to{transform:translate(70px,50px) scale(1.15)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes float{0%,100%{margin-top:0}50%{margin-top:-10px}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}50%{box-shadow:0 0 0 9px rgba(233,168,255,0),0 0 16px #e9a8ff}}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+@keyframes ripple{0%{transform:scale(.8);opacity:.7}100%{transform:scale(3.2);opacity:0}}
+@keyframes fan{from{transform:translateX(0) rotate(0)}to{transform:translateX(calc(var(--x)*1px)) rotate(calc(var(--r)*1deg))}}
+@keyframes draw{0%{stroke-dashoffset:1}60%,100%{stroke-dashoffset:0}}
+@keyframes areain{0%,30%{opacity:0}65%,100%{opacity:1}}
+@keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9)}10%,80%{opacity:1;transform:none}92%,100%{opacity:0}}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-6px);opacity:1}}
+@keyframes shimmer{to{background-position:-220% 0}}
+@keyframes bgmove{to{background-position:100% 0}}
+
+@media(max-width:960px){
+  .hero-grid,.dash,.faqgrid,.orb-grid{grid-template-columns:1fr}
+  .stage{margin:10px auto 0;max-width:420px}
+  .orbit{margin:10px auto 0;max-width:420px}
+  .links{display:none}
+  .nav-cta{margin-left:auto}
+  .sc{grid-template-columns:1fr}
+  .il{height:220px}
+  .ft{grid-template-columns:1fr 1fr}.ft>div:first-child{grid-column:1/-1}
+  .cue{display:none}
 }
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--paper:#0e0817;--ink:#f3eefb;--muted:#a79fba;--line:#2a2040;--purple:#a678f5;--purple-deep:#c4a5ff;--purple-soft:#241546;--card:#161024;--on-purple:#0e0817;color-scheme:dark}
+@media(max-width:700px){
+  .tl-line{left:20px}
+  .tl-item{grid-template-columns:40px 1fr}
+  .tl-dot{grid-column:1;justify-self:start;margin-left:8px}
+  .tl-card,.tl-item:nth-child(even) .tl-card{grid-column:2;text-align:left!important;transform:translateX(20px)}
 }
-:root[data-theme="dark"]{--paper:#0e0817;--ink:#f3eefb;--muted:#a79fba;--line:#2a2040;--purple:#a678f5;--purple-deep:#c4a5ff;--purple-soft:#241546;--card:#161024;--on-purple:#0e0817;color-scheme:dark}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px);scroll-behavior:smooth}
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body.lock{overflow:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
-h1,h2,h3,.brand{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:1rem;border:0;cursor:pointer;font-family:inherit;transition:transform .15s}
-.btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--purple);color:var(--on-purple)}
-.btn-ghost{border:1.5px solid var(--ink);background:transparent;color:var(--ink)}
-
-/* Header */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}
-.brand{font-weight:800;font-size:1.35rem;text-decoration:none}
-.brand i{font-style:normal;color:var(--pink)}
-.head-act{display:flex;align-items:center;gap:10px}
-.head-act .btn{padding:10px 20px;font-size:.92rem}
-.burger{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-content:center;gap:5px}
-.burger span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .2s}
-.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
-.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
-.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-
-/* Menu overlay */
-.menu{position:fixed;inset:0;z-index:40;background:var(--purple-deep);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 100px) 24px calc(env(safe-area-inset-bottom,0px) + 32px);display:flex;flex-direction:column;justify-content:space-between;visibility:hidden;opacity:0;transform:translateY(-12px);transition:opacity .25s,transform .25s,visibility .25s}
-:root[data-theme="dark"] .menu,:root:not([data-theme="light"]) .menu{--x:0}
-@media (prefers-color-scheme:dark){.menu{background:#1c0f38;color:#f3eefb}}
-.menu.open{visibility:visible;opacity:1;transform:none}
-.menu nav{display:grid;gap:4px;max-width:1120px;width:100%;margin:0 auto}
-.menu nav a{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2.2rem,8vw,4rem);letter-spacing:-.03em;text-decoration:none;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}
-.menu nav a:hover{color:var(--pink)}
-.menu .foot{max-width:1120px;width:100%;margin:24px auto 0;display:flex;flex-wrap:wrap;gap:12px 28px;opacity:.85;font-size:.98rem}
-.menu .foot a{text-decoration:none}
-
-/* Hero */
-.hero{padding:72px 0 64px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
-.hero h1{font-weight:800;font-size:clamp(2.8rem,7.5vw,5.8rem)}
-.hero h1 em{font-style:normal;background:var(--purple);color:var(--on-purple);padding:0 .12em;border-radius:.12em}
-.hero p.lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:50ch;margin:26px 0 34px}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap}
-
-.roy{display:inline-flex;align-items:center;gap:12px;background:var(--purple);color:var(--on-purple);padding:8px 22px 8px 8px;border-radius:999px;margin-bottom:26px;font-weight:600;font-size:1.02rem;box-shadow:0 12px 30px -12px rgba(124,58,237,.7)}
-.roy b{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.5rem;letter-spacing:-.03em;background:var(--card);color:var(--purple-deep);padding:4px 16px;border-radius:999px}
-.rel{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 30px 70px -30px rgba(124,58,237,.45)}
-.rel-top{display:flex;gap:16px;align-items:center;margin-bottom:20px}
-.cover{width:84px;height:84px;border-radius:18px;background:linear-gradient(140deg,var(--purple),var(--pink));flex:none}
-.rel-top b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem}
-.rel-top span{color:var(--muted);font-size:.92rem}
-.row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--line);font-weight:500}
-.tag{font-size:.8rem;font-weight:600;padding:4px 12px;border-radius:999px;background:var(--purple-soft);color:var(--purple-deep)}
-.tag.ok{background:#d9f7e6;color:#116b3a}
-@media (prefers-color-scheme:dark){.tag.ok{background:#12301f;color:#6fe0a0}}
-.bar{height:8px;border-radius:8px;background:var(--purple-soft);margin-top:18px;overflow:hidden}
-.bar i{display:block;height:100%;width:78%;background:var(--purple);border-radius:8px}
-@media (prefers-reduced-motion:no-preference){.bar i{animation:fill 1.4s cubic-bezier(.2,.8,.2,1) both}@keyframes fill{from{width:0}}}
-
-.stores{border-block:1px solid var(--line);padding:22px 0}
-.stores .wrap{display:flex;flex-wrap:wrap;gap:10px 34px;align-items:center;color:var(--muted);font-weight:600}
-.stores b{color:var(--ink);font-family:'Bricolage Grotesque',sans-serif}
-
-section{padding:96px 0}
-.sec-head{max-width:640px;margin-bottom:48px}
-.sec-head h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
-.sec-head p{color:var(--muted);margin-top:16px;font-size:1.1rem}
-
-.feat{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.f{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
-.f h3{font-size:1.35rem;font-weight:800;margin-bottom:10px}
-.f p{color:var(--muted)}
-.f.big{grid-column:span 4;background:var(--purple);color:var(--on-purple);border:0;padding:40px}
-.f.big p{color:inherit;opacity:.88;max-width:44ch}
-.f.big .num{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(4rem,10vw,7.5rem);letter-spacing:-.05em;line-height:.9;margin-bottom:14px}
-.f.s2{grid-column:span 2}
-.f.soft{background:var(--purple-soft);border:0}
-
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--ink);counter-reset:s}
-.steps li{padding:26px 22px 0 0}
-.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--purple);color:var(--on-purple);font-weight:600;margin:-44px 0 20px;position:relative}
-.steps b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem;margin-bottom:8px}
-.steps span{color:var(--muted);font-size:.98rem}
-
-.plan{background:var(--purple-deep);color:#fff;border-radius:32px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-@media (prefers-color-scheme:dark){.plan{background:#1c0f38;color:#f3eefb;border:1px solid var(--line)}}
-.plan h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
-.plan .price{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(4rem,11vw,7rem);letter-spacing:-.05em;line-height:1;margin:18px 0 8px}
-.plan .price small{font-size:1.3rem;letter-spacing:0;font-weight:500;opacity:.65}
-.plan ul{list-style:none;display:grid;gap:14px}
-.plan li{display:flex;gap:12px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.2)}
-.plan li::before{content:"✓";color:var(--pink);font-weight:800}
-.plan .btn{background:#fff;color:#2a1160;margin-top:28px}
-.plan .fine{opacity:.65;font-size:.88rem;margin-top:16px}
-
-.about{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.about h2{font-size:clamp(2rem,5vw,3.4rem);font-weight:800}
-.about p{color:var(--muted);font-size:1.1rem;margin-bottom:18px}
-.about p strong{color:var(--ink)}
-
-.faq details{border-top:1px solid var(--line);padding:22px 0}
-.faq details:last-child{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--purple);transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{color:var(--muted);margin-top:12px;max-width:62ch}
-
-.final h2{font-size:clamp(2.4rem,7vw,5rem);font-weight:800;max-width:14ch;margin-bottom:32px}
-
-footer{border-top:1px solid var(--line);padding:56px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-footer p,footer a{color:var(--muted);font-size:.95rem}
-footer .col{display:grid;gap:8px;align-content:start}
-footer .col b{font-size:.95rem}
-footer a{text-decoration:none}footer a:hover{color:var(--ink)}
-
-@media (max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:48px}
-  .feat{grid-template-columns:1fr}
-  .f.big,.f.s2{grid-column:auto}
-  .steps{grid-template-columns:1fr 1fr;row-gap:44px}
-  .plan{grid-template-columns:1fr;padding:36px 26px}
-  .about{grid-template-columns:1fr;gap:12px}
-  section{padding:68px 0}
+@media(max-width:600px){
+  .nav-in{height:56px;padding-left:16px}
+  .brand img{height:26px;max-width:130px}
+  .nav .btn{min-height:40px;padding:0 15px;font-size:13px}
+  .nav .nav-reg{display:none}
+  .acts .btn{width:100%}
+  .chip{font-size:12px;padding:9px 14px}
+  .c1{left:0}.c2{right:0}.c3{left:0}
+  .win-body{grid-template-columns:1fr}.side{display:none}
+  .sc{position:relative;top:0;min-height:0}
+  .fb{flex-direction:column}
 }
-@media (max-width:520px){.steps{grid-template-columns:1fr}.head-act .btn-ghost{display:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .w,.rv,.tag,.lead,.acts,.stage{opacity:1!important;transform:none!important;filter:none!important}
+  .bal .ln,.cht .ln{stroke-dashoffset:0}.bal .ar,.cht .ar,.bal circle,.bub{opacity:1}
+}
+
+/* ===== spesial ===== */
+#pre{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 40%,#5b21b6,#1c0a40);transition:transform 1s var(--ease),border-radius 1s var(--ease)}
+#pre.out{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 14% 14%;pointer-events:none}
+.pre-in{display:grid;justify-items:center;gap:26px;animation:up .8s var(--ease) both}
+.pre-in img{height:54px;width:auto;max-width:240px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(192,132,252,.7))}
+.pre-bars{display:flex;align-items:flex-end;gap:5px;height:34px}
+.pre-bars i{width:5px;height:100%;border-radius:3px;background:linear-gradient(#f0abfc,#a78bfa);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.pre-bars i:nth-child(2n){animation-delay:.15s}.pre-bars i:nth-child(3n){animation-delay:.3s}.pre-bars i:nth-child(5n){animation-delay:.45s}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+body.ld .w,body.ld .tag,body.ld .lead,body.ld .acts,body.ld .stage{animation-play-state:paused}
+body.ld{overflow:hidden}
+#cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid #fff;mix-blend-mode:difference;pointer-events:none;z-index:150;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+#cur.act{opacity:1}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(255,255,255,.9)}
+@media(pointer:coarse){#cur{display:none}}
+#snd{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:75;display:flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;border-radius:999px;color:#fff;font:600 13px "DM Sans",sans-serif;background:rgba(36,12,82,.72);border:1px solid rgba(255,255,255,.25);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 14px 40px rgba(28,10,64,.4);cursor:pointer;transition:transform .3s var(--ease),background .3s}
+#snd:hover{transform:translateY(-3px)}
+#snd .eqi{display:flex;align-items:flex-end;gap:3px;height:20px}
+#snd .eqi i{width:4px;height:100%;border-radius:2px;background:#e9a8ff;transform:scaleY(.2);transform-origin:bottom;transition:transform .3s}
+#snd[aria-pressed="true"]{background:linear-gradient(135deg,#7c3aed,#c026d3)}
+#snd[aria-pressed="true"] .eqi i{animation:eqb .9s ease-in-out infinite}
+#snd[aria-pressed="true"] .eqi i:nth-child(2){animation-delay:.2s}#snd[aria-pressed="true"] .eqi i:nth-child(3){animation-delay:.4s}#snd[aria-pressed="true"] .eqi i:nth-child(4){animation-delay:.1s}
+@media(max-width:600px){#snd span.t{display:none}#snd{padding:0 16px}}
 </style>
+<noscript><style>#pre{display:none}body.ld{overflow:auto}.rv,.w{opacity:1!important;transform:none!important;filter:none!important}.tl-card{opacity:1!important;transform:none!important}</style></noscript>
 </head>
-<body>
+<body class="ld">
+<div id="pre" aria-hidden="true"><div class="pre-in"><img src="/assets/logo.png" alt=""><div class="pre-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="cur" aria-hidden="true"></div>
+<button id="snd" type="button" aria-pressed="false" aria-label="Putar suasana musik"><span class="eqi" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="t">Putar suasana</span></button>
+<div id="prog"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".4"/><stop offset="1" stop-color="#a78bfa" stop-opacity="0"/></linearGradient>
+  </defs>
+  <symbol id="ck" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+  <symbol id="pl" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
 
-<header>
-  <div class="wrap">
-    <a href="#" class="brand">Sixthgrade<i>.</i>Labs</a>
-    <div class="head-act">
-      <a class="btn btn-ghost" href="https://app.dynoticcollective.com/login">Masuk</a>
-      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar</a>
-      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="/" class="brand"><img src="/assets/logo.png" alt="Sixthgrade Labs"></a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a><a href="#dashboard">Dashboard</a><a href="#jalur">Perjalanan</a><a href="#faq">FAQ</a><a href="#kontak">Kontak</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn b-glass" data-link="login" href="/login">Masuk</a>
+      <a class="btn b-white nav-reg" data-link="register" href="/register">Daftar</a>
     </div>
   </div>
 </header>
 
-<div class="menu" id="menu">
-  <nav aria-label="Menu utama">
-    <a href="#fitur">Fitur</a>
-    <a href="#cara">Cara kerja</a>
-    <a href="#harga">Harga</a>
-    <a href="#tentang">About</a>
-    <a href="#faq">FAQ</a>
-  </nav>
-  <div class="foot">
-    <a href="mailto:support@sixthgradelabs.web.id">support@sixthgradelabs.web.id</a>
-    <a href="https://instagram.com/sixthgrade.hq">Instagram @sixthgrade.hq</a>
-    <a href="https://app.dynoticcollective.com/login">Masuk</a>
-  </div>
-</div>
-
 <main>
-<div class="hero wrap">
-  <div>
-    <div class="roy"><b>80%</b> royalti untukmu, tanpa biaya tahunan</div>
-    <h1>Rilis lagumu ke <em>seluruh dunia.</em></h1>
-    <p class="lead">Sixthgrade Labs mendistribusikan musikmu ke Spotify, Apple Music, dan lebih dari 150 toko digital lain. Tanpa biaya tahunan, dan 80% royalti tetap milikmu.</p>
-    <div class="cta-row">
-      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar sekarang</a>
-      <a class="btn btn-ghost" href="#fitur">Lihat fitur</a>
+<section class="hero" id="top" style="padding-top:clamp(130px,15vw,170px);padding-bottom:clamp(90px,11vw,150px)">
+  <canvas id="waves" aria-hidden="true"></canvas>
+  <div class="blob bl1"></div><div class="blob bl2"></div><div class="gridbg"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="tag"><b></b>Distribusi musik independen</span>
+      <h1><span class="w" style="--i:0">Rilis</span> <span class="w" style="--i:1">sekali,</span><br><span class="w g" style="--i:2">terdengar</span> <span class="w g" style="--i:3">di</span> <span class="w g" style="--i:4">mana-mana.</span></h1>
+      <p class="lead">Sixthgrade Labs membantu artis independen mengirim rilisan, mengelola katalog, dan memantau saldo dari satu dashboard.</p>
+      <div class="acts">
+        <a class="btn b-white" data-mag data-link="register" href="/register">Daftar sekarang <svg viewBox="0 0 24 24"><use href="#ar"/></svg></a>
+        <a class="btn b-glass" data-mag data-link="login" href="/login">Masuk</a>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="tilt" id="tilt">
+        <div class="ring r2"></div><div class="ring"></div>
+        <div class="core glass"><img src="/assets/logo.png" alt=""></div>
+        <div class="chip glass c1">Spotify</div>
+        <div class="chip glass c2">Apple Music</div>
+        <div class="chip glass c3">TikTok</div>
+        <div class="chip glass c4">YouTube Music</div>
+      </div>
     </div>
   </div>
-  <div class="rel" aria-hidden="true">
-    <div class="rel-top"><div class="cover"></div><div><b>Rilisan baru</b><span>Single · siap dikirim</span></div></div>
-    <div class="row"><span>Spotify</span><span class="tag ok">Terkirim</span></div>
-    <div class="row"><span>Apple Music</span><span class="tag ok">Terkirim</span></div>
-    <div class="row"><span>YouTube Music</span><span class="tag">Diproses</span></div>
-    <div class="bar"><i></i></div>
-  </div>
+  <div class="cue" aria-hidden="true"></div>
+</section>
+
+<div class="strips" aria-hidden="true">
+  <div class="strip"><span>Distribusi musik<i></i></span><span>Katalog rapi<i></i></span><span>Saldo &amp; laporan<i></i></span><span>Rilisan baru<i></i></span><span>Distribusi musik<i></i></span><span>Katalog rapi<i></i></span><span>Saldo &amp; laporan<i></i></span><span>Rilisan baru<i></i></span></div>
+  <div class="strip rev"><span>Artis independen<i></i></span><span>Semua platform<i></i></span><span>Satu dashboard<i></i></span><span>Dukungan tim<i></i></span><span>Artis independen<i></i></span><span>Semua platform<i></i></span><span>Satu dashboard<i></i></span><span>Dukungan tim<i></i></span></div>
 </div>
 
-<div class="stores">
+<section class="orb-sec">
   <div class="wrap">
-    <span>Tayang di</span><b>Spotify</b><b>Apple Music</b><b>YouTube Music</b><b>Amazon Music</b><b>Deezer</b><b>TikTok</b><span>dan 150+ toko lainnya</span>
+    <div class="orb">
+      <div class="wrap orb-grid">
+        <div class="rv">
+          <h2 class="h2">Dari satu dashboard ke banyak platform.</h2>
+          <p class="sub">Unggah rilisanmu sekali. Kami bantu mengirimkannya ke platform streaming tempat pendengarmu berada.</p>
+        </div>
+        <div class="orbit rv" style="--d:.15s" aria-hidden="true">
+          <div class="o-ring" style="--in:0%;--t:50s"><div class="o-chip"><span>Spotify</span></div><div class="o-chip b"><span>Amazon Music</span></div></div>
+          <div class="o-ring rv2" style="--in:13%;--t:40s"><div class="o-chip"><span>Apple Music</span></div><div class="o-chip b"><span>TikTok</span></div></div>
+          <div class="o-ring" style="--in:26%;--t:30s"><div class="o-chip"><span>YouTube Music</span></div><div class="o-chip b"><span>Dan lainnya</span></div></div>
+          <div class="o-core glass"><img src="/assets/logo.png" alt=""></div>
+        </div>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
 <section id="fitur">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Semua yang kamu butuhkan untuk rilis.</h2>
-      <p>Satu tempat untuk mengunggah, mengirim, dan memantau musikmu.</p>
-    </div>
-    <div class="feat">
-      <div class="f big">
-        <div class="num">80%</div>
-        <h3>Royalti tetap milikmu</h3>
-        <p>Kamu menyimpan 80% dari royalti setiap rilisan. Tidak ada biaya langganan yang memotong pendapatan.</p>
-      </div>
-      <div class="f s2 soft"><h3>Rilisan tanpa batas</h3><p>Unggah single, EP, atau album sebanyak yang kamu mau.</p></div>
-      <div class="f s2"><h3>Profil artis tanpa batas</h3><p>Kelola banyak artis atau proyek dari satu akun.</p></div>
-      <div class="f s2"><h3>150+ toko digital</h3><p>Spotify, Apple Music, dan platform streaming lain di seluruh dunia.</p></div>
-      <div class="f s2"><h3>Dukungan cepat</h3><p>Tim kami menjawab lewat email dan Instagram.</p></div>
+    <div class="head rv"><h2 class="h2">Semua yang kamu perlukan, bertumpuk rapi.</h2></div>
+    <div class="stack">
+      <article class="sc s1" style="--n:0">
+        <div><h3>Distribusi musik</h3><p>Kirim rilisanmu ke Spotify, Apple Music, TikTok, YouTube Music, dan platform streaming lainnya.</p></div>
+        <div class="il" aria-hidden="true"><span class="rip" style="--i:0"></span><span class="rip" style="--i:1"></span><span class="rip" style="--i:2"></span><span class="cdot"></span>
+          <span class="fd" style="left:12%;top:20%"></span><span class="fd" style="right:14%;top:14%;animation-delay:-2s"></span><span class="fd" style="left:20%;bottom:16%;animation-delay:-3s"></span><span class="fd" style="right:18%;bottom:22%;animation-delay:-1s"></span></div>
+      </article>
+      <article class="sc s2" style="--n:1">
+        <div><h3>Katalog yang rapi</h3><p>Semua rilisanmu tersimpan di satu tempat, lengkap dengan statusnya, sehingga mudah dicari dan dikelola.</p></div>
+        <div class="il" aria-hidden="true"><span class="tile"></span><span class="tile"></span><span class="tile"></span></div>
+      </article>
+      <article class="sc s3" style="--n:2">
+        <div><h3>Saldo &amp; laporan</h3><p>Pantau saldo dan perkembangan pendapatanmu kapan saja lewat dashboard.</p></div>
+        <div class="il" aria-hidden="true"><svg class="bal" viewBox="0 0 300 160"><path class="ar" d="M0 140 C40 130 60 110 100 112 S160 70 200 64 S260 30 300 14 L300 160 L0 160Z"/><path class="ln" pathLength="1" d="M0 140 C40 130 60 110 100 112 S160 70 200 64 S260 30 300 14"/><circle cx="300" cy="14" r="6"/></svg></div>
+      </article>
+      <article class="sc s4" style="--n:3">
+        <div><h3>Dukungan tim</h3><p>Ada kendala saat rilis? Kirim email ke tim support, kami siap membantu.</p></div>
+        <div class="il" aria-hidden="true"><div class="chat"><div class="bub"><i></i><i></i></div><div class="bub me"><i></i><i></i></div><div class="bub"><div class="typing"><u></u><u></u><u></u></div></div></div></div>
+      </article>
     </div>
   </div>
 </section>
 
-<section id="cara" style="padding-top:24px">
-  <div class="wrap">
-    <div class="sec-head"><h2>Dari file ke toko dalam empat langkah.</h2></div>
-    <ol class="steps">
-      <li><b>Daftar</b><span>Hubungi kami lewat Instagram untuk membuat akunmu.</span></li>
-      <li><b>Unggah</b><span>Masukkan lagu, cover, dan detail rilisan di dashboard.</span></li>
-      <li><b>Review</b><span>Tim kami memeriksa kualitas dan kelengkapan metadata.</span></li>
-      <li><b>Tayang</b><span>Rilisanmu dikirim ke seluruh toko digital mitra.</span></li>
-    </ol>
-  </div>
-</section>
-
-<section id="harga" style="padding-top:24px">
-  <div class="wrap">
-    <div class="plan">
-      <div>
-        <h2>Community Plan</h2>
-        <div class="price">$0<small>/tahun</small></div>
-        <p style="opacity:.75;max-width:36ch">Distribusi profesional yang bisa dijangkau semua artis.</p>
-        <a class="btn" href="https://instagram.com/sixthgrade.hq">Mulai gratis</a>
-        <p class="fine">Pendaftaran melalui proses review kualitas lagu.</p>
-      </div>
-      <ul>
-        <li>Profil artis tanpa batas</li>
-        <li>Rilisan musik tanpa batas</li>
-        <li>80% royalti untukmu</li>
-        <li>150+ toko digital</li>
-        <li>Dukungan respons cepat</li>
+<section id="dashboard">
+  <div class="wrap dash">
+    <div class="rv">
+      <h2 class="h2">Lihat semuanya sekilas.</h2>
+      <p class="sub">Dashboard dirancang supaya kamu cepat tahu kondisi rilisan dan saldomu.</p>
+      <ul class="ticks">
+        <li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><div><b>Status rilisan</b>Tahu mana yang sedang diproses dan mana yang sudah tayang.</div></li>
+        <li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><div><b>Saldo &amp; pendapatan</b>Ringkasan saldo dan grafik pendapatan di halaman utama.</div></li>
+        <li><svg viewBox="0 0 24 24"><use href="#ck"/></svg><div><b>Buat rilisan baru</b>Unggah lagu dan detailnya langsung dari dashboard.</div></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<section id="tentang" style="padding-top:24px">
-  <div class="wrap about">
-    <h2>Artis dulu, selalu.</h2>
-    <div>
-      <p><strong>Sixthgrade Labs</strong> adalah mitra distribusi untuk artis independen. Kami percaya musik yang bagus tidak seharusnya terhalang biaya di awal.</p>
-      <p>Selain distribusi, kami membantu pemasaran dan pertumbuhan karier artis. Kami tumbuh ketika kamu tumbuh.</p>
-      <p>Punya pertanyaan? Tulis ke <a href="mailto:support@sixthgradelabs.web.id"><strong>support@sixthgradelabs.web.id</strong></a>.</p>
+    <div class="rv" style="--d:.15s">
+      <div class="win" id="win">
+        <div class="bar"><i></i><i></i><i></i><span>dashboard</span></div>
+        <div class="win-body">
+          <div class="side"><div class="on">Ringkasan</div><div>Katalog</div><div>Transaksi</div><div>Analitik</div><div>Akun</div></div>
+          <div class="main">
+            <div class="kpis"><div class="kpi"><span class="sk" style="width:40%"></span><span class="sk"></span></div><div class="kpi"><span class="sk" style="width:40%"></span><span class="sk"></span></div></div>
+            <svg class="cht" viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="ar" d="M0 88 C30 80 50 70 80 72 S130 40 170 44 S240 18 300 8 L300 100 L0 100Z"/><path class="ln" pathLength="1" d="M0 88 C30 80 50 70 80 72 S130 40 170 44 S240 18 300 8"/></svg>
+            <div class="row"><span class="dot"></span><span class="sk"></span><em>Tayang</em></div>
+            <div class="row"><span class="dot"></span><span class="sk"></span><em class="w2">Diproses</em></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="faq" style="padding-top:24px">
-  <div class="wrap faq">
-    <div class="sec-head"><h2>Pertanyaan umum</h2></div>
-    <details><summary>Apakah benar gratis?</summary><p>Community Plan tidak punya biaya tahunan. Kamu tidak perlu membayar di muka untuk merilis musik.</p></details>
-    <details><summary>Berapa royalti yang saya terima?</summary><p>Kamu menyimpan 80% dari royalti rilisanmu.</p></details>
-    <details><summary>Lagu seperti apa yang diterima?</summary><p>Setiap rilisan melewati review kualitas. Pastikan lagu, cover, dan metadatamu lengkap dan orisinal.</p></details>
-    <details><summary>Bagaimana cara mendaftar?</summary><p>Hubungi kami di Instagram @sixthgrade.hq. Setelah akunmu siap, masuk lewat halaman login dashboard.</p></details>
+<section id="jalur">
+  <div class="wrap">
+    <div class="head rv"><h2 class="h2">Perjalanan rilisanmu, langkah demi langkah.</h2></div>
+    <div class="tl" id="tl">
+      <div class="tl-line"><i></i></div>
+      <div class="tl-item"><div class="lite tl-card"><h3>Daftar akun</h3><p>Buat akun lewat halaman daftar.</p></div><span class="tl-dot"></span></div>
+      <div class="tl-item"><div class="lite tl-card"><h3>Akun diaktifkan admin</h3><p>Admin mengaktifkan akunmu sebelum bisa dipakai.</p></div><span class="tl-dot"></span></div>
+      <div class="tl-item"><div class="lite tl-card"><h3>Buat rilisan</h3><p>Unggah lagu beserta detailnya dari dashboard.</p></div><span class="tl-dot"></span></div>
+      <div class="tl-item"><div class="lite tl-card"><h3>Distribusi ke platform</h3><p>Rilisanmu dikirim ke platform streaming.</p></div><span class="tl-dot"></span></div>
+      <div class="tl-item"><div class="lite tl-card"><h3>Pantau katalog &amp; saldo</h3><p>Ikuti status rilisan dan saldomu di satu tempat.</p></div><span class="tl-dot"></span></div>
+    </div>
   </div>
 </section>
 
-<section class="final" style="padding-top:24px">
+<section id="faq">
+  <div class="wrap faqgrid">
+    <div class="rv"><h2 class="h2">Pertanyaan yang sering muncul.</h2><p class="sub">Belum ketemu jawabannya? Kirim email ke tim support.</p></div>
+    <div class="faq rv" style="--d:.12s">
+      <details><summary>Siapa yang bisa bergabung? <svg viewBox="0 0 24 24"><use href="#pl"/></svg></summary><p>Artis independen yang memiliki atau memegang hak atas musik yang dirilis.</p></details>
+      <details><summary>Bagaimana cara memulai? <svg viewBox="0 0 24 24"><use href="#pl"/></svg></summary><p>Buat akun lewat halaman daftar, tunggu admin mengaktifkannya, lalu masuk ke dashboard untuk membuat rilisan pertamamu.</p></details>
+      <details><summary>Apa yang bisa dilakukan di dashboard? <svg viewBox="0 0 24 24"><use href="#pl"/></svg></summary><p>Membuat dan mengirim rilisan, mengelola katalog, serta memantau saldo dan pendapatan.</p></details>
+      <details><summary>Bagaimana kalau butuh bantuan? <svg viewBox="0 0 24 24"><use href="#pl"/></svg></summary><p>Kirim email ke sixthgrade.hq@gmail.com dan tim kami akan membantu.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="kontak">
   <div class="wrap">
-    <h2>Siap merilis lagu berikutnya?</h2>
-    <div class="cta-row">
-      <a class="btn btn-main" href="https://instagram.com/sixthgrade.hq">Daftar sekarang</a>
-      <a class="btn btn-ghost" href="https://app.dynoticcollective.com/login">Masuk ke dashboard</a>
+    <div class="cta rv">
+      <div class="blob bl1"></div><div class="blob bl2"></div>
+      <h2>Siap merilis lagu berikutnya?</h2>
+      <p>Buat akunmu sekarang, atau masuk kalau kamu sudah terdaftar.</p>
+      <div class="acts">
+        <a class="btn b-white" data-mag data-link="register" href="/register">Daftar sekarang</a>
+        <a class="btn b-glass" data-mag data-link="login" href="/login">Masuk</a>
+        <a class="btn b-glass" data-mag data-link="mail" href="mailto:sixthgrade.hq@gmail.com">Email support</a>
+      </div>
     </div>
   </div>
 </section>
@@ -286,25 +475,149 @@ footer a{text-decoration:none}footer a:hover{color:var(--ink)}
 
 <footer>
   <div class="wrap">
-    <div class="col"><span class="brand" style="font-size:1.2rem">Sixthgrade<i>.</i>Labs</span><p>Distribusi, pemasaran, dan pertumbuhan artis.</p></div>
-    <div class="col"><b>Kontak</b><a href="mailto:support@sixthgradelabs.web.id">support@sixthgradelabs.web.id</a><a href="https://instagram.com/sixthgrade.hq">Instagram @sixthgrade.hq</a></div>
-    <div class="col"><b>Akun</b><a href="https://app.dynoticcollective.com/login">Masuk</a><a href="https://instagram.com/sixthgrade.hq">Daftar</a></div>
+    <div class="ft">
+      <div><img src="/assets/logo.png" alt="Sixthgrade Labs"><p>Distribusi musik untuk artis independen. Sederhana, jujur, independen.</p></div>
+      <div><h4>Jelajahi</h4><a href="#fitur">Fitur</a><a href="#dashboard">Dashboard</a><a href="#jalur">Perjalanan</a><a href="#faq">FAQ</a></div>
+      <div><h4>Akun</h4><a data-link="login" href="/login">Masuk</a><a data-link="register" href="/register">Daftar</a></div>
+      <div><h4>Kontak</h4><a data-link="mail" href="mailto:sixthgrade.hq@gmail.com">Email support</a></div>
+    </div>
+    <div class="mega" aria-hidden="true">Sixthgrade Labs</div>
+    <div class="fb"><p>© <span id="yr">2026</span> Sixthgrade Labs. Hak cipta dilindungi.</p><p>Dibuat untuk artis independen.</p></div>
   </div>
-  <div class="wrap" style="margin-top:32px"><p>© 2026 Sixthgrade Labs. Kami tumbuh ketika kamu tumbuh.</p></div>
 </footer>
 
 <script>
 (function(){
-  var b=document.getElementById('burger'),m=document.getElementById('menu');
-  function set(o){
-    m.classList.toggle('open',o);
-    b.setAttribute('aria-expanded',o);
-    b.setAttribute('aria-label',o?'Tutup menu':'Buka menu');
-    document.body.classList.toggle('lock',o);
+  /* GANTI alamat di sini bila perlu */
+  var LINKS = {login:"/login",register:"/register",mail:"mailto:sixthgrade.hq@gmail.com"};
+  document.querySelectorAll("[data-link]").forEach(function(a){var u=LINKS[a.getAttribute("data-link")];if(u)a.href=u});
+  document.getElementById("yr").textContent=new Date().getFullYear();
+
+  var still=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine=window.matchMedia("(pointer:fine)").matches;
+
+  /* spotlight kartu */
+  document.querySelectorAll(".spot,.lite").forEach(function(el){
+    el.classList.add("spot");
+    el.addEventListener("pointermove",function(e){var r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")});
+  });
+
+  /* tombol magnetik */
+  if(fine&&!still)document.querySelectorAll("[data-mag]").forEach(function(b){
+    b.addEventListener("pointermove",function(e){var r=b.getBoundingClientRect();b.style.transform="translate("+((e.clientX-r.left-r.width/2)*.22)+"px,"+((e.clientY-r.top-r.height/2)*.3)+"px)"});
+    b.addEventListener("pointerleave",function(){b.style.transform=""});
+  });
+
+  /* prisma hero */
+  var tilt=document.getElementById("tilt");
+  if(tilt&&fine&&!still){var st=tilt.parentNode;
+    st.addEventListener("pointermove",function(e){var r=st.getBoundingClientRect();var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;tilt.style.transform="rotateY("+(x*18)+"deg) rotateX("+(-y*18)+"deg)"});
+    st.addEventListener("pointerleave",function(){tilt.style.transform=""});}
+
+  /* gelombang canvas di hero */
+  var cv=document.getElementById("waves"),cx=cv.getContext("2d"),hero=document.getElementById("top");
+  var W=0,H=0,t=0,mx=.5,my=.5,run=true,mpx=-999,mpy=-999,lvl=0,an=null,adata=null,P=[];
+  for(var pi=0;pi<46;pi++)P.push({x:Math.random(),y:Math.random(),v:.00012+Math.random()*.0003,s:.6+Math.random()*1.8,p:Math.random()*6});
+  function size(){var d=Math.min(window.devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)}
+  function draw(){
+    cx.clearRect(0,0,W,H);
+    if(an){an.getByteFrequencyData(adata);var sm=0;for(var ai=0;ai<adata.length;ai++)sm+=adata[ai];lvl+=((sm/adata.length/255)*4-lvl)*.08}else lvl*=.9;
+    P.forEach(function(q){
+      q.y-=q.v*(1+lvl*6);if(q.y<-.02){q.y=1.02;q.x=Math.random()}
+      var x=q.x*W,y=q.y*H,a=Math.max(.06,.3+.3*Math.sin(t*2+q.p));
+      cx.fillStyle="rgba(255,255,255,"+a+")";cx.beginPath();cx.arc(x,y,q.s,0,6.283);cx.fill();
+      var dx=x-mpx,dy=y-mpy;
+      if(dx*dx+dy*dy<18000){cx.strokeStyle="rgba(240,171,252,.38)";cx.lineWidth=1;cx.beginPath();cx.moveTo(x,y);cx.lineTo(mpx,mpy);cx.stroke()}
+    });
+    for(var k=0;k<6;k++){
+      cx.beginPath();
+      var amp=16+k*8+(1-my)*26+lvl*70,base=H*(.64+k*.04);
+      for(var x=0;x<=W;x+=6){
+        var y=base+Math.sin(x*.006+t*(.8+k*.16)+k)*amp+Math.sin(x*.014-t*.9+mx*6)*amp*.45;
+        if(x)cx.lineTo(x,y);else cx.moveTo(x,y);
+      }
+      var g=cx.createLinearGradient(0,0,W,0);
+      g.addColorStop(0,"rgba(167,139,250,0)");g.addColorStop(.5,"rgba(240,171,252,"+(.55-k*.07)+")");g.addColorStop(1,"rgba(129,140,248,0)");
+      cx.strokeStyle=g;cx.lineWidth=1.6;cx.stroke();
+    }
+    t+=.012;
+    if(run&&!still)requestAnimationFrame(draw);
   }
-  b.addEventListener('click',function(){set(!m.classList.contains('open'))});
-  m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});
+  size();draw();
+  window.addEventListener("resize",function(){size();if(still)draw()});
+  hero.addEventListener("pointerleave",function(){mpx=mpy=-999});
+  hero.addEventListener("pointermove",function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;mpx=e.clientX-r.left;mpy=e.clientY-r.top});
+  if("IntersectionObserver"in window){
+    new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!run&&!still){run=true;draw()}run=v}).observe(hero);
+  }
+
+  /* reveal saat scroll */
+  var rvs=document.querySelectorAll(".rv"),win=document.getElementById("win");
+  if("IntersectionObserver"in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+    rvs.forEach(function(el){io.observe(el)});
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){win.classList.add("on-view");io2.disconnect()}})},{threshold:.35});
+    io2.observe(win);
+  }else{rvs.forEach(function(el){el.classList.add("show")});win.classList.add("on-view")}
+
+  /* scroll: progress bar, navbar, garis perjalanan, menu aktif */
+  var prog=document.getElementById("prog"),nav=document.getElementById("nav"),tl=document.getElementById("tl");
+  var items=[].slice.call(tl.querySelectorAll(".tl-item"));
+  var navLinks=[].slice.call(document.querySelectorAll(".links a"));
+  var secs=navLinks.map(function(a){return document.querySelector(a.getAttribute("href"))});
+  var tick=false;
+  function onScroll(){
+    tick=false;
+    var h=document.documentElement,max=h.scrollHeight-innerHeight;
+    prog.style.transform="scaleX("+(max>0?scrollY/max:0)+")";
+    nav.classList.toggle("sc",scrollY>30);
+    var vh=innerHeight,r=tl.getBoundingClientRect(),p=Math.max(0,Math.min(1,(vh*.55-r.top)/r.height));
+    tl.style.setProperty("--p",p);
+    items.forEach(function(it){var d=it.querySelector(".tl-dot").getBoundingClientRect();it.classList.toggle("lit",d.top+d.height/2<vh*.55)});
+    var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<vh*.4)cur=i});
+    navLinks.forEach(function(a,i){a.classList.toggle("on",i===cur)});
+  }
+  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
+  window.addEventListener("resize",onScroll);
+  onScroll();
+
+  /* preloader */
+  var pre=document.getElementById("pre"),seen=false;
+  try{seen=sessionStorage.getItem("sg-pre")==="1"}catch(e){}
+  function endPre(){document.body.classList.remove("ld");pre.classList.add("out");setTimeout(function(){pre.style.display="none"},1100);try{sessionStorage.setItem("sg-pre","1")}catch(e){}}
+  if(seen||still){pre.style.display="none";document.body.classList.remove("ld")}else{setTimeout(endPre,1700)}
+
+  /* kursor cincin */
+  var cur=document.getElementById("cur");
+  if(fine&&!still){
+    var cxp=0,cyp=0,tx=0,ty=0;
+    window.addEventListener("pointermove",function(e){tx=e.clientX;ty=e.clientY;cur.classList.add("act");
+      cur.classList.toggle("big",!!e.target.closest("a,button,summary"))},{passive:true});
+    document.addEventListener("pointerleave",function(){cur.classList.remove("act")});
+    (function loop(){cxp+=(tx-cxp)*.18;cyp+=(ty-cyp)*.18;cur.style.transform="translate("+cxp+"px,"+cyp+"px)";requestAnimationFrame(loop)})();
+  }
+
+  /* suasana musik: nada pad sintetis, gelombang hero ikut bereaksi */
+  var snd=document.getElementById("snd"),ac=null,master=null,playing=false;
+  function build(){
+    var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return false;
+    ac=new AC();master=ac.createGain();master.gain.value=0;
+    an=ac.createAnalyser();an.fftSize=64;adata=new Uint8Array(an.frequencyBinCount);
+    master.connect(an);an.connect(ac.destination);
+    [220,277.18,329.63,440].forEach(function(f,i){
+      var o=ac.createOscillator(),g=ac.createGain(),l=ac.createOscillator(),lg=ac.createGain();
+      o.type=i%2?"triangle":"sine";o.frequency.value=f;g.gain.value=.12;
+      l.frequency.value=.15+i*.07;lg.gain.value=.09;l.connect(lg);lg.connect(g.gain);
+      o.connect(g);g.connect(master);o.start();l.start();
+    });
+    return true;
+  }
+  snd.addEventListener("click",function(){
+    if(!ac&&!build())return;
+    playing=!playing;snd.setAttribute("aria-pressed",String(playing));
+    if(playing){ac.resume();master.gain.setTargetAtTime(.35,ac.currentTime,.5)}
+    else{master.gain.setTargetAtTime(0,ac.currentTime,.3);setTimeout(function(){if(!playing)ac.suspend()},1200)}
+  });
 })();
 </script>
 </body>
