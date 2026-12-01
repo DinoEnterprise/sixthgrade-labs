@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Masuk | Sixthgrade Labs</title>
+<meta name="theme-color" content="#1c0a40">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--bad:#ff8a9a;--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;font-family:"DM Sans",system-ui,sans-serif;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%) fixed}
+a{color:inherit;text-decoration:none}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+h1,h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.04;font-weight:800}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:12px}
+.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
+.bl1{width:620px;height:620px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(192,38,211,.5),transparent 65%)}
+.bl2{width:560px;height:560px;bottom:-240px;right:0;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%)}
+.gridbg{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%)}
+
+.nav{position:relative;z-index:5;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,40px) 0}
+.nav-in{max-width:1160px;margin:0 auto;height:62px;padding:0 9px 0 20px;display:flex;align-items:center;gap:16px;border-radius:999px;background:rgba(36,12,82,.84);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.brand img{height:32px;width:auto;max-width:190px;object-fit:contain;display:block}
+.nav-r{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.7)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,transform .3s var(--ease)}
+.b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
+.b-glass:hover{background:rgba(255,255,255,.2)}
+
+.page{position:relative;z-index:2;flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+
+.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500}
+.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}
+h1{margin-top:22px;font-size:clamp(42px,6.4vw,84px)}
+h1 .g{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin-top:20px;max-width:460px;font-size:clamp(15px,1.6vw,17px);color:rgba(255,255,255,.75)}
+
+.card{padding:clamp(24px,3.4vw,40px);border-radius:32px;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 60%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(20,4,60,.3);animation:up 1s var(--ease) both}
+.card h2{font-size:clamp(28px,3.2vw,38px)}
+.sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.7)}
+form{margin-top:24px}
+.field{margin-bottom:15px}
+.field label{display:block;margin-bottom:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
+.input{position:relative}
+.lead-i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:rgba(255,255,255,.5);pointer-events:none;transition:color .2s}
+.input input{width:100%;height:54px;padding:0 16px 0 46px;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:rgba(20,6,52,.45);font:inherit;font-size:16px;color:#fff;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
+.input input.pw{padding-right:52px}
+.input input::placeholder{color:rgba(255,255,255,.38)}
+.input input:hover{border-color:rgba(255,255,255,.34)}
+.input input:focus{border-color:var(--lilac);background:rgba(20,6,52,.65);box-shadow:0 0 0 4px rgba(167,139,250,.25)}
+.input:focus-within .lead-i{color:#e9a8ff}
+.input.invalid input{border-color:var(--bad)}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.6);transition:background .2s,color .2s}
+.eye:hover{background:rgba(255,255,255,.12);color:#fff}
+.eye .i{width:19px;height:19px}
+.fe{display:none;margin-top:7px;font-size:12px;font-weight:500;color:var(--bad)}
+.field.bad .fe{display:block}
+.caps{display:none;margin-top:7px;font-size:12px;color:#fcd34d}
+.caps.show{display:block}
+.forgot{display:flex;justify-content:flex-end;margin:-4px 0 16px;font-size:13px}
+.forgot a{color:rgba(255,255,255,.7);font-weight:500}
+.forgot a:hover{color:#fff;text-decoration:underline}
+
+.submit{position:relative;overflow:hidden;width:100%;height:58px;border-radius:999px;background:linear-gradient(135deg,#a78bfa,#7c3aed 55%,#c026d3);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 32px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s var(--ease),box-shadow .25s}
+.submit:hover{box-shadow:0 16px 40px rgba(192,38,211,.55),inset 0 1px 0 rgba(255,255,255,.4)}
+.submit:active{scale:.97}
+.submit:disabled{opacity:.7;cursor:not-allowed}
+.submit .i{width:18px;height:18px}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+.submit.loading .spin{display:block}
+.submit.loading .arrow{display:none}
+#error{margin-top:14px;min-height:20px;font-size:13px;font-weight:500;color:var(--bad);text-align:center}
+#notification{display:none;margin-top:14px;padding:15px;border-radius:18px;gap:12px;align-items:flex-start;background:rgba(255,138,154,.14);border:1px solid rgba(255,138,154,.4);animation:noticeIn .3s var(--ease)}
+#notification.show{display:flex}
+.n-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,138,154,.25);color:var(--bad);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.n-icon .i{width:17px;height:17px}
+.n-title{font-size:14px;font-weight:700;margin-bottom:3px}
+.n-msg{font-size:13px;line-height:1.6;color:rgba(255,255,255,.8)}
+.n-link{display:inline-flex;margin-top:9px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16)}
+.signup{margin-top:20px;text-align:center;font-size:14px;color:rgba(255,255,255,.65)}
+.signup a{font-weight:700;color:#fff}
+.signup a:hover{text-decoration:underline}
+
+#loader{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(28,10,64,.88)}
+#loader.active{display:flex;animation:up .4s var(--ease) both}
+#loader .spin{display:block;width:44px;height:44px;border-width:4px}
+
+.foot{position:relative;z-index:2;text-align:center;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));font-size:12px;color:rgba(255,255,255,.5)}
+.foot a{display:inline-flex;align-items:center;gap:6px}
+.foot a:hover{color:#fff}
+.foot .i{width:14px;height:14px}
+
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  .page{grid-template-columns:1fr}
+  .hero{display:none}
+}
+@media(max-width:600px){
+  .nav-in{height:56px;padding-left:16px}
+  .brand img{height:26px;max-width:130px}
+  .nav-r span{display:none}
+  .input input{height:52px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="blob bl1"></div><div class="blob bl2"></div><div class="gridbg"></div>
+<div id="loader" aria-hidden="true"><span class="spin"></span></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A16.7 16.7 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <a href="/" class="brand"><img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a>
+    <div class="nav-r"><span>Belum punya akun?</span><a class="btn b-glass" href="/register">Daftar</a></div>
+  </div>
+</header>
+
+<main class="page">
+
+  <section class="hero">
+    <span class="tag"><b></b>Artist login</span>
+    <h1>Selamat <span class="g">datang kembali.</span></h1>
+    <p class="lead">Masuk untuk mengelola rilisan dan katalog musikmu di Sixthgrade Labs.</p>
+  </section>
+
+  <section class="card" id="card">
+    <h2>Masuk</h2>
+    <p class="sub">Gunakan email dan password yang kamu daftarkan.</p>
+
+    <form id="loginForm" novalidate>
+
+      <div class="field" id="f-email">
+        <label for="email">Email</label>
+        <div class="input" id="emailWrap"><svg class="i lead-i"><use href="#i-mail"/></svg>
+          <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>
+        <div class="fe"></div>
+      </div>
+
+      <div class="field" id="f-pass">
+        <label for="password">Password</label>
+        <div class="input" id="passWrap"><svg class="i lead-i"><use href="#i-lock"/></svg>
+          <input id="password" class="pw" type="password" placeholder="Password kamu" autocomplete="current-password">
+          <button type="button" class="eye" id="eye" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
+        </div>
+        <div class="caps" id="caps">Caps Lock sedang aktif.</div>
+        <div class="fe"></div>
+      </div>
+
+      <div class="forgot"><a href="mailto:sixthgrade.hq@gmail.com?subject=Lupa%20password%20Sixthgrade%20Labs">Lupa password?</a></div>
+
+      <button type="submit" class="submit" id="loginBtn">
+        <span class="spin"></span>
+        <span id="btnText">Masuk</span>
+        <svg class="i arrow"><use href="#i-arrow-r"/></svg>
+      </button>
+
+      <div id="error" role="alert" aria-live="polite"></div>
+
+      <div id="notification" role="alert">
+        <div class="n-icon"><svg class="i"><use href="#i-alert"/></svg></div>
+        <div>
+          <div class="n-title" id="noticeTitle"></div>
+          <div class="n-msg" id="noticeMessage"></div>
+          <a class="n-link" href="mailto:sixthgrade.hq@gmail.com">Hubungi support</a>
+        </div>
+      </div>
+    </form>
+
+    <p class="signup">Belum punya akun? <a href="/register">Daftar</a></p>
+  </section>
+</main>
+
+<div class="foot"><a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>sixthgrade.hq@gmail.com</a></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+/* ================= PENGATURAN SITUS ================= */
+const SITE     = "sixthgrade";   // kunci izin di users/{uid}/access
+const HOME_URL = "/home";        // halaman setelah login berhasil
+const WAIT_URL = "/menunggu";    // halaman untuk akun yang belum diaktifkan admin
+
+if(!firebase.apps.length){
+  firebase.initializeApp({
+    apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
+    authDomain: "dynopay-2513c.firebaseapp.com",
+    databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
+  });
+}
+
+const auth = firebase.auth();
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+const emailInput = $("email"), passInput = $("password");
+
+let loginInProgress = false;
+let checkingSession = false;
+
+/* ---------- UI ---------- */
+function clearMessages(){
+  ["f-email","f-pass"].forEach(id => {
+    $(id).classList.remove("bad");
+    $(id).querySelector(".input").classList.remove("invalid");
+  });
+  $("emailWrap").classList.remove("invalid");
+  $("passWrap").classList.remove("invalid");
+  $("error").textContent = "";
+  $("notification").classList.remove("show");
+}
+function showError(msg, field){
+  if(field){
+    const f = $(field === "email" ? "f-email" : "f-pass");
+    f.classList.add("bad");
+    f.querySelector(".input").classList.add("invalid");
+    f.querySelector(".fe").textContent = msg;
+  }else{
+    $("error").textContent = msg;
+  }
+}
+function showNotification(title, msg){
+  $("error").textContent = "";
+  $("noticeTitle").textContent = title;
+  $("noticeMessage").textContent = msg;
+  $("notification").classList.add("show");
+}
+function setLoading(on){
+  $("loginBtn").disabled = on;
+  $("loginBtn").classList.toggle("loading", on);
+  $("btnText").textContent = on ? "Memeriksa..." : "Masuk";
+}
+function resetButton(){
+  loginInProgress = false;
+  setLoading(false);
+}
+
+[emailInput, passInput].forEach(el => el.addEventListener("input", clearMessages));
+
+$("eye").addEventListener("click", () => {
+  const show = passInput.type === "password";
+  passInput.type = show ? "text" : "password";
+  $("eye").setAttribute("aria-pressed", String(show));
+  $("eye").setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
+  $("eye").innerHTML = '<svg class="i"><use href="#' + (show ? "i-eye-off" : "i-eye") + '"/></svg>';
+  passInput.focus();
+});
+
+function capsCheck(e){
+  $("caps").classList.toggle("show", !!(e.getModifierState && e.getModifierState("CapsLock")));
+}
+passInput.addEventListener("keydown", capsCheck);
+passInput.addEventListener("keyup", capsCheck);
+passInput.addEventListener("blur", () => $("caps").classList.remove("show"));
+
+/* ---------- VALIDASI AKUN ---------- */
+async function validateAccount(user){
+
+  const snapshot = await db.ref("users/" + user.uid).once("value");
+  const data = snapshot.val();
+
+  if(!data){
+    await auth.signOut();
+    showNotification("Data Akun Tidak Ditemukan", "Data akun kamu tidak ditemukan. Silakan hubungi support.");
+    return false;
+  }
+
+  // belum diaktifkan admin: arahkan ke halaman menunggu
+  if(data.status === "unverified"){
+    await auth.signOut();
+    window.location.replace(WAIT_URL);
+    return false;
+  }
+
+  if(data.status !== "active"){
+    await auth.signOut();
+    showNotification("Akun Dinonaktifkan", "Akun kamu sedang dinonaktifkan. Silakan hubungi support jika membutuhkan bantuan.");
+    return false;
+  }
+
+  // izin login per situs (diatur admin); akun lama tanpa field access hanya boleh Dynotic
+  const access = data.access || { dynotic:true, sixthgrade:false };
+  if(access[SITE] !== true){
+    await auth.signOut();
+    showNotification("Tidak Punya Akses", "Akun kamu tidak punya akses untuk masuk di situs ini. Silakan hubungi support.");
+    return false;
+  }
+
+  return true;
+}
+
+/* ---------- LOGIN ---------- */
+async function login(){
+
+  if(loginInProgress || $("loginBtn").disabled) return;
+  clearMessages();
+
+  const email = emailInput.value.trim();
+  const pass = passInput.value;
+
+  if(!email){ showError("Email wajib diisi.", "email"); emailInput.focus(); return; }
+  if(!pass){ showError("Password wajib diisi.", "pass"); passInput.focus(); return; }
+
+  loginInProgress = true;
+  setLoading(true);
+
+  try{
+
+    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+    const credential = await auth.signInWithEmailAndPassword(email, pass);
+    const user = credential.user;
+
+    const ok = await validateAccount(user);
+    if(!ok){ resetButton(); return; }
+
+    try{ await db.ref("users/" + user.uid + "/lastLogin").set(Date.now()); }catch(e){ console.error(e); }
+
+    $("loader").classList.add("active");
+    $("card").style.opacity = "0";
+    setTimeout(() => { window.location.replace(HOME_URL); }, 600);
+
+  }catch(error){
+
+    switch(error.code){
+      case "auth/user-not-found":
+        showError("Email tidak ditemukan.", "email"); break;
+      case "auth/wrong-password":
+        showError("Password yang kamu masukkan salah.", "pass"); break;
+      case "auth/invalid-email":
+        showError("Format email tidak valid.", "email"); break;
+      case "auth/invalid-credential":
+        showError("Email atau password salah.");
+        $("emailWrap").classList.add("invalid");
+        $("passWrap").classList.add("invalid");
+        break;
+      case "auth/too-many-requests":
+        showError("Terlalu banyak percobaan. Silakan coba lagi nanti."); break;
+      case "auth/network-request-failed":
+        showError("Koneksi bermasalah. Periksa internet kamu lalu coba lagi."); break;
+      case "auth/user-disabled":
+        showNotification("Akun Dinonaktifkan", "Akun kamu sedang dinonaktifkan. Silakan hubungi support jika membutuhkan bantuan."); break;
+      default:
+        showError("Terjadi kesalahan. Silakan coba kembali.");
+    }
+
+    resetButton();
+  }
+}
+
+$("loginForm").addEventListener("submit", e => { e.preventDefault(); login(); });
+
+/* ---------- SESI YANG SUDAH ADA ---------- */
+auth.onAuthStateChanged(async user => {
+
+  if(!user || loginInProgress || checkingSession) return;
+  checkingSession = true;
+
+  try{
+    const ok = await validateAccount(user);
+    if(ok) window.location.replace(HOME_URL);
+  }catch(error){
+    console.error("Session validation error:", error);
+    try{ await auth.signOut(); }catch(e){}
+  }finally{
+    checkingSession = false;
+  }
+});
+</script>
+
+</body>
+</html>
