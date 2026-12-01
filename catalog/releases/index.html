@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog | Sixthgrade Labs</title>
+<meta name="theme-color" content="#1c0a40">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
+<link rel="apple-touch-icon" href="/assets/favicon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--paper:#fcfbff;--tint:#f1eaff;--ink:#1b1033;--muted:#645a7c;--line:#e5dcf8;--max:1160px;--pad:clamp(16px,4vw,40px);--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100dvh;font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-bottom:40px}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.02}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:12px}
+.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+body.chk main{visibility:hidden}
+
+/* nav */
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:70;padding:0 var(--pad);pointer-events:none}
+.nav-in{pointer-events:auto;max-width:var(--max);margin:0 auto;height:62px;padding:0 9px;display:flex;align-items:center;gap:14px;border-radius:999px;color:#fff;background:rgba(36,12,82,.9);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 40px rgba(28,10,64,.25)}
+.brand{margin-right:auto}
+.brand img{height:32px;width:auto;max-width:190px;object-fit:contain;display:block}
+.links{display:none;gap:2px}
+.links a{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72);transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.14);color:#fff}
+.avatar-btn{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-size:17px;font-weight:800;border:2px solid rgba(255,255,255,.35);transition:transform .2s var(--ease)}
+.avatar-btn:active{transform:scale(.93)}
+.has-img{background-size:cover;background-position:center;background-repeat:no-repeat}
+.menu-btn{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s var(--ease)}
+.menu-btn:hover{background:rgba(255,255,255,.22)}
+.menu-btn:active{transform:scale(.93)}
+.menu-btn .i{width:21px;height:21px}
+
+/* hero kecil */
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:calc(118px + env(safe-area-inset-top,0px)) 0 clamp(40px,6vw,70px);border-radius:0 0 clamp(32px,5vw,64px) clamp(32px,5vw,64px);background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.bl1{width:480px;height:480px;top:-200px;left:-140px;background:radial-gradient(circle,rgba(192,38,211,.5),transparent 65%)}
+.bl2{width:420px;height:420px;bottom:-220px;right:6%;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%)}
+.gridbg{position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%)}
+.hero-row{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500;animation:up .8s var(--ease) both}
+.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}
+h1{margin-top:20px;font-size:clamp(44px,8vw,88px);font-weight:800;animation:up .9s var(--ease) .1s both}
+h1 span{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font-size:15px;font-weight:600;white-space:nowrap;transition:background .25s,transform .3s var(--ease),box-shadow .25s}
+.btn:active{scale:.97}
+.btn .i{width:18px;height:18px}
+.b-white{background:#fff;color:var(--royal);box-shadow:0 12px 30px rgba(20,4,60,.3)}
+.b-dark{background:var(--ink);color:#fff}
+.b-dark:hover{box-shadow:0 12px 26px rgba(27,16,51,.25)}
+.b-line{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.hero .btn{animation:up .9s var(--ease) .3s both}
+
+/* panel katalog */
+.panel{margin-top:-26px;position:relative;z-index:2;padding:clamp(16px,2.6vw,26px);border-radius:32px;background:linear-gradient(155deg,#fff,rgba(243,238,255,.85));border:1px solid var(--line);box-shadow:inset 0 1px 0 #fff,0 24px 60px rgba(91,33,182,.1);animation:up .8s var(--ease) .2s both}
+.toolbar{display:flex;gap:10px;margin-bottom:12px}
+.search{position:relative;flex:1;min-width:0}
+.search>.i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a79fc0;pointer-events:none}
+.search input{width:100%;height:50px;padding:0 46px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.search input::-webkit-search-cancel-button{display:none}
+.search input::placeholder{color:#b5adc9}
+.search input:focus{border-color:var(--lilac);box-shadow:0 0 0 4px rgba(167,139,250,.22)}
+.search .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:none;align-items:center;justify-content:center;color:#8a82a2}
+.search .clear:hover{background:var(--tint)}
+.search .clear.show{display:flex}
+.search .clear .i{width:15px;height:15px}
+.sort{position:relative;flex-shrink:0}
+.sort select{appearance:none;-webkit-appearance:none;height:50px;padding:0 40px 0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;outline:none;cursor:pointer}
+.sort select:focus{border-color:var(--lilac)}
+.sort::after{content:"";position:absolute;right:18px;top:50%;width:7px;height:7px;border-right:2px solid #8a82a2;border-bottom:2px solid #8a82a2;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 14px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;display:flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font-size:13px;font-weight:600;color:#5a5073;white-space:nowrap;transition:all .2s}
+.chip:hover{border-color:var(--lilac)}
+.chip .c{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--tint);font-size:11px;font-weight:700;color:var(--muted)}
+.chip .d{width:8px;height:8px;border-radius:50%;background:var(--dot,#9a92b3)}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip.active .c{background:rgba(255,255,255,.2);color:#fff}
+.note{font-size:12px;color:var(--muted);margin:0 4px 12px}
+
+/* rilisan */
+.list{display:grid;grid-template-columns:1fr;gap:12px}
+.rel{display:flex;gap:14px;padding:14px;background:#fff;border:1px solid var(--line);border-radius:24px;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;animation:up .5s var(--ease) both;min-width:0}
+.rel:hover{transform:translateY(-3px);border-color:var(--lilac);box-shadow:0 18px 40px rgba(91,33,182,.14)}
+.rel:active{scale:.985}
+.cover{width:88px;height:88px;border-radius:18px;background:linear-gradient(135deg,#ece4fc,#d9cdf7);flex-shrink:0;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(10px);opacity:.5;transform:scale(1.08);transition:filter .4s,opacity .4s,transform .4s}
+.cover img.loaded{filter:none;opacity:1;transform:none}
+.rel:hover .cover img.loaded{transform:scale(1.06)}
+.rb{flex:1;min-width:0;display:flex;flex-direction:column}
+.rt{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.title{font-family:"Bricolage Grotesque",sans-serif;font-size:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.artist{margin-top:3px;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pill{flex-shrink:0;display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border:1px solid color-mix(in srgb,var(--c) 28%,#fff)}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c)}
+.pill.process::before{animation:blink 1.2s infinite}
+.meta{margin-top:auto;padding-top:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+.meta small{display:block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a79fc0}
+.meta span{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sk{background:linear-gradient(90deg,#efe9fb,#f9f6ff,#efe9fb);background-size:200% 100%;animation:sh 1.3s linear infinite;border-radius:12px}
+.rel.skel{pointer-events:none}
+.skl{height:12px;margin-bottom:10px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:clamp(34px,6vw,64px) 20px}
+.empty .ic{width:64px;height:64px;border-radius:50%;background:var(--tint);display:flex;align-items:center;justify-content:center;color:var(--violet);margin-bottom:8px}
+.empty .ic .i{width:28px;height:28px}
+.empty h3{font-size:22px;font-weight:800}
+.empty p{max-width:320px;font-size:14px;line-height:1.7;color:var(--muted)}
+.empty .btn{margin-top:16px;min-height:48px}
+.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px}
+.pager button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.pager button:not(:disabled):hover{border-color:var(--lilac);background:var(--tint)}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .i{width:18px;height:18px}
+.pager span{font-size:13px;font-weight:600;color:var(--muted);min-width:90px;text-align:center}
+
+.foot{margin-top:clamp(40px,6vw,72px);padding:22px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
+.foot a:hover{color:var(--violet)}
+
+/* menu kiri */
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(28,10,64,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;left:0;top:0;bottom:0;z-index:310;width:min(330px,86vw);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;border-radius:0 34px 34px 0;background:radial-gradient(120% 70% at 0% 0%,#6d28d9,#2a0f5c 55%,var(--deep));box-shadow:24px 0 70px rgba(20,4,60,.45);transform:translateX(-104%);transition:transform .45s var(--ease);overflow-y:auto;overscroll-behavior:contain}
+.drawer.show{transform:none}
+.d-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 22px}
+.d-head img{height:32px;width:auto;max-width:180px;object-fit:contain;display:block}
+.d-x{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center}
+.d-x .i{width:19px;height:19px}
+.d-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-bottom:18px;border-radius:999px;background:#fff;color:var(--royal);font-size:15px;font-weight:700;box-shadow:0 12px 30px rgba(20,4,60,.35)}
+.d-cta .i{width:18px;height:18px}
+.d-nav{display:grid;gap:6px}
+.d-nav a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;font-size:16px;font-weight:500;color:rgba(255,255,255,.78);transition:background .2s,color .2s}
+.d-nav a .i{width:21px;height:21px;color:#e9a8ff}
+.d-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.d-nav a.on{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+.d-foot{margin-top:auto;padding-top:22px;display:grid;gap:6px}
+.d-foot a,.d-foot button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border-radius:18px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);text-align:left;transition:background .2s,color .2s}
+.d-foot a:hover,.d-foot button:hover{background:rgba(255,255,255,.1);color:#fff}
+.d-foot .i{width:19px;height:19px}
+.d-foot .out{color:#ffb4bd}
+
+/* popup profil */
+.pop{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));right:var(--pad);width:280px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(76,29,149,.22);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
+.pop.show{opacity:1;visibility:visible;transform:none}
+.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
+.pop-info .avatar{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:18px;flex-shrink:0}
+.pop-info .nm{min-width:0}
+.pop-info strong{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-info span{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop .lbl{padding:8px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#a79fc0}
+.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
+.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:14px;font-size:14px;font-weight:500;text-align:left;transition:background .2s}
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.pop .i{width:18px;height:18px;color:var(--muted)}
+.pop .logout,.pop .logout .i{color:#d83a3a}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:11px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:500;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sh{to{background-position:-200% 0}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media(min-width:1000px){
+  .links{display:flex;margin:0 6px 0 0}
+  .menu-btn,.drawer,.overlay{display:none}
+  .nav-in{padding-left:20px}
+  .list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .toolbar{flex-direction:column}
+  .sort,.sort select{width:100%}
+  .cover{width:76px;height:76px;border-radius:16px}
+  .rel{padding:12px;gap:12px}
+  .rt{flex-direction:column;gap:6px}
+  .pill{order:-1;height:24px}
+}
+@media(max-width:600px){
+  .nav-in{height:58px;padding:0 7px;gap:10px}
+  .brand img{height:26px;max-width:130px}
+  .hero{padding-top:calc(92px + env(safe-area-inset-top,0px))}
+  .menu-btn,.avatar-btn{width:42px;height:42px}
+  .avatar-btn{font-size:16px}
+  .pop{top:calc(78px + env(safe-area-inset-top,0px));right:14px}
+  .hero .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="chk">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+</svg>
+
+<header class="nav">
+  <div class="nav-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a href="/home" class="brand" data-r="home"><img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="/home" data-r="home">Beranda</a>
+      <a href="/catalog/releases" data-r="catalog" class="on">Katalog</a>
+      <a href="/transactions" data-r="transactions">Transaksi</a>
+      <a href="/account" data-r="account">Akun</a>
+    </nav>
+    <button class="avatar-btn" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false"><span id="avatarLetter">A</span></button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="d-head">
+    <img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs">
+    <button class="d-x" id="menuClose" type="button" aria-label="Tutup menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <a class="d-cta" href="/catalog/releases/create" data-r="create"><svg class="i"><use href="#i-plus"/></svg>Rilis baru</a>
+  <nav class="d-nav" aria-label="Navigasi utama">
+    <a href="/home" data-r="home"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="/catalog/releases" data-r="catalog" class="on"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="/transactions" data-r="transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="/oac" data-r="oac"><svg class="i"><use href="#i-youtube"/></svg>Saluran Artis</a>
+    <a href="/account" data-r="account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  </nav>
+  <div class="d-foot">
+    <a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email bantuan</a>
+    <button class="out" id="drawerLogout" type="button"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  </div>
+</aside>
+
+<div class="pop" id="profilePopup" role="menu">
+  <div class="pop-info">
+    <div class="avatar" id="popAvatar"><span id="popLetter">A</span></div>
+    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
+  </div>
+  <hr>
+  <a href="/account" data-r="account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <div class="lbl">Bantuan</div>
+  <a href="mailto:sixthgrade.hq@gmail.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <hr>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+</div>
+
+<main>
+<section class="hero">
+  <div class="blob bl1"></div><div class="blob bl2"></div><div class="gridbg"></div>
+  <div class="wrap hero-row">
+    <div>
+      <span class="tag"><b></b>Katalog</span>
+      <h1>Rilisan <span>kamu.</span></h1>
+    </div>
+    <a class="btn b-white" href="/catalog/releases/create" data-r="create"><svg class="i"><use href="#i-plus"/></svg>Rilis baru</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="panel">
+    <div class="toolbar">
+      <div class="search">
+        <svg class="i"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Cari judul atau nama artis" autocomplete="off" aria-label="Cari rilisan">
+        <button class="clear" id="clear" type="button" aria-label="Hapus pencarian"><svg class="i"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="sort">
+        <select id="sort" aria-label="Urutkan">
+          <option value="new">Terbaru</option>
+          <option value="old">Terlama</option>
+          <option value="az">Judul A-Z</option>
+        </select>
+      </div>
+    </div>
+    <div class="chips" id="chips" role="tablist" aria-label="Filter status"></div>
+    <div class="note" id="note"></div>
+    <div class="list" id="list"></div>
+    <div class="pager" id="pager" style="display:none">
+      <button id="prev" type="button" aria-label="Halaman sebelumnya"><svg class="i"><use href="#i-left"/></svg></button>
+      <span id="pinfo"></span>
+      <button id="next" type="button" aria-label="Halaman berikutnya"><svg class="i"><use href="#i-right"/></svg></button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>&copy; <span id="yr">2026</span> Sixthgrade Labs</span>
+    <a href="mailto:sixthgrade.hq@gmail.com">sixthgrade.hq@gmail.com</a>
+  </footer>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+/* ================= PENGATURAN SITUS ================= */
+const SITE = "sixthgrade";
+const PER_PAGE = 8;
+const ROUTES = {
+  home:"/home", login:"/login", wait:"/menunggu", catalog:"/catalog/releases",
+  create:"/catalog/releases/create", transactions:"/transactions", account:"/account",
+  oac:"/oac", detail:"/release-detail"
+};
+document.querySelectorAll("[data-r]").forEach(a => { const u = ROUTES[a.dataset.r]; if(u) a.href = u; });
+
+const STATUS = {
+  proposal:{ label:"Diajukan",    color:"#f59e0b" },
+  process: { label:"Diproses",    color:"#3b82f6" },
+  schedule:{ label:"Dijadwalkan", color:"#7c3aed" },
+  approved:{ label:"Disetujui",   color:"#0ea5e9" },
+  live:    { label:"Tayang",      color:"#16a34a" },
+  rejected:{ label:"Ditolak",     color:"#e11d48" }
+};
+const ORDER = ["proposal","process","schedule","approved","live","rejected"];
+
+if(!firebase.apps.length){
+  firebase.initializeApp({
+    apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
+    authDomain: "dynopay-2513c.firebaseapp.com",
+    databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
+  });
+}
+const db = firebase.database();
+const $ = id => document.getElementById(id);
+
+let dataRef = null, relRef = null, ready = false, leaving = false;
+let releases = [], filter = "all", query = "", sortBy = "new", page = 1, loaded = false;
+
+/* ================= HELPERS ================= */
+function toast(t){
+  const el = $("toast"); el.textContent = t; el.classList.add("show");
+  clearTimeout(toast._t); toast._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+function setAvatar(letter, foto){
+  $("avatarLetter").textContent = letter;
+  $("popLetter").textContent = letter;
+  const ok = typeof foto === "string" && /^(https?:\/\/|data:image\/)/i.test(foto);
+  [$("profileBtn"), $("popAvatar")].forEach(el => {
+    el.style.backgroundImage = ok ? 'url("' + foto.replace(/["\\\n\r]/g, "") + '")' : "";
+    el.classList.toggle("has-img", ok);
+    el.firstElementChild.style.visibility = ok ? "hidden" : "";
+  });
+}
+function detachAll(){
+  if(dataRef){ dataRef.off(); dataRef = null; }
+  if(relRef){ relRef.off(); relRef = null; }
+}
+function kick(dest){
+  if(leaving) return;
+  leaving = true; detachAll();
+  firebase.auth().signOut().catch(() => {}).then(() => { location.replace(dest); });
+}
+function el(tag, cls, text){
+  const n = document.createElement(tag);
+  if(cls) n.className = cls;
+  if(text != null) n.textContent = text;
+  return n;
+}
+function svgIcon(id){
+  const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  s.setAttribute("class", "i");
+  const u = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  u.setAttribute("href", "#" + id);
+  s.appendChild(u); return s;
+}
+
+/* ================= AUTH + PENJAGA AKSES ================= */
+firebase.auth().onAuthStateChanged(user => {
+  detachAll();
+  if(!user){ if(!leaving) location.replace(ROUTES.login); return; }
+
+  $("profileEmail").textContent = user.email || "-";
+
+  dataRef = db.ref("users/" + user.uid);
+  dataRef.on("value", snap => {
+    if(!snap.exists()){ kick(ROUTES.login); return; }
+    const d = snap.val();
+    if(d.status === "unverified"){ kick(ROUTES.wait); return; }
+    if(d.status !== "active"){ kick(ROUTES.login); return; }
+    const access = d.access || { dynotic:true, sixthgrade:false };
+    if(access[SITE] !== true){ kick(ROUTES.login); return; }
+
+    if(!ready){ ready = true; document.body.classList.remove("chk"); loadReleases(user.uid); }
+
+    const nama = d.nama || "Artis";
+    $("profileName").textContent = nama;
+    setAvatar(nama.trim().charAt(0).toUpperCase() || "A", d.foto);
+  }, err => { console.error(err); toast("Gagal memuat data. Coba muat ulang halaman."); });
+});
+
+/* ================= DATA RILISAN ================= */
+const pick = (o, keys) => { for(const k of keys){ if(o[k] != null && o[k] !== "") return o[k]; } return ""; };
+
+function toTime(v){
+  if(!v) return 0;
+  if(typeof v === "number") return v;
+  const t = Date.parse(v);
+  return isNaN(t) ? 0 : t;
+}
+function effectiveStatus(s, releaseTs){
+  s = String(s || "proposal").toLowerCase();
+  if(s === "reject") s = "rejected";
+  if(!STATUS[s]) s = "proposal";
+  if(s === "approved" && releaseTs && releaseTs <= Date.now()) return "live";
+  return s;
+}
+function fmtDate(ts){
+  return ts ? new Date(ts).toLocaleDateString("id-ID", { day:"numeric", month:"short", year:"numeric" }) : "-";
+}
+
+function loadReleases(uid){
+  renderSkeleton();
+  relRef = db.ref("releases/" + uid);
+  relRef.on("value", snap => {
+    const all = snap.val() || {};
+    releases = Object.keys(all).map(key => {
+      const r = all[key] || {};
+      const relTs = toTime(pick(r, ["releaseDate","release_date","tanggalRilis","date"]));
+      const created = toTime(pick(r, ["createdAt","timestamp","time","submittedAt","created"]));
+      return {
+        key,
+        title: String(pick(r, ["title","judul","songTitle","trackTitle","name"]) || "Tanpa judul"),
+        artist: String(pick(r, ["artist","artistName","artist_name","artists"]) || "-"),
+        cover: String(pick(r, ["cover","coverUrl","coverArt","cover_url","artwork","image"]) || ""),
+        status: effectiveStatus(r.status, relTs),
+        relTs, created
+      };
+    });
+    loaded = true;
+    render();
+  }, err => {
+    console.error("Gagal memuat rilisan:", err);
+    loaded = true; releases = []; render();
+  });
+}
+
+/* ================= RENDER ================= */
+function renderSkeleton(){
+  const list = $("list"); list.textContent = "";
+  for(let i = 0; i < 4; i++){
+    const c = el("div", "rel skel");
+    const cv = el("div", "cover sk");
+    const b = el("div", "rb");
+    const l1 = el("div", "skl sk"); l1.style.width = "70%";
+    const l2 = el("div", "skl sk"); l2.style.width = "45%";
+    b.append(l1, l2); c.append(cv, b); list.appendChild(c);
+  }
+}
+
+function renderChips(){
+  const box = $("chips"); box.textContent = "";
+  const counts = {}; releases.forEach(r => { counts[r.status] = (counts[r.status] || 0) + 1; });
+  const items = [["all", "Semua", releases.length, null]];
+  ORDER.forEach(s => { if(counts[s]) items.push([s, STATUS[s].label, counts[s], STATUS[s].color]); });
+  if(!items.some(i => i[0] === filter)) filter = "all";
+  items.forEach(([key, label, n, color]) => {
+    const b = el("button", "chip" + (filter === key ? " active" : ""));
+    b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(filter === key));
+    if(color){ const d = el("span", "d"); d.style.setProperty("--dot", color); b.appendChild(d); }
+    b.append(label, el("span", "c", String(n)));
+    b.addEventListener("click", () => { filter = key; page = 1; render(); });
+    box.appendChild(b);
+  });
+}
+
+function card(r, i){
+  const a = el("a", "rel");
+  a.href = ROUTES.detail + "?rid=" + encodeURIComponent(r.key);
+  a.style.animationDelay = Math.min(i, 8) * 0.05 + "s";
+
+  const cv = el("div", "cover");
+  if(/^(https?:\/\/|data:image\/)/i.test(r.cover)){
+    const img = document.createElement("img");
+    img.alt = ""; img.loading = "lazy"; img.src = r.cover;
+    img.addEventListener("load", () => img.classList.add("loaded"));
+    img.addEventListener("error", () => img.remove());
+    cv.appendChild(img);
+  }
+
+  const b = el("div", "rb");
+  const top = el("div", "rt");
+  const left = el("div");
+  left.append(el("div", "title", r.title), el("div", "artist", r.artist));
+  const st = STATUS[r.status];
+  const pill = el("span", "pill " + r.status, st.label);
+  pill.style.setProperty("--c", st.color);
+  top.append(left, pill);
+
+  const meta = el("div", "meta");
+  [["Tanggal rilis", fmtDate(r.relTs)], ["Diajukan", fmtDate(r.created)]].forEach(([k, v]) => {
+    const d = el("div"); d.append(el("small", null, k), el("span", null, v)); meta.appendChild(d);
+  });
+  b.append(top, meta);
+  a.append(cv, b);
+  return a;
+}
+
+function empty(icon, title, text, btn){
+  const e = el("div", "empty");
+  const ic = el("div", "ic"); ic.appendChild(svgIcon(icon));
+  e.append(ic, el("h3", null, title), el("p", null, text));
+  if(btn) e.appendChild(btn);
+  return e;
+}
+
+function render(){
+  renderChips();
+  const q = query.trim().toLowerCase();
+  let rows = releases.filter(r => (filter === "all" || r.status === filter) && (!q || (r.title + " " + r.artist).toLowerCase().includes(q)));
+  rows.sort((a, b) => {
+    if(sortBy === "az") return a.title.localeCompare(b.title, "id");
+    const ta = a.created || a.relTs, tb = b.created || b.relTs;
+    if(ta !== tb) return sortBy === "old" ? ta - tb : tb - ta;
+    return sortBy === "old" ? (a.key > b.key ? 1 : -1) : (a.key < b.key ? 1 : -1);
+  });
+
+  const list = $("list"); list.textContent = "";
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  if(page > pages) page = pages;
+
+  $("note").textContent = releases.length && (q || filter !== "all") ? rows.length + " rilisan ditemukan" : "";
+
+  if(!releases.length){
+    const btn = el("a", "btn b-dark"); btn.href = ROUTES.create; btn.append(svgIcon("i-plus"), "Rilis baru");
+    list.appendChild(empty("i-disc", "Belum ada rilisan", "Rilisan pertamamu akan muncul di sini setelah kamu mengirimnya.", btn));
+    $("pager").style.display = "none"; return;
+  }
+  if(!rows.length){
+    const btn = el("button", "btn b-line", "Reset pencarian"); btn.type = "button";
+    btn.addEventListener("click", () => { query = ""; filter = "all"; $("q").value = ""; $("clear").classList.remove("show"); page = 1; render(); });
+    list.appendChild(empty("i-search", "Tidak ditemukan", "Coba kata kunci lain atau ganti filter statusnya.", btn));
+    $("pager").style.display = "none"; return;
+  }
+
+  rows.slice((page - 1) * PER_PAGE, page * PER_PAGE).forEach((r, i) => list.appendChild(card(r, i)));
+  $("pager").style.display = pages > 1 ? "flex" : "none";
+  $("pinfo").textContent = "Halaman " + page + " dari " + pages;
+  $("prev").disabled = page <= 1;
+  $("next").disabled = page >= pages;
+}
+
+/* ================= KONTROL ================= */
+let st;
+$("q").addEventListener("input", e => {
+  clearTimeout(st);
+  $("clear").classList.toggle("show", !!e.target.value);
+  st = setTimeout(() => { query = e.target.value; page = 1; if(loaded) render(); }, 160);
+});
+$("clear").addEventListener("click", () => { $("q").value = ""; query = ""; $("clear").classList.remove("show"); page = 1; if(loaded) render(); $("q").focus(); });
+$("sort").addEventListener("change", e => { sortBy = e.target.value; page = 1; if(loaded) render(); });
+$("prev").addEventListener("click", () => { page--; render(); scrollTo({ top:$("chips").offsetTop - 120, behavior:"smooth" }); });
+$("next").addEventListener("click", () => { page++; render(); scrollTo({ top:$("chips").offsetTop - 120, behavior:"smooth" }); });
+$("yr").textContent = new Date().getFullYear();
+
+/* ================= PROFIL & MENU ================= */
+const popup = $("profilePopup"), profileBtn = $("profileBtn");
+function setProfile(open){ popup.classList.toggle("show", open); profileBtn.setAttribute("aria-expanded", String(open)); }
+profileBtn.addEventListener("click", e => { e.stopPropagation(); setProfile(!popup.classList.contains("show")); });
+document.addEventListener("click", e => { if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false); });
+$("logoutBtn").addEventListener("click", () => kick(ROUTES.login));
+
+const drawer = $("drawer"), overlay = $("overlay"), menuBtn = $("menuBtn");
+function setMenu(open){
+  drawer.classList.toggle("show", open); overlay.classList.toggle("show", open);
+  drawer.setAttribute("aria-hidden", String(!open)); menuBtn.setAttribute("aria-expanded", String(open));
+  document.body.style.overflow = open ? "hidden" : "";
+}
+menuBtn.addEventListener("click", () => { setProfile(false); setMenu(true); });
+$("menuClose").addEventListener("click", () => setMenu(false));
+overlay.addEventListener("click", () => setMenu(false));
+drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+$("drawerLogout").addEventListener("click", () => kick(ROUTES.login));
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ setMenu(false); setProfile(false); } });
+addEventListener("resize", () => { if(innerWidth >= 1000) setMenu(false); });
+</script>
+</body>
+</html>
