@@ -40,7 +40,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:box-shadow .25s,background .25s,transform .3s var(--ease)}
 .b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff}
 .b-glass:hover{background:rgba(255,255,255,.2)}
-.b-white{background:#fff;color:var(--royal);box-shadow:0 12px 30px rgba(20,4,60,.25)}
 
 .page{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center;min-height:calc(100dvh - 90px)}
 
@@ -112,19 +111,6 @@ form{margin-top:24px}
 .signup a{font-weight:700;color:#fff}
 .signup a:hover{text-decoration:underline}
 
-/* sukses */
-.done{display:none;text-align:center;padding:10px 0}
-.done.show{display:block;animation:up .8s var(--ease) both}
-.ok{position:relative;width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(124,58,237,.6)}
-.ok .i{width:38px;height:38px;stroke-width:3}
-.ok::before,.ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lilac);animation:ripple 2.4s ease-out infinite}
-.ok::after{animation-delay:1.2s}
-.done p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.75)}
-.done .btn{margin-top:24px;min-height:50px}
-.wbar{width:min(260px,70%);height:6px;margin:22px auto 0;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
-.wbar i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#a78bfa,#e879f9);animation:wfill 2.6s linear forwards}
-@keyframes wfill{to{width:100%}}
-
 .foot{position:relative;z-index:2;text-align:center;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));font-size:12px;color:rgba(255,255,255,.5)}
 .foot a{display:inline-flex;align-items:center;gap:6px}
 .foot a:hover{color:#fff}
@@ -151,7 +137,6 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
 @keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 @keyframes float{50%{translate:0 -10px}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}50%{box-shadow:0 0 0 9px rgba(233,168,255,0),0 0 16px #e9a8ff}}
-@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
 @keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
@@ -192,7 +177,6 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
   <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
   <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
 </svg>
 
@@ -211,8 +195,8 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
     <p class="lead">Buat akun artist untuk mengelola rilisan dan katalog di satu tempat.</p>
     <ol class="steps">
       <li class="glass spot" style="--i:0"><span class="n">1</span><div><b>Isi data dirimu</b>Nama, email, dan link sosial media.</div></li>
-      <li class="glass spot" style="--i:1"><span class="n">2</span><div><b>Akun langsung aktif</b>Tidak perlu menunggu persetujuan admin.</div></li>
-      <li class="glass spot" style="--i:2"><span class="n">3</span><div><b>Masuk dan rilis</b>Login lalu mulai kirim rilisanmu.</div></li>
+      <li class="glass spot" style="--i:1"><span class="n">2</span><div><b>Tunggu aktivasi</b>Admin meninjau lalu mengaktifkan akunmu.</div></li>
+      <li class="glass spot" style="--i:2"><span class="n">3</span><div><b>Masuk dan rilis</b>Login setelah akunmu aktif.</div></li>
     </ol>
     <div class="chips" aria-hidden="true">
       <span class="chip glass c1">Spotify</span><span class="chip glass c2">Apple Music</span><span class="chip glass c3">TikTok</span>
@@ -223,7 +207,7 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
 
     <div id="formWrap">
       <h2>Create your account</h2>
-      <p class="sub">Daftar sebagai artist Sixthgrade Labs. Akun langsung aktif setelah daftar.</p>
+      <p class="sub">Daftar sebagai artist Sixthgrade Labs. Akun aktif setelah disetujui admin.</p>
 
       <form id="regForm" novalidate>
 
@@ -290,14 +274,6 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
       <p class="signup">Sudah punya akun? <a href="/login">Login</a></p>
     </div>
 
-    <div class="done" id="done">
-      <div class="ok"><svg class="i"><use href="#i-check"/></svg></div>
-      <h2>Akunmu sudah siap</h2>
-      <p>Tunggu sebentar, kamu akan diarahkan ke halaman login.</p>
-      <div class="wbar" aria-hidden="true"><i></i></div>
-      <a class="btn b-white" href="/login">Langsung ke login</a>
-    </div>
-
   </section>
 </main>
 
@@ -313,6 +289,7 @@ body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .f
    pendaftar berasal dari website mana. Ganti hanya di sini. */
 const LABEL_ID   = "sixthgrade";
 const LABEL_NAME = "Sixthgrade Labs";
+const WAIT_URL   = "/menunggu";   // halaman setelah daftar berhasil
 
 if(!firebase.apps.length){
   firebase.initializeApp({
@@ -470,7 +447,7 @@ async function register(){
         youtube: youtube,
         instagram: instagram,
         saldo: 0,
-        status: "active",                  // langsung aktif, tanpa persetujuan admin
+        status: "unverified",              // menunggu aktivasi manual dari admin (sama seperti alur Dynotic)
         access: { sixthgrade:true, dynotic:false }, // izin login per situs, diatur admin
         labelId: LABEL_ID,                 // sidik jari: label/sublabel asal
         labelName: LABEL_NAME,
@@ -484,15 +461,12 @@ async function register(){
       throw { code:"app/profile-failed" };
     }
 
-    // Akun sudah aktif; keluar dulu lalu arahkan ke halaman login
+    // Tanpa verifikasi email: akun menunggu aktivasi admin, jadi keluar dulu
     try{ await auth.signOut(); }catch(e){ console.error(e); }
 
     $("prog").style.transform = "scaleX(1)";
-    $("formWrap").style.display = "none";
-    $("done").classList.add("show");
-    try{ sessionStorage.setItem("sg-reg-email", email); }catch(e){}
-    setTimeout(() => { location.href = "/login"; }, 2600);
-    window.scrollTo({ top:0, behavior:"smooth" });
+    window.location.replace(WAIT_URL);
+    return;
 
   }catch(error){
 
