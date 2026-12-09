@@ -419,7 +419,7 @@ h1,h2,h3,h4,.sec-title,.grp-t,.acc-t b,.dlg-head h3,.sec-head h2{font-family:"Br
 <header class="nav">
   <div class="nav-in">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
-    <a href="https://sixthgradelabs.web.id/home" class="brand"><img class="logo-img" alt="Sixthgrade Labs"></a>
+    <a href="https://sixthgradelabs.web.id/home" class="brand"><img class="logo-img" src="https://sixthgradelabs.web.id/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a>
     <nav class="links" aria-label="Navigasi utama">
       <a href="https://sixthgradelabs.web.id/home">Beranda</a>
       <a href="https://sixthgradelabs.web.id/catalog/releases" class="on">Katalog</a>
@@ -433,7 +433,7 @@ h1,h2,h3,h4,.sec-title,.grp-t,.acc-t b,.dlg-head h3,.sec-head h2{font-family:"Br
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
   <div class="dr-head">
-    <img class="logo-img" alt="Sixthgrade Labs">
+    <img class="logo-img" src="https://sixthgradelabs.web.id/assets/logo-sixthgrade.png" alt="Sixthgrade Labs">
     <button class="dr-x" id="menuClose" type="button" aria-label="Tutup menu"><svg class="i"><use href="#i-x"/></svg></button>
   </div>
   <a class="dr-cta" href="https://sixthgradelabs.web.id/catalog/releases/create"><svg class="i"><use href="#i-plus"/></svg>Rilis baru</a>
@@ -580,12 +580,6 @@ const ROUTES = {
   coverToMaster: BASE + "/catalog/releases/cover-to-master", detail: BASE + "/catalog/releases/release-details",
   transactions: BASE + "/transactions", account: BASE + "/account", oac: BASE + "/oac"
 };
-const LOGOS = [BASE + "/assets/logo", BASE + "/assets/lpgo", BASE + "/assets/logo-sixthgrade.png"];
-document.querySelectorAll(".logo-img").forEach(img => {
-  let n = 0;
-  img.addEventListener("error", () => { if(++n < LOGOS.length) img.src = LOGOS[n]; });
-  img.src = LOGOS[0];
-});
 
 /* ================= FIREBASE ================= */
 if(!firebase.apps.length) firebase.initializeApp({
@@ -710,7 +704,7 @@ if(activeTab) activeTab.scrollIntoView({ inline:"center", block:"nearest" });
 /* ================= KONFIGURASI KATALOG ================= */
 
 const PER_PAGE = 12;
-const BASE = "https://sixthgradelabs.web.id/catalog/releases/licensed-songs/";
+const JSON_BASE = "https://sixthgradelabs.web.id/catalog/releases/licensed-songs/";
 const DEFAULT_COVER = "https://sixthgradelabs.web.id/assets/cover-default.png";
 
 /* Menambah katalog baru: cukup tambah satu baris di sini (taruh di PALING ATAS supaya tampil paling atas)
@@ -1123,7 +1117,7 @@ function showSkeleton(){
 }
 
 async function loadSource(src){
-  const url = BASE + src.file;
+  const url = JSON_BASE + src.file;
   const res = await fetch(url);
   if(!res.ok) throw new Error("Gagal memuat " + url + " (" + res.status + ")");
   const data = await res.json();
