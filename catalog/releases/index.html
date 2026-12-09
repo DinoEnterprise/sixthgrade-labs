@@ -192,6 +192,33 @@ h1 span{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc);-webkit-backg
   .hero .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.credit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 6px;font-size:12px;color:var(--muted)}
+.credit a{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.credit a:hover b{text-decoration:underline}
+.credit .cl{height:18px;width:auto;max-width:120px;object-fit:contain}
+
+/* ===== galeri sampul ===== */
+.panel{background:none;border:0;box-shadow:none;padding:0}
+.toolbar{padding:8px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 18px 44px rgba(91,33,182,.12);margin-bottom:6px}
+.search input,.sort select{border:0;background:transparent}
+.search input:focus{box-shadow:none}
+.sort select{background:var(--tint)}
+.chips{padding:10px 0 4px;gap:4px;border-bottom:1.5px solid var(--line);margin-bottom:18px}
+.chip{height:44px;padding:0 14px;border:0;border-radius:0;background:none;border-bottom:3px solid transparent;margin-bottom:-1.5px;color:var(--muted)}
+.chip:hover{border-color:transparent;color:var(--ink)}
+.chip.active{background:none;color:var(--ink);border-bottom-color:var(--violet)}
+.chip.active .c{background:var(--violet);color:#fff}
+.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.rel{flex-direction:column;padding:0;gap:12px;background:none;border:0;box-shadow:none;border-radius:0}
+.rel:hover{transform:translateY(-6px);box-shadow:none;border-color:transparent}
+.cover{position:relative;width:100%;height:auto;aspect-ratio:1;border-radius:26px;box-shadow:0 18px 40px rgba(91,33,182,.18)}
+.cover .pill{position:absolute;left:10px;top:10px;height:24px;color:#fff;background:rgba(28,10,64,.72);border:1px solid rgba(255,255,255,.25)}
+.title{font-size:17px}
+.rdate{margin-top:2px;font-size:12px;color:var(--muted)}
+@media(min-width:700px){.list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
 </style>
 </head>
 <body class="chk">
@@ -301,6 +328,7 @@ h1 span{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc);-webkit-backg
     <span>&copy; <span id="yr">2026</span> Sixthgrade Labs</span>
     <a href="mailto:sixthgrade.hq@gmail.com">sixthgrade.hq@gmail.com</a>
   </footer>
+<div class="credit">Created by <a href="https://dynoticcollective.com" target="_blank" rel="noopener"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="" class="cl" height="18"><b>Dynotic Collective</b></a></div>
 </div>
 </main>
 
@@ -494,21 +522,13 @@ function card(r, i){
     img.addEventListener("error", () => img.remove());
     cv.appendChild(img);
   }
-
-  const b = el("div", "rb");
-  const top = el("div", "rt");
-  const left = el("div");
-  left.append(el("div", "title", r.title), el("div", "artist", r.artist));
   const st = STATUS[r.status];
   const pill = el("span", "pill " + r.status, st.label);
   pill.style.setProperty("--c", st.color);
-  top.append(left, pill);
+  cv.appendChild(pill);
 
-  const meta = el("div", "meta");
-  [["Tanggal rilis", fmtDate(r.relTs)], ["Diajukan", fmtDate(r.created)]].forEach(([k, v]) => {
-    const d = el("div"); d.append(el("small", null, k), el("span", null, v)); meta.appendChild(d);
-  });
-  b.append(top, meta);
+  const b = el("div", "rb");
+  b.append(el("div", "title", r.title), el("div", "artist", r.artist), el("div", "rdate", r.relTs ? "Rilis " + fmtDate(r.relTs) : "Tanggal rilis belum diatur"));
   a.append(cv, b);
   return a;
 }
