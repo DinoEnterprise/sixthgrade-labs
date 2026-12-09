@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cover to Master | Sixthgrade Labs</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#1c0a40">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/jpeg" href="https://sixthgradelabs.web.id/assets/favicon.jpg">
+<link rel="apple-touch-icon" href="https://sixthgradelabs.web.id/assets/favicon.jpg">
+<style>
+:root{--side:0px;--bg:#f4eeff;--paper:#fff;--ink:#1b1033;--muted:#645a7c;--line:#e5dcf8;--dark:#1c0a40;--accent:#7c3aed;--accent-2:#c084fc;--red:#e5484d;--green:#2f9e6b;--amber:#b7791f;--ease:cubic-bezier(.16,1,.3,1);--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--tint:#f1eaff;--max:860px;--pad:clamp(16px,4vw,40px)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:"DM Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);min-height:100dvh;-webkit-font-smoothing:antialiased;padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+body.lock{overflow:hidden}
+a{color:var(--accent);font-weight:700;text-decoration:none}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+input,select,textarea{font:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+.i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px)}
+.section{animation:up .35s var(--ease) both}
+.sec-title{font-size:22px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sec-desc{margin-top:6px;font-size:14px;line-height:1.65;color:var(--muted)}
+.grp{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.grp-t{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.grp-d{margin-top:2px;font-size:12px;color:var(--muted)}
+.field{margin-top:16px}
+.label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin-bottom:8px}
+.label .req{color:var(--red)}
+.label small{font-size:11px;font-weight:500;color:var(--muted)}
+.label .i.lk{width:13px;height:13px;color:#9a8fb5}
+.input{width:100%;height:56px;padding:0 16px;border-radius:16px;border:1px solid var(--line);background:#faf7ff;color:var(--ink);font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;-webkit-appearance:none;appearance:none}
+.input::placeholder{color:#9a8fb5}
+.input:focus{border-color:#cdb8fb;background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.input[readonly]{background:#f1eaff;color:#4a3f66;cursor:not-allowed;font-weight:600}
+.input[readonly]:focus{border-color:var(--line);box-shadow:none;background:#f1eaff}
+.field.err .input{border-color:var(--red);background:#fff8f8;box-shadow:0 0 0 4px rgba(229,72,77,.1)}
+.err-msg{display:none;margin-top:7px;font-size:12px;font-weight:500;color:var(--red)}
+.field.err .err-msg{display:block}
+.hint{margin-top:8px;font-size:12px;line-height:1.6;color:var(--muted)}
+.row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+.rt-warn{margin-top:10px;padding:12px 14px;border-radius:14px;background:#fff6e5;color:#8a5a00;font-size:12px;line-height:1.6}
+.note{margin-top:18px;padding:14px 16px;border-radius:16px;background:#efe6ff;font-size:13px;line-height:1.65;color:#4c1d95}
+.note b{color:var(--ink)}
+.lockbar{display:flex;align-items:center;gap:10px;margin-top:18px;padding:13px 16px;border-radius:16px;background:#efe6ff;font-size:13px;line-height:1.55;color:#4c1d95}
+.lockbar .i{width:18px;height:18px;color:var(--accent)}
+.combo{position:relative}
+.combo-btn{position:relative;width:100%;height:56px;padding:0 46px 0 16px;border-radius:16px;border:1px solid var(--line);background:#faf7ff;color:var(--ink);font-size:16px;text-align:left;display:flex;align-items:center;gap:10px;transition:border-color .2s,box-shadow .2s,background .2s}
+.combo.open .combo-btn,.combo-btn:focus-visible{border-color:#cdb8fb;background:#fff;box-shadow:0 0 0 4px rgba(124,58,237,.14);outline:none}
+.combo-btn .cv{min-width:0;flex:1;display:flex;align-items:center;gap:10px;overflow:hidden;white-space:nowrap}
+.combo-btn .cv .ph{color:#9a8fb5}
+.combo-btn .cv .tx{overflow:hidden;text-overflow:ellipsis}
+.combo-btn .chev{position:absolute;right:16px;top:50%;width:17px;height:17px;color:var(--muted);transform:translateY(-50%);transition:transform .25s var(--ease)}
+.combo.open .chev{transform:translateY(-50%) rotate(180deg)}
+.field.err .combo-btn{border-color:var(--red);background:#fff8f8;box-shadow:0 0 0 4px rgba(229,72,77,.1)}
+.combo-pop{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 54px -18px rgba(76,29,149,.32);padding:8px;animation:pop .2s var(--ease) both;transform-origin:top center}
+.combo-search{display:flex;align-items:center;gap:10px;height:48px;padding:0 14px;border-radius:14px;background:var(--bg);border:1px solid transparent}
+.combo-search:focus-within{background:#fff;border-color:#cdb8fb;box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+.combo-search .i{width:17px;height:17px;color:var(--muted)}
+.combo-search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font-size:16px;color:var(--ink)}
+.combo-list{max-height:252px;overflow-y:auto;margin-top:6px;overscroll-behavior:contain;padding:2px 0}
+.combo-opt{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;cursor:pointer;font-size:14px;font-weight:600;line-height:1.3}
+.combo-opt .tx{min-width:0;flex:1}
+.combo-opt .nm{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-opt small{display:block;margin-top:1px;font-size:12px;font-weight:500;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-opt .tick{width:17px;height:17px;color:var(--accent);opacity:0}
+.combo-opt.sel .tick{opacity:1}
+.combo-opt.act{background:#f1eaff}
+.combo-av{width:36px;height:36px;border-radius:50%;background:#efe6ff;color:var(--accent);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.combo-av.sm{width:26px;height:26px;font-size:12px}
+.combo-av img{width:100%;height:100%;object-fit:cover;display:block}
+.combo-empty{padding:20px 12px;text-align:center;font-size:13px;line-height:1.6;color:var(--muted)}
+.combo-foot{display:flex;align-items:center;gap:10px;margin-top:6px;padding:13px 10px 6px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--accent)}
+.combo-foot .i{width:16px;height:16px}
+.agree{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:13px;line-height:1.55;font-weight:600;position:relative}
+.agree .box{width:24px;height:24px;border-radius:8px;border:1.5px solid #c9b6f7;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:background .2s,border-color .2s}
+.agree .box .i{width:14px;height:14px;color:#fff;stroke-width:3;opacity:0;transform:scale(.6);transition:opacity .2s,transform .3s var(--ease)}
+.agree input:checked + .box{background:var(--ink);border-color:var(--ink)}
+.agree input:checked + .box .i{opacity:1;transform:none}
+.agree input:focus-visible + .box{outline:2px solid var(--accent);outline-offset:2px}
+/* upload */
+.up-grid{display:grid;grid-template-columns:1fr;gap:4px;margin-top:6px}
+.up-grid > div{min-width:0}
+.drop{position:relative;display:flex;align-items:center;gap:14px;padding:14px;border:1.5px dashed #c9b6f7;border-radius:22px;background:#faf7ff;cursor:pointer;overflow:hidden;transition:border-color .2s,background .2s,box-shadow .25s,transform .25s var(--ease)}
+.drop:hover,.drop.over{border-color:var(--accent);background:#f7f2ff;box-shadow:0 14px 30px -20px rgba(91,33,182,.5)}
+.drop.over{transform:scale(1.01)}
+.drop:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.drop.locked{cursor:default;border-style:solid;border-color:var(--line);background:#fff;box-shadow:none}
+.drop.done{border-color:#bfe3d0;background:#fbfffd}
+.drop.fail{border-color:var(--red);background:#fff8f8}
+.drop.locked .up-pill{display:none}
+.thumb{position:relative;width:80px;height:80px;border-radius:18px;overflow:hidden;background:#efe6ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.thumb.sm{width:56px;height:56px;border-radius:16px}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-ic{display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.up-ic .i{width:28px;height:28px}
+.drop.done .up-ic{color:var(--green)}
+.drop.fail .up-ic{color:var(--red)}
+.thumb-busy{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(28,10,64,.58);color:#fff;font-size:14px;font-weight:800}
+.drop.busy .thumb-busy{display:flex}
+.up-info{min-width:0;flex:1;display:grid;gap:3px}
+.up-t{font-size:15px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-s{font-size:12px;line-height:1.5;color:var(--muted)}
+.up-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:38px;padding:0 16px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:700;flex-shrink:0;white-space:nowrap}
+.up-pill .i{width:15px;height:15px}
+.rm{width:42px;height:42px;border-radius:13px;background:#f1eaff;color:#4c1d95;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,color .2s,transform .2s var(--ease)}
+.rm:hover{background:#fdeaea;color:var(--red)}
+.rm:active{transform:scale(.92)}
+.rm .i{width:19px;height:19px}
+.up-bar{position:absolute;left:0;right:0;bottom:0;height:4px}
+.up-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.drop.done .up-bar i{background:var(--green)}
+.u-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:600;color:var(--muted);min-height:22px}
+.u-status .i{width:16px;height:16px}
+.u-status.ok{color:var(--green)}
+.u-status.bad{color:var(--red)}
+.u-status.busy .i{animation:spin .8s linear infinite}
+audio{display:block;width:100%;height:44px;margin-top:14px}
+.up-hint{margin-top:22px;padding:13px 15px;border-radius:16px;background:var(--bg);font-size:13px;line-height:1.6;color:var(--muted)}
+.up-hint.ok{background:#e9f6ef;color:#256c4a}
+.pv-head{display:flex;gap:16px;align-items:center;margin-top:22px}
+.pv-head img{width:100px;height:100px;border-radius:20px;object-fit:cover;background:var(--bg);flex-shrink:0}
+.pv-head .tx{min-width:0}
+.pv-head strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.25;overflow-wrap:anywhere}
+.pv-head span{display:block;margin-top:3px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.pv-list{margin-top:20px;border:1px solid var(--line);border-radius:20px;padding:4px 16px}
+.pv-row{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.pv-row:last-child{border-bottom:0}
+.pv-row small{font-size:14px;color:var(--muted);font-weight:500;flex-shrink:0}
+.pv-row b{font-weight:600;text-align:right;overflow-wrap:anywhere;white-space:pre-line}
+.actions{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(252,251,255,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.actions-in{display:flex;gap:10px;max-width:640px;margin:0 auto}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;height:58px;padding:0 24px;border-radius:18px;font-size:16px;font-weight:700;border:1px solid var(--line);background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(76,29,149,.05);transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s;flex:1;white-space:nowrap}
+.btn .i{width:20px;height:20px;transition:transform .35s var(--ease)}
+.btn:hover:not(:disabled){background:#faf7ff;transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(76,29,149,.22)}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn:hover:not(:disabled) .go{transform:translateX(4px)}
+.btn:hover:not(:disabled) .bk{transform:translateX(-4px)}
+.btn.dark{border:0;color:#fff;background:radial-gradient(120% 170% at 90% -40%,rgba(192,132,252,.5),transparent 55%),linear-gradient(180deg,#2b2b36,#1b1033);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 14px 28px -12px rgba(28,10,64,.6)}
+.btn.dark:hover:not(:disabled){background:radial-gradient(120% 170% at 90% -40%,rgba(192,132,252,.7),transparent 55%),linear-gradient(180deg,#32323e,#191920)}
+.btn:disabled{cursor:not-allowed}
+.btn:disabled:not(.dark){opacity:.5}
+.btn.dark:disabled{background:#ddd0f3;box-shadow:none}
+.btn.back{flex:0 0 auto;min-width:104px}
+.btn.sm{height:38px;padding:0 15px;font-size:13px;flex:none;border:0;border-radius:12px;background:#efe6ff;color:#4c1d95;box-shadow:none;gap:8px}
+.btn.sm .i{width:15px;height:15px}
+.modal{position:fixed;inset:0;z-index:450;display:flex;align-items:flex-end;justify-content:center;background:rgba(28,10,64,.5);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.modal.show{opacity:1;visibility:visible}
+.sheet{width:100%;max-width:600px;max-height:92dvh;background:var(--paper);border-radius:28px 28px 0 0;display:flex;flex-direction:column;transform:translateY(28px);transition:transform .45s var(--ease)}
+.modal.show .sheet{transform:none}
+.sheet-head{display:flex;align-items:center;gap:14px;padding:22px 22px 14px}
+.sheet-ic{width:46px;height:46px;border-radius:15px;background:#efe6ff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sheet-ic .i{width:23px;height:23px}
+.sheet-head h3{font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+.sheet-head span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.sheet-body{overflow-y:auto;padding:4px 22px 20px;font-size:13px;line-height:1.75;color:#4a3f66;overscroll-behavior:contain}
+.sheet-body .q{font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--ink)}
+.sheet-body p{margin-top:10px}
+.sheet-body b{color:var(--ink);font-weight:700}
+.sheet-body h4{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:800;color:var(--ink)}
+.sheet-body ol,.sheet-body ul{margin:8px 0 0 20px;display:grid;gap:7px}
+.sheet-foot{display:grid;gap:14px;padding:16px 22px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.sheet-btns{display:flex;gap:10px}
+.sheet-btns .btn{height:54px;padding:0 20px;font-size:15px}
+.sent{position:fixed;inset:0;z-index:480;background:rgba(252,251,255,.94);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.sent.show{opacity:1;visibility:visible}
+.done-card{width:100%;max-width:380px;background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:34px 26px;text-align:center;box-shadow:0 30px 80px -20px rgba(28,10,64,.25)}
+.done-ic{width:68px;height:68px;margin:0 auto;border-radius:50%;background:#e9f6ef;color:var(--green);display:flex;align-items:center;justify-content:center}
+.done-ic .i{width:30px;height:30px;stroke-width:2.6}
+.done-card h3{margin-top:18px;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.done-card p{margin-top:6px;font-size:14px;line-height:1.6;color:var(--muted)}
+.empty-state{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:30px 10px}
+.empty-state .ic{width:56px;height:56px;border-radius:50%;background:#fff6e5;color:var(--amber);display:flex;align-items:center;justify-content:center}
+.empty-state .ic .i{width:26px;height:26px}
+.empty-state h3{font-size:18px;font-weight:800}
+.empty-state p{max-width:340px;font-size:13px;line-height:1.7;color:var(--muted)}
+.empty-state .btn{flex:none;margin-top:10px;height:48px}
+.toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:12px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s var(--ease);z-index:500;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
+/* ===== accordion step 1 ===== */
+.acc{margin-top:12px;border:1px solid var(--line);border-radius:20px;background:var(--paper)}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left;border-radius:20px}
+.acc-ic{width:40px;height:40px;border-radius:13px;background:#efe6ff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.acc-ic .i{width:19px;height:19px}
+.acc-t{min-width:0;flex:1}
+.acc-t b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.acc-t small{display:block;margin-top:1px;font-size:12px;color:var(--muted)}
+.acc-dot{display:none;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--red);flex-shrink:0}
+.acc-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.acc.has-err .acc-dot{display:flex}
+.acc-chev{width:18px;height:18px;color:var(--muted);flex-shrink:0;transition:transform .25s var(--ease)}
+.acc.open .acc-chev{transform:rotate(180deg)}
+.acc.open{border-color:#d8c8fa}
+.acc.open .acc-h{border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+.acc-b{padding:2px 16px 20px}
+/* ===== modal keluar ===== */
+.lv-btns{display:grid;gap:10px}
+.lv-btns .btn{width:100%;height:52px;font-size:15px}
+.btn.danger{color:#d83a3a}
+.combo-list:focus{outline:none}
+/* draft */
+.btn.ico{flex:0 0 58px;padding:0}
+.btn.ico .dl{display:none}
+.draft{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fff6e5;color:#8a5a00}
+.draft b{display:block;color:#6b4500}
+.dbtn{display:flex;gap:8px}
+.draft .btn.sm{background:#fff}
+@media(max-width:520px){
+  /* tombol di sheet Ketentuan: ditumpuk agar teks tidak kepotong */
+  .sheet-btns{flex-direction:column-reverse}
+  .sheet-btns .btn{flex:none;width:100%;white-space:normal;text-align:center;line-height:1.25}
+}
+@media(min-width:700px){
+  .row2{grid-template-columns:1fr 1fr}
+  .modal{align-items:center;padding:24px}
+  .sheet{border-radius:28px;max-height:86vh}
+}
+@media(min-width:1000px){
+  .card{padding:38px 40px}
+  .actions{position:static;padding:0;margin-top:34px;background:none;border:0;backdrop-filter:none}
+  .actions-in{max-width:none;justify-content:flex-end}
+  .btn{flex:0 0 auto;min-width:220px}
+  .btn.back{min-width:140px}
+  .btn.ico{flex:0 0 auto;min-width:0;padding:0 24px}
+  .btn.ico .dl{display:inline}
+  .sheet-btns .btn,.lv-btns .btn{min-width:0;flex:1}
+  .toast{bottom:36px}
+}
+@media(max-width:380px){
+  .btn{padding:0 16px;font-size:15px;gap:8px}
+  .pv-head img{width:78px;height:78px}
+  .up-pill{padding:0 12px}
+  .thumb{width:64px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){
+  *:not(.spin),*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ===== SIXTHGRADE SHELL ===== */
+html{scroll-padding-top:calc(90px + env(safe-area-inset-top,0px))}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--paper);line-height:1.6;overflow-x:hidden}
+body.chk main,body.chk .hero{visibility:hidden}
+h1,h2,h3,h4,.sec-title,.grp-t,.acc-t b,.dlg-head h3,.sec-head h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif}
+.wrap{max-width:calc(var(--max) + var(--pad)*2);margin:0 auto;padding:0 var(--pad)}
+.pull{position:relative;z-index:2;margin-top:-52px}
+
+.nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;z-index:70;padding:0 var(--pad);pointer-events:none}
+.nav-in{pointer-events:auto;max-width:1160px;margin:0 auto;height:62px;padding:0 9px;display:flex;align-items:center;gap:14px;border-radius:999px;color:#fff;background:rgba(36,12,82,.9);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 14px 40px rgba(28,10,64,.25);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{margin-right:auto;display:block}
+.brand img{height:32px;width:auto;max-width:190px;object-fit:contain;display:block}
+.links{display:none;gap:2px}
+.links a{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.72);transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.14);color:#fff}
+.menu-btn{flex-shrink:0;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.26);display:flex;align-items:center;justify-content:center;color:#fff;transition:background .2s,transform .2s var(--ease)}
+.menu-btn:hover{background:rgba(255,255,255,.22)}
+.menu-btn:active,.avatar-btn:active{transform:scale(.93)}
+.menu-btn .i{width:21px;height:21px}
+.av{display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);color:#fff;font-family:"Bricolage Grotesque",sans-serif;font-weight:800}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.avatar-btn{flex-shrink:0;width:44px;height:44px;font-size:17px;border:2px solid rgba(255,255,255,.35);transition:transform .2s var(--ease)}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;color:#fff;padding:calc(108px + env(safe-area-inset-top,0px)) 0 clamp(88px,10vw,120px);border-radius:0 0 clamp(32px,5vw,64px) clamp(32px,5vw,64px);background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%)}
+.blob{position:absolute;border-radius:50%;pointer-events:none;z-index:-1}
+.bl1{width:460px;height:460px;top:-190px;left:-140px;background:radial-gradient(circle,rgba(192,38,211,.5),transparent 65%)}
+.bl2{width:400px;height:400px;bottom:-210px;right:4%;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%)}
+.hdisc{position:absolute;z-index:-1;width:250px;height:250px;right:-70px;top:70px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#150636 0 2px,#220a4f 2px 4px);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(10,0,30,.45);opacity:.9;animation:spin 40s linear infinite}
+.hdisc::before{content:"";position:absolute;inset:34%;border-radius:50%;background:conic-gradient(from 20deg,#c026d3,#a78bfa,#f0abfc,#c026d3)}
+.hdisc::after{content:"";position:absolute;inset:47%;border-radius:50%;background:#150636}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .back{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 16px 0 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600;color:#fff;transition:background .2s}
+.hero .back:hover{background:rgba(255,255,255,.2)}
+.hero .back .i{width:15px;height:15px}
+.h-eyebrow{display:flex;width:max-content;max-width:100%;align-items:center;gap:8px;margin-top:22px;padding:6px 14px 6px 10px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);font-size:13px;font-weight:600}
+.h-eyebrow .i{width:16px;height:16px;color:#e9a8ff}
+.hero h1{margin-top:14px;font-size:clamp(38px,7vw,72px);font-weight:800;letter-spacing:-.035em;line-height:1.04;color:#fff}
+.hero p.sub{margin-top:12px;max-width:42ch;color:rgba(255,255,255,.74);font-size:16px}
+
+.stepper{display:flex;align-items:center;gap:10px;margin-top:28px;flex-wrap:wrap}
+.st{position:relative;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:500;color:rgba(255,255,255,.55);white-space:nowrap;text-align:left}
+.st:not(:last-child)::after{content:"";display:block;width:26px;height:2px;border-radius:2px;background:rgba(255,255,255,.25);margin-left:1px}
+.st .n{width:26px;height:26px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0}
+.st .n .ck{display:none;width:14px;height:14px;stroke-width:2.8}
+.st .tx b{font-weight:inherit}
+.st .d{display:none}
+.st.active{color:#fff;font-weight:600}
+.st.active .n{background:#fff;border-color:#fff;color:var(--royal);box-shadow:0 0 0 5px rgba(255,255,255,.18)}
+.st.done{color:rgba(255,255,255,.88)}
+.st.done .n{background:rgba(255,255,255,.22);border-color:transparent;color:#fff}
+.st.done .n .num{display:none}
+.st.done .n .ck{display:block}
+.st.locked{opacity:.45;cursor:not-allowed}
+
+.overlay{position:fixed;inset:0;z-index:300;background:rgba(28,10,64,.6);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.overlay.show{opacity:1;visibility:visible}
+.drawer{position:fixed;left:0;top:0;bottom:0;z-index:310;width:min(330px,86vw);display:flex;flex-direction:column;padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;border-radius:0 34px 34px 0;background:radial-gradient(120% 70% at 0% 0%,#6d28d9,#2a0f5c 55%,var(--deep));box-shadow:24px 0 70px rgba(20,4,60,.45);transform:translateX(-104%);transition:transform .45s var(--ease);overflow-y:auto;overscroll-behavior:contain}
+.drawer.show{transform:none}
+.dr-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6px 22px}
+.dr-head img{height:32px;width:auto;max-width:180px;object-fit:contain;display:block}
+.dr-x{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);display:flex;align-items:center;justify-content:center;color:#fff}
+.dr-x .i{width:19px;height:19px}
+.dr-cta{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin-bottom:18px;border-radius:999px;background:#fff;color:var(--royal);font-size:15px;font-weight:700;box-shadow:0 12px 30px rgba(20,4,60,.35)}
+.dr-cta .i{width:18px;height:18px}
+.dr-nav{display:grid;gap:6px}
+.dr-nav a{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;font-size:16px;font-weight:500;color:rgba(255,255,255,.78);transition:background .2s,color .2s}
+.dr-nav a .i{width:21px;height:21px;color:#e9a8ff}
+.dr-nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.dr-nav a.on{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+.dr-foot{margin-top:auto;padding-top:22px;display:grid;gap:6px}
+.dr-foot a,.dr-foot button{display:flex;align-items:center;gap:14px;width:100%;padding:13px 16px;border-radius:18px;font-size:14px;font-weight:500;color:rgba(255,255,255,.7);text-align:left;transition:background .2s,color .2s}
+.dr-foot a:hover,.dr-foot button:hover{background:rgba(255,255,255,.1);color:#fff}
+.dr-foot .i{width:19px;height:19px}
+.dr-foot .lo{color:#ffb4bd}
+
+.pop{position:fixed;top:calc(84px + env(safe-area-inset-top,0px));right:var(--pad);width:280px;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(76,29,149,.22);padding:10px;z-index:200;opacity:0;visibility:hidden;transform:translateY(-8px) scale(.98);transform-origin:top right;transition:all .22s var(--ease)}
+.pop.show{opacity:1;visibility:visible;transform:none}
+.pop-info{display:flex;align-items:center;gap:12px;padding:10px 10px 14px}
+.pop-info .av{width:46px;height:46px;font-size:18px;flex-shrink:0}
+.pop-info .nm{min-width:0}
+.pop-info strong{display:block;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop-info span{display:block;margin-top:1px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pop hr{border:0;height:1px;background:var(--line);margin:2px 4px 6px}
+.pop a,.pop button.opt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:14px;font-size:14px;font-weight:500;color:var(--ink);text-align:left;transition:background .2s}
+.pop a:hover,.pop button.opt:hover{background:var(--tint)}
+.pop .i{width:18px;height:18px;color:var(--muted)}
+.pop .logout,.pop .logout .i{color:#d83a3a}
+
+.credit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:26px 0 6px;font-size:12px;color:var(--muted)}
+.credit a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:500}
+.credit a:hover b{text-decoration:underline}
+.credit .cl{height:18px;width:auto;max-width:120px;object-fit:contain}
+
+/* komponen: tampilan Sixthgrade */
+.card{border-radius:34px;border:1.5px solid var(--line);box-shadow:0 26px 60px rgba(91,33,182,.13)}
+.sec-title{font-size:clamp(24px,4.2vw,32px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.sec-desc{font-size:15px}
+.input,.select select,textarea.input,.combo-btn{border-radius:18px;border:1.5px solid var(--line)}
+.input:focus,.select select:focus{border-color:var(--lilac);box-shadow:0 0 0 4px rgba(124,58,237,.14)}
+.combo.open .combo-btn,.combo-btn:focus-visible{border-color:var(--lilac)}
+.combo-pop{border-radius:22px}
+.acc{border-radius:26px;border:1.5px solid var(--line)}
+.acc-h{border-radius:26px}
+.acc.open{border-color:#d8c8fa}
+.acc.open .acc-h{border-radius:26px 26px 0 0}
+.acc-ic{border-radius:50%;background:linear-gradient(135deg,#ede4ff,#f6e8ff);color:var(--violet)}
+.tile{border-radius:22px;border-width:1.5px}
+.note{border-radius:22px;background:var(--tint);color:var(--royal)}
+.btn{border-radius:999px}
+.btn.sm{border-radius:999px}
+.btn.dark,.btn.dark:hover:not(:disabled){color:#fff;border:0;background:linear-gradient(135deg,#7c3aed,#c026d3);box-shadow:0 14px 30px rgba(124,58,237,.34)}
+.btn.dark:hover:not(:disabled){filter:brightness(1.07)}
+.btn.dark:disabled{background:#ddd0f3;box-shadow:none;filter:none}
+.actions{border-top:1.5px solid var(--line)}
+
+@media(min-width:1000px){
+  .links{display:flex;margin:0 6px 0 0}
+  .menu-btn,.drawer,.overlay{display:none}
+  .nav-in{padding-left:20px}
+  body{padding-bottom:48px}
+}
+@media(max-width:600px){
+  .nav-in{height:58px;padding:0 7px;gap:10px}
+  .brand img{height:26px;max-width:130px}
+  .hero{padding-top:calc(88px + env(safe-area-inset-top,0px))}
+  .menu-btn,.avatar-btn{width:42px;height:42px}
+  .avatar-btn{font-size:16px}
+  .pop{top:calc(78px + env(safe-area-inset-top,0px));right:14px}
+  .st .tx{display:none}
+  .st.active .tx{display:inline}
+  .hdisc{width:170px;height:170px;right:-50px;top:80px}
+  .card{border-radius:28px}
+}
+
+
+</style>
+</head>
+<body class="chk">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-disc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.7 18-8-14a2 2 0 0 0-3.5 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3z"/><path d="M12 9v4M12 17h.01"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M4 2v20l3-2 3 2 2-2 2 2 3-2 3 2V2l-3 2-3-2-2 2-2-2-3 2z"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h16"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M2.5 17a24.1 24.1 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.6 49.6 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.1 24.1 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.6 49.6 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></symbol>
+</svg>
+
+
+<header class="nav">
+  <div class="nav-in">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a href="https://sixthgradelabs.web.id/home" class="brand"><img class="logo-img" alt="Sixthgrade Labs"></a>
+    <nav class="links" aria-label="Navigasi utama">
+      <a href="https://sixthgradelabs.web.id/home">Beranda</a>
+      <a href="https://sixthgradelabs.web.id/catalog/releases" class="on">Katalog</a>
+      <a href="https://sixthgradelabs.web.id/transactions">Transaksi</a>
+      <a href="https://sixthgradelabs.web.id/account">Akun</a>
+    </nav>
+    <button class="avatar-btn av" id="profileBtn" type="button" aria-label="Profil" aria-expanded="false">A</button>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <div class="dr-head">
+    <img class="logo-img" alt="Sixthgrade Labs">
+    <button class="dr-x" id="menuClose" type="button" aria-label="Tutup menu"><svg class="i"><use href="#i-x"/></svg></button>
+  </div>
+  <a class="dr-cta" href="https://sixthgradelabs.web.id/catalog/releases/create"><svg class="i"><use href="#i-plus"/></svg>Rilis baru</a>
+  <nav class="dr-nav" aria-label="Navigasi utama">
+    <a href="https://sixthgradelabs.web.id/home"><svg class="i"><use href="#i-home"/></svg>Beranda</a>
+    <a href="https://sixthgradelabs.web.id/catalog/releases" class="on"><svg class="i"><use href="#i-disc"/></svg>Katalog</a>
+    <a href="https://sixthgradelabs.web.id/transactions"><svg class="i"><use href="#i-receipt"/></svg>Transaksi</a>
+    <a href="https://sixthgradelabs.web.id/oac"><svg class="i"><use href="#i-youtube"/></svg>Saluran Artis</a>
+    <a href="https://sixthgradelabs.web.id/account"><svg class="i"><use href="#i-gear"/></svg>Akun</a>
+  </nav>
+  <div class="dr-foot">
+    <a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>Email bantuan</a>
+    <button class="lo" id="drawerLogout" type="button"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+  </div>
+</aside>
+
+<div class="pop" id="profilePopup" role="menu">
+  <div class="pop-info">
+    <div class="av" id="popAvatar">A</div>
+    <div class="nm"><strong id="profileName">Artis</strong><span id="profileEmail">-</span></div>
+  </div>
+  <hr>
+  <a href="https://sixthgradelabs.web.id/account" role="menuitem"><svg class="i"><use href="#i-gear"/></svg>Pengaturan Akun</a>
+  <a href="mailto:sixthgrade.hq@gmail.com" role="menuitem"><svg class="i"><use href="#i-mail"/></svg>Email Bantuan</a>
+  <hr>
+  <button class="opt logout" type="button" id="logoutBtn" role="menuitem"><svg class="i"><use href="#i-logout"/></svg>Keluar</button>
+</div>
+
+<section class="hero">
+  <div class="blob bl1"></div><div class="blob bl2"></div><div class="hdisc"></div>
+  <div class="wrap">
+    <a class="back" href="https://sixthgradelabs.web.id/catalog/releases/licensed-songs"><svg class="i"><use href="#i-left"/></svg>Kembali ke daftar lagu</a>
+    <div class="h-eyebrow"><svg class="i"><use href="#i-disc"/></svg><span id="stepCount">Langkah 1 dari 3</span></div>
+    <h1>Cover to Master</h1>
+    <p class="sub">Ajukan cover atau remix dari lagu berlisensi Sixthgrade Labs.</p>
+    <div class="stepper" role="tablist" aria-label="Langkah pengajuan">
+      <button type="button" class="st active" id="s1" role="tab"><span class="n"><span class="num">1</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Detail</b><span class="d">Informasi rilisan</span></span></button>
+      <button type="button" class="st" id="s2" role="tab"><span class="n"><span class="num">2</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Upload</b><span class="d">Cover art dan audio</span></span></button>
+      <button type="button" class="st" id="s3" role="tab"><span class="n"><span class="num">3</span><svg class="i ck"><use href="#i-check"/></svg></span><span class="tx"><b>Review</b><span class="d">Periksa dan kirim</span></span></button>
+    </div>
+  </div>
+</section>
+
+<main class="wrap pull">
+  <section class="card">
+
+    <!-- jika link tidak membawa lagu -->
+    <div id="noSong" hidden>
+      <div class="empty-state">
+        <div class="ic"><svg class="i"><use href="#i-alert"/></svg></div>
+        <h3>Lagu belum dipilih</h3>
+        <p>Halaman ini harus dibuka dari katalog Song Licensed. Pilih lagu dulu, lalu tekan tombol Ajukan Cover.</p>
+        <button type="button" class="btn dark" id="toCatalog"><svg class="i bk"><use href="#i-back"/></svg>Ke katalog lagu</button>
+      </div>
+    </div>
+
+    <div id="formArea">
+
+    <!-- ============ LANGKAH 1: DETAIL ============ -->
+    <div id="step1" class="section">
+      <div class="sec-title">Detail rilisan</div>
+      <p class="sec-desc">Lengkapi data rilisan cover kamu. Kolom bertanda <span style="color:var(--red)">*</span> wajib diisi.</p>
+
+      <div class="note draft" id="draftBar" hidden>
+        <div><b>Ada draft tersimpan</b><span id="draftTitle"></span></div>
+        <div class="dbtn"><button type="button" class="btn sm" id="draftUse">Lanjutkan</button><button type="button" class="btn sm" id="draftDel">Hapus</button></div>
+      </div>
+
+      <section class="acc open" id="acc1">
+        <button type="button" class="acc-h" aria-expanded="true" aria-controls="acc1b"><span class="acc-ic"><svg class="i"><use href="#i-disc"/></svg></span><span class="acc-t"><b>Informasi Rilisan</b><small>Artist, genre, label</small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc1b">
+<div class="row2">
+  <div class="field" data-f="artist"><label class="label" for="artist">Nama Artist <span class="req">*</span></label><input class="input" id="artist" placeholder="Ketik nama artist" autocomplete="off" maxlength="120"><div class="err-msg"></div><div class="hint">Tulis persis seperti yang ingin tampil di toko musik.</div></div>
+  <div class="field" data-f="featuring"><label class="label" for="featuring">Featuring <small>Opsional</small></label><input class="input" id="featuring" placeholder="Nama artist featuring (kalau ada)" autocomplete="off" maxlength="120"><div class="err-msg"></div></div>
+</div>
+<div class="row2">
+  <div class="field" data-f="genre"><label class="label" id="genreLbl">Genre <span class="req">*</span></label><div class="combo" id="genreCombo"></div><div class="err-msg"></div></div>
+  <div class="field" data-f="labelName"><label class="label" for="labelName">Label <small>Opsional</small></label><input class="input" id="labelName" value="Sixthgrade Labs" placeholder="Nama label (boleh dikosongkan)" autocomplete="off"><div class="err-msg"></div><div class="hint">Default Sixthgrade Labs. Boleh diubah atau dikosongkan.</div></div>
+</div>
+<div class="field" data-f="tiktokStart">
+  <label class="label" for="tiktokStart">Preview TikTok <small>Opsional</small></label>
+  <input class="input" id="tiktokStart" inputmode="numeric" placeholder="mis. 0030" maxlength="5" autocomplete="off"><div class="err-msg"></div>
+  <div class="hint">Ketik 4 angka menit dan detik bagian lagu yang jadi cuplikan TikTok. Mis. ketik 0030 jadi 00:30, atau 0145 jadi 01:45.</div>
+</div>
+        </div>
+      </section>
+      <section class="acc" id="acc2">
+        <button type="button" class="acc-h" aria-expanded="false" aria-controls="acc2b"><span class="acc-ic"><svg class="i"><use href="#i-lock"/></svg></span><span class="acc-t"><b>Lagu yang dipilih</b><small><span id="songSum">Judul, Song ID, Type, Composer</span></small></span><span class="acc-dot">Lengkapi</span><svg class="i acc-chev"><use href="#i-chev-d"/></svg></button>
+        <div class="acc-b" id="acc2b" hidden>
+<div class="lockbar" style="margin-top:16px"><svg class="i"><use href="#i-lock"/></svg><span>Judul, Song ID, Type, dan Composer sudah terisi otomatis dari katalog dan tidak bisa diubah.</span></div>
+<div class="row2">
+  <div class="field" data-f="title"><label class="label" for="title">Judul Lagu <svg class="i lk"><use href="#i-lock"/></svg></label><input class="input" id="title" readonly><div class="err-msg"></div></div>
+  <div class="field" data-f="songId"><label class="label" for="songId">Song ID <svg class="i lk"><use href="#i-lock"/></svg></label><input class="input" id="songId" readonly><div class="err-msg"></div></div>
+</div>
+<div class="row2">
+  <div class="field"><label class="label" for="typeShow">Type <svg class="i lk"><use href="#i-lock"/></svg></label><input class="input" id="typeShow" readonly><input type="hidden" id="type" value="cover"></div>
+  <div class="field" data-f="composer"><label class="label" for="composer">Composer <svg class="i lk" id="composerLk"><use href="#i-lock"/></svg></label><input class="input" id="composer" readonly autocomplete="off"><div class="err-msg"></div>
+    <div class="hint" id="composerHint" hidden>Composer tidak terbawa dari katalog. Isi manual, pisahkan beberapa nama dengan koma.</div></div>
+</div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ============ LANGKAH 2: UPLOAD ============ -->
+    <div id="step2" class="section" hidden>
+      <div class="sec-title">Upload file</div>
+      <p class="sec-desc">Pilih file cover art dan audio, upload berjalan otomatis. Untuk mengganti file, hapus dulu file yang lama.</p>
+      <div class="up-grid">
+        <div>
+          <div class="label" style="margin-top:20px">Cover Art <span class="req">*</span></div>
+          <label class="drop" id="coverDrop">
+            <input id="cover" class="vh" type="file" accept="image/jpeg,image/png">
+            <span class="thumb">
+              <span class="up-ic" id="coverPlaceholder"><svg class="i"><use href="#i-upload"/></svg></span>
+              <img id="coverPreview" alt="" hidden>
+              <span class="thumb-busy" id="coverPct">0%</span>
+            </span>
+            <span class="up-info"><span class="up-t" id="coverName">Upload cover art</span><span class="up-s" id="coverSub">JPG atau PNG, persegi 1:1, minimal 3000×3000 px</span></span>
+            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg>Pilih gambar</span>
+            <button type="button" class="rm" id="coverRm" hidden aria-label="Hapus cover"><svg class="i"><use href="#i-trash"/></svg></button>
+            <div class="up-bar"><i id="coverBar"></i></div>
+          </label>
+          <div class="u-status" id="coverStatus"></div>
+        </div>
+        <div>
+          <div class="label" style="margin-top:20px">File Audio <span class="req">*</span></div>
+          <label class="drop" id="audioDrop">
+            <input id="audio" class="vh" type="file" accept="audio/mpeg,audio/wav,audio/x-wav">
+            <span class="thumb sm"><span class="up-ic"><svg class="i"><use href="#i-music"/></svg></span><span class="thumb-busy" id="audioPct">0%</span></span>
+            <span class="up-info"><span class="up-t" id="audioName">Upload file audio</span><span class="up-s" id="audioSub">MP3 atau WAV (disarankan WAV)</span></span>
+            <span class="up-pill"><svg class="i"><use href="#i-plus"/></svg><span id="audioPillTx">Pilih file</span></span>
+            <button type="button" class="rm" id="audioRm" hidden aria-label="Hapus audio"><svg class="i"><use href="#i-trash"/></svg></button>
+            <div class="up-bar"><i id="audioWave"></i></div>
+          </label>
+          <div class="u-status" id="audioStatus"></div>
+          <audio id="audioPlayer" controls hidden></audio>
+        </div>
+      </div>
+      <div class="up-hint" id="upHint">Upload cover dan audio untuk melanjutkan ke preview.</div>
+    </div>
+
+    <!-- ============ LANGKAH 3: REVIEW ============ -->
+    <div id="step3" class="section" hidden>
+      <div class="sec-title">Preview Rilisan</div>
+      <p class="sec-desc">Periksa kembali semua data sebelum dikirim.</p>
+      <div id="previewBox"></div>
+      <div class="note">Sebelum rilisan dikirim, kamu akan diminta menyetujui Ketentuan &amp; Privasi rilisan Cover. UPC akan diberikan oleh admin. Setelah dikirim, rilisan berstatus proposal dan ditinjau oleh tim Sixthgrade.</div>
+    </div>
+
+    <div class="actions" id="actions">
+      <div class="actions-in">
+        <button type="button" class="btn back" id="backA" hidden><svg class="i bk"><use href="#i-back"/></svg><span id="backLabel">Kembali</span></button>
+        <button type="button" class="btn ico" id="draftBtn" aria-label="Simpan draft"><svg class="i"><use href="#i-save"/></svg><span class="dl">Simpan draft</span></button>
+        <button type="button" class="btn dark" id="primaryBtn"></button>
+      </div>
+    </div>
+
+    </div>
+  </section>
+  <div class="credit">Created by <a href="https://dynoticcollective.com" target="_blank" rel="noopener"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="" class="cl" height="18"><b>Dynotic Collective</b></a></div>
+</main>
+
+<!-- ============ KETENTUAN & PRIVASI (VERSI COVER) ============ -->
+<div class="modal" id="terms" role="dialog" aria-modal="true" aria-labelledby="termsTitle" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-ic"><svg class="i"><use href="#i-shield"/></svg></div>
+      <div><h3 id="termsTitle">Ketentuan &amp; Privasi Rilisan Cover</h3><span>Baca sampai selesai sebelum mengirim rilisan.</span></div>
+    </div>
+    <div class="sheet-body" id="termsBody">
+      <div class="q">Rilisan ini adalah cover atau remix dari lagu berlisensi. Pastikan semua informasi yang kamu isi benar.</div>
+      <p>Dengan menekan “Konfirmasi &amp; Kirim”, kamu menyetujui <b>Ketentuan Distribusi</b>, <b>Ketentuan Penggunaan</b>, dan <b>Kebijakan Privasi</b> Sixthgrade serta seluruh poin khusus rilisan Cover di bawah ini.</p>
+
+      <h4>1. Lagu Asli dan Lisensi Cover</h4>
+      <ul>
+        <li>Rilisan ini adalah cover atau remix dari lagu yang kamu pilih lewat katalog Song Licensed, dengan Song ID yang tercantum pada rilisan.</li>
+        <li>Izin yang berlaku hanya untuk komposisi (lagu dan lirik) dengan Song ID tersebut, sesuai ketentuan lisensi dan persetujuan pemegang hak (pencipta atau publisher) yang berlaku.</li>
+        <li>Judul, Song ID, Type, dan Composer diambil dari katalog dan tidak boleh diubah. Kamu tidak boleh mengganti nama pencipta atau mengaku sebagai pencipta lagu aslinya.</li>
+        <li>Perubahan pada lirik, melodi, atau aransemen yang melampaui izin lisensi harus mendapat persetujuan pemegang hak terlebih dahulu.</li>
+      </ul>
+
+      <h4>2. Rekaman (Master) Milik Kamu</h4>
+      <ul>
+        <li>Audio yang kamu upload adalah rekaman baru yang kamu buat sendiri atau yang hak rekamannya sudah kamu miliki atau lisensikan secara sah.</li>
+        <li>Kamu tidak memakai rekaman asli (master) lagu tersebut, termasuk potongan, loop, atau sample dari rekaman artis lain, tanpa izin tertulis.</li>
+        <li>Cover art adalah karya milikmu atau kamu punya izin memakainya, dan tidak memakai artwork asli lagu tersebut.</li>
+        <li>Rilisan tidak meniru suara atau identitas orang lain tanpa izin, termasuk lewat AI atau voice cloning.</li>
+        <li>Nama artist, genre, dan label kamu isi dengan benar.</li>
+      </ul>
+
+      <h4>3. Peninjauan, Penolakan, dan Penurunan</h4>
+      <ul>
+        <li>Setiap rilisan ditinjau tim Sixthgrade dan pemegang hak bila diperlukan. Rilisan berstatus proposal sampai disetujui.</li>
+        <li>Sixthgrade atau pemegang hak dapat meminta perbaikan, menolak, menunda, atau menurunkan rilisan yang melanggar ketentuan, melampaui izin lisensi, diklaim pihak lain, atau ditolak oleh toko musik.</li>
+        <li>Kode UPC rilisan diberikan oleh admin Sixthgrade setelah rilisan disetujui. Kamu tidak perlu mengisinya.</li>
+        <li>Kamu wajib menyediakan bukti rekaman, kepemilikan, atau izin tambahan bila diminta.</li>
+      </ul>
+
+      <h4>4. Royalti dan Pembayaran</h4>
+      <ul>
+        <li>Bagian royalti untuk komposisi (pencipta dan publisher) dan bagian untuk rekaman (kamu sebagai pemilik master) mengikuti ketentuan lisensi Song Licensed dan layanan Sixthgrade yang berlaku.</li>
+        <li>Pembayaran mengikuti laporan dari toko musik. Royalti dapat ditahan, dikurangi, atau dibatalkan bila ada sengketa hak, pelanggaran ketentuan, atau streaming buatan.</li>
+      </ul>
+
+      <h4>5. Privasi dan Data Pribadi</h4>
+      <ul>
+        <li>Sixthgrade memproses data akun, data rilisan, dan data identitas (termasuk data KYC) hanya untuk distribusi, pembayaran, verifikasi, dan kepatuhan hukum.</li>
+        <li>Judul, nama artist, cover art, dan nama pencipta akan diteruskan ke toko musik dan menjadi publik di sana. Sixthgrade juga dapat membagikan data rilisan kepada pemegang hak lagu asli untuk keperluan lisensi dan pelaporan.</li>
+        <li>Data pribadi dapat dibagikan kepada toko musik, mitra pembayaran, atau pihak berwenang bila diwajibkan hukum atau diperlukan untuk menangani pelanggaran. Sixthgrade tidak menjual datamu.</li>
+      </ul>
+
+      <h4>6. Pernyataan Streaming Buatan</h4>
+      <ol>
+        <li>Saya tidak akan menggunakan bot, streaming farm, atau cara apa pun untuk memanipulasi jumlah stream dan metrik toko musik.</li>
+        <li>Saya tidak akan membayar atau menjanjikan pembayaran untuk penempatan playlist, dan tidak bekerja sama dengan pihak yang menjanjikan penempatan terjamin.</li>
+        <li>Saya memahami pelanggaran dapat berakibat penghentian layanan seketika, hilangnya royalti, denda, tuntutan hukum, dan pelaporan ke toko musik serta pihak berwenang.</li>
+        <li>Saya memahami data identitas saya dapat dibagikan kepada tim hukum toko musik atau pemegang hak bila terjadi pelanggaran.</li>
+      </ol>
+
+      <h4>7. Tanggung Jawab</h4>
+      <ul>
+        <li>Kamu bertanggung jawab penuh atas informasi yang menyesatkan, pelanggaran hak cipta atau hak rekaman, penggunaan di luar izin lisensi, dan sengketa atas rilisan ini.</li>
+        <li>Kamu membebaskan Sixthgrade dari klaim, kerugian, dan biaya hukum yang timbul akibat pelanggaran yang kamu lakukan.</li>
+      </ul>
+    </div>
+    <div class="sheet-foot">
+      <label class="agree">
+        <input type="checkbox" id="termsAgree" class="vh">
+        <span class="box"><svg class="i"><use href="#i-check"/></svg></span>
+        <span>Saya telah membaca dan menyetujui Ketentuan Distribusi, Ketentuan Penggunaan, Kebijakan Privasi, ketentuan khusus rilisan Cover, dan Pernyataan Streaming Buatan.</span>
+      </label>
+      <div class="sheet-btns">
+        <button type="button" class="btn" id="termsCancel">Batal</button>
+        <button type="button" class="btn dark" id="termsConfirm" disabled><span>Konfirmasi &amp; Kirim</span><svg class="i go"><use href="#i-send"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="leaveModal" role="dialog" aria-modal="true" aria-labelledby="lvTitle" aria-hidden="true">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-ic"><svg class="i"><use href="#i-alert"/></svg></div>
+      <div><h3 id="lvTitle">Perubahan belum disimpan</h3><span>Pilih apa yang ingin kamu lakukan.</span></div>
+    </div>
+    <div class="sheet-body"><p style="margin-top:0">Isian yang belum disimpan akan hilang jika kamu keluar. Simpan sebagai draft agar bisa dilanjutkan nanti.</p></div>
+    <div class="sheet-foot">
+      <div class="lv-btns">
+        <button type="button" class="btn dark" id="lvSave"><span>Simpan Draft &amp; Keluar</span></button>
+        <button type="button" class="btn danger" id="lvOut"><span>Keluar Tanpa Menyimpan</span></button>
+        <button type="button" class="btn" id="lvStay"><span>Lanjut Mengisi</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sent" id="done" role="alertdialog" aria-live="assertive" aria-labelledby="doneTitle">
+  <div class="done-card">
+    <div class="done-ic"><svg class="i"><use href="#i-check"/></svg></div>
+    <h3 id="doneTitle">Rilisan terkirim</h3>
+    <p>Rilisan cover kamu sudah masuk dan akan ditinjau oleh tim Sixthgrade. Mengalihkan ke katalog…</p>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
+  authDomain:"dynopay-2513c.firebaseapp.com",
+  databaseURL:"https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
+});
+const db = firebase.database();
+const WORKER_URL = "https://upload-assets.dynotic-bot.workers.dev/";
+/* ubah jika folder katalog Song Licensed punya nama lain */
+const SONG_CATALOG = "https://sixthgradelabs.web.id/catalog/releases/licensed-songs";
+const $ = id => document.getElementById(id);
+let uid = null;
+/* ===== mode edit: ?edit=1&rid=... (hanya rilisan berstatus proposal) ===== */
+const EDIT_RID = (new URLSearchParams(location.search).get("edit") === "1" && new URLSearchParams(location.search).get("rid")) || "";
+const DETAIL_URL = "https://sixthgradelabs.web.id/catalog/releases/release-details" + (EDIT_RID ? "?rid=" + encodeURIComponent(EDIT_RID) : "");
+let editing = false;
+if(EDIT_RID) document.querySelectorAll(".hero .back").forEach(a => { a.href = DETAIL_URL; });
+const SITE = "sixthgrade";
+const BASE = "https://sixthgradelabs.web.id";
+const ROUTES = {
+  login: BASE + "/login", wait: BASE + "/menunggu", home: BASE + "/home",
+  catalog: BASE + "/catalog/releases", create: BASE + "/catalog/releases/create",
+  original: BASE + "/catalog/releases/original-asset", licensed: BASE + "/catalog/releases/licensed-songs",
+  coverToMaster: BASE + "/catalog/releases/cover-to-master", detail: BASE + "/catalog/releases/release-details",
+  transactions: BASE + "/transactions", account: BASE + "/account", oac: BASE + "/oac"
+};
+const LOGOS = [BASE + "/assets/logo", BASE + "/assets/lpgo", BASE + "/assets/logo-sixthgrade.png"];
+document.querySelectorAll(".logo-img").forEach(img => {
+  let n = 0;
+  img.addEventListener("error", () => { if(++n < LOGOS.length) img.src = LOGOS[n]; });
+  img.src = LOGOS[0];
+});
+
+window.addEventListener("pageshow", e => { if(e.persisted) location.reload(); });
+
+/* ===== data lagu dari katalog (lewat query string) ===== */
+const qs = new URLSearchParams(location.search);
+const SONG = {
+  id: (qs.get("songId") || "").trim(),
+  title: (qs.get("title") || "").trim(),
+  composer: (qs.get("composer") || "").trim(),
+  type: /^remix$/i.test(qs.get("type") || "") ? "remix" : "cover"
+};
+const TYPE_LABEL = { cover:"Cover", remix:"Remix" };
+const hasSong = !!(SONG.id && SONG.title);
+
+let currentUser = null, dataRef = null;
+let ready = false, booted = false;
+function kick(dest){
+  if(leaving) return;
+  leaving = true; detachAll();
+  firebase.auth().signOut().catch(() => {}).then(() => { location.replace(dest); });
+}
+firebase.auth().onAuthStateChanged(user => {
+  detachAll();
+  if(!user){ if(!leaving) location.replace(ROUTES.login); return; }
+  currentUser = user; uid = user.uid;
+  $("profileEmail").textContent = user.email || "-";
+  dataRef = db.ref("users/" + uid);
+  dataRef.on("value", snap => {
+    if(!snap.exists()){ kick(ROUTES.login); return; }
+    const d = snap.val();
+    if(d.status === "unverified"){ kick(ROUTES.wait); return; }
+    if(d.status !== "active"){ kick(ROUTES.login); return; }
+    const access = d.access || { dynotic:true, sixthgrade:false };
+    if(access[SITE] !== true){ kick(ROUTES.login); return; }
+    if(!ready){ ready = true; document.body.classList.remove("chk"); }
+    const nama = d.nama || "Artis";
+    $("profileName").textContent = nama;
+    setAvatar(nama.trim().charAt(0).toUpperCase() || "A", d.foto);
+    if(!booted){ booted = true; if(EDIT_RID) startEdit(uid); else checkDraft(); }
+  }, err => { console.error("Gagal memuat data akun:", err); toast("Gagal memuat data. Coba muat ulang halaman."); });
+});
+
+/* ===== helpers ===== */
+function toast(t){
+  const el = $("toast");
+  el.textContent = t;
+  el.classList.add("show");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.remove("show"), 2800);
+}
+function escapeHTML(v){
+  return String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+function icon(n, c){ return '<svg class="i' + (c ? " " + c : "") + '"><use href="#i-' + n + '"/></svg>'; }
+function fmtSize(b){ return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + " KB" : (b / 1048576).toFixed(1) + " MB"; }
+function setStatus(el, kind, text, extra){
+  el.className = "u-status" + (kind ? " " + kind : "");
+  const ic = kind === "ok" ? "check" : kind === "bad" ? "alert" : kind === "busy" ? "loader" : "";
+  el.innerHTML = (ic ? icon(ic) : "") + "<span></span>" + (extra || "");
+  el.querySelector("span").textContent = text || "";
+}
+/* foto profil: <img> object-fit cover, sama seperti halaman Akun */
+function paintAvatar(el, foto, letter){
+  el.textContent = "";
+  const ok = typeof foto === "string" && /^(https?:|data:image\/)/i.test(foto);
+  if(ok){
+    const img = document.createElement("img");
+    img.alt = "";
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { el.textContent = letter; };
+    img.src = foto;
+    el.appendChild(img);
+  }else{
+    el.textContent = letter;
+  }
+}
+function setAvatar(letter, foto){
+  [$("profileBtn"), $("popAvatar")].forEach(el => paintAvatar(el, foto, letter));
+}
+
+/* lepas semua listener Firebase (cegah listener dobel & error saat logout) */
+function detachAll(){ if(dataRef){ dataRef.off(); dataRef = null; } }
+
+/* ================= PROFILE POPUP ================= */
+
+const popup = $("profilePopup");
+const profileBtn = $("profileBtn");
+
+function setProfile(open){
+  popup.classList.toggle("show", open);
+  profileBtn.setAttribute("aria-expanded", String(open));
+}
+
+profileBtn.addEventListener("click", e => {
+  e.stopPropagation();
+  setProfile(!popup.classList.contains("show"));
+});
+
+document.addEventListener("click", e => {
+  if(!popup.contains(e.target) && !profileBtn.contains(e.target)) setProfile(false);
+});
+
+$("logoutBtn").addEventListener("click", () => {
+  const out = () => {
+    leaving = true; detachAll();
+    firebase.auth().signOut().then(() => { location.href = ROUTES.login; })
+      .catch(e => { leaving = false; console.error("Logout gagal:", e); toast("Logout gagal, coba lagi."); });
+  };
+  if(isDirty()){ setProfile(false); askLeave(out); } else out();
+});
+
+/* ================= MENU SAMPING ================= */
+const drawer = $("drawer"), overlay = $("overlay"), menuBtn = $("menuBtn");
+function setMenu(open){
+  drawer.classList.toggle("show", open); overlay.classList.toggle("show", open);
+  drawer.setAttribute("aria-hidden", String(!open)); menuBtn.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("lock", open);
+}
+menuBtn.addEventListener("click", () => { setProfile(false); setMenu(true); });
+$("menuClose").addEventListener("click", () => setMenu(false));
+overlay.addEventListener("click", () => setMenu(false));
+drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+$("drawerLogout").addEventListener("click", () => { setMenu(false); $("logoutBtn").click(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(typeof closeLeave === "function") closeLeave(); setMenu(false); setProfile(false); } });
+addEventListener("resize", () => { if(innerWidth >= 1000) setMenu(false); });
+
+/* ===== isi otomatis ===== */
+$("title").value = SONG.title;
+$("songId").value = SONG.id;
+$("typeShow").value = TYPE_LABEL[SONG.type];
+$("type").value = SONG.type;
+$("composer").value = SONG.composer;
+if(hasSong) $("songSum").textContent = SONG.title + " • " + SONG.id;
+if(!SONG.composer){
+  $("composer").readOnly = false;
+  $("composer").placeholder = "Nama composer lagu asli";
+  $("composerLk").style.display = "none";
+  $("composerHint").hidden = false;
+  setAcc($("acc2"), true);
+}
+if(!hasSong){
+  $("formArea").hidden = true;
+  $("noSong").hidden = false;
+  document.querySelector(".stepper").style.display = "none";
+}
+
+/* ===== combobox ===== */
+function buildCombo(id, ph, foot){
+  $(id + "Combo").innerHTML =
+    '<input type="hidden" id="' + id + '"><button type="button" class="combo-btn" id="' + id + 'Btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="' + id + 'Lbl"><span class="cv"></span>' + icon("chev-d", "chev") + '</button>' +
+    '<div class="combo-pop" hidden><div class="combo-search">' + icon("search") + '<input type="text" placeholder="' + ph + '" autocomplete="off" autocapitalize="off" aria-label="' + ph + '"></div><div class="combo-list" role="listbox"></div>' + (foot || "") + '</div>';
+}
+
+function makeCombo(id, opt){
+  const root = $(id + "Combo"), input = $(id), btn = $(id + "Btn");
+  const cv = btn.querySelector(".cv"), pop = root.querySelector(".combo-pop");
+  const search = pop.querySelector(".combo-search input"), list = pop.querySelector(".combo-list");
+  let items = opt.items || [], shown = [], act = -1, ph = opt.placeholder || "Pilih";
+
+  function avatar(it, small){
+    const d = document.createElement("span");
+    d.className = "combo-av" + (small ? " sm" : "");
+    const ch = (it.label || "?").trim().charAt(0).toUpperCase();
+    if(it.photo){
+      const im = document.createElement("img");
+      im.alt = ""; im.src = it.photo;
+      im.onerror = () => { im.remove(); d.textContent = ch; };
+      d.appendChild(im);
+    }else d.textContent = ch;
+    return d;
+  }
+  function label(){
+    const it = items.find(i => i.value === input.value && (i.value !== "" || opt.allowEmpty));
+    cv.innerHTML = "";
+    const t = document.createElement("span");
+    if(it){
+      if(opt.avatar && it.value !== "") cv.appendChild(avatar(it, true));
+      t.className = "tx"; t.textContent = it.label;
+    }else{ t.className = "ph"; t.textContent = ph; }
+    cv.appendChild(t);
+  }
+  function setActive(n, scroll){
+    act = n;
+    Array.from(list.querySelectorAll(".combo-opt")).forEach((el, i) => {
+      el.classList.toggle("act", i === n);
+      if(i === n && scroll) el.scrollIntoView({ block:"nearest" });
+    });
+  }
+  function render(){
+    const q = search.value.trim().toLowerCase();
+    shown = items.filter(i => !q || i.label.toLowerCase().includes(q) || (i.sub || "").toLowerCase().includes(q));
+    list.innerHTML = "";
+    if(!shown.length){
+      const e = document.createElement("div");
+      e.className = "combo-empty"; e.textContent = opt.empty(q);
+      list.appendChild(e); act = -1; return;
+    }
+    shown.forEach((it, idx) => {
+      const row = document.createElement("div");
+      row.className = "combo-opt" + (it.value === input.value ? " sel" : "");
+      row.setAttribute("role", "option");
+      if(opt.avatar && it.value !== "") row.appendChild(avatar(it, false));
+      const tx = document.createElement("div");
+      tx.className = "tx";
+      const nm = document.createElement("span");
+      nm.className = "nm"; nm.textContent = it.label;
+      tx.appendChild(nm);
+      if(it.sub){ const s = document.createElement("small"); s.textContent = it.sub; tx.appendChild(s); }
+      row.appendChild(tx);
+      row.insertAdjacentHTML("beforeend", icon("check", "tick"));
+      row.addEventListener("mouseenter", () => setActive(idx, false));
+      row.addEventListener("click", () => choose(it));
+      list.appendChild(row);
+    });
+    const sel = shown.findIndex(i => i.value === input.value);
+    setActive(sel >= 0 ? sel : 0, true);
+  }
+  function open(){
+    if(!pop.hidden) return;
+    search.value = ""; render();
+    pop.hidden = false; root.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    setTimeout(() => search.focus({ preventScroll:true }), 30);
+  }
+  function close(focusBtn){
+    if(pop.hidden) return;
+    pop.hidden = true; root.classList.remove("open");
+    btn.setAttribute("aria-expanded", "false");
+    if(focusBtn) btn.focus({ preventScroll:true });
+  }
+  function choose(it){
+    input.value = it.value; label(); close(true); clearError(id);
+    if(opt.onSelect) opt.onSelect(it);
+    refreshGate();
+  }
+  btn.addEventListener("click", () => { pop.hidden ? open() : close(true); });
+  btn.addEventListener("keydown", e => { if(e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); open(); } });
+  search.addEventListener("input", render);
+  search.addEventListener("keydown", e => {
+    if(e.key === "ArrowDown"){ e.preventDefault(); if(shown.length) setActive((act + 1) % shown.length, true); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); if(shown.length) setActive((act - 1 + shown.length) % shown.length, true); }
+    else if(e.key === "Enter"){ e.preventDefault(); e.stopPropagation(); if(shown[act]) choose(shown[act]); }
+    else if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); close(true); }
+    else if(e.key === "Tab") close(false);
+  });
+  document.addEventListener("click", e => { if(!root.contains(e.target)) close(false); });
+  label();
+  return {
+    sync: label,
+    setPlaceholder(t){ ph = t; label(); },
+    setItems(a){
+      items = a;
+      if(input.value && items.length && !items.some(i => i.value === input.value)) input.value = "";
+      label();
+      if(!pop.hidden) render();
+    }
+  };
+}
+
+const GENRES = ["Alternative","Anime","Antiques & Collectibles","Blues","Bossa Nova","Childrens Music","Chill Out","Christian","Classical","Comedy","Country","Dance","Dancehall","Devotional","Disco","Easy Listening","Educational","Electronic","Fitness & Workout","Folk","Health & Fitness","Holiday Music","House","Indian","Industrial","Inspirational","Instructional","Jazz","Latin","Lo-fi","Metal","Motown","Oldies","Pop","Phonk","R&B/Soul","Rap/Hip-Hop","Reggae","Rock","Samba","Soundtrack","Spoken Word","Unknown","World"];
+
+buildCombo("genre", "Cari genre…");
+
+const genreCombo = makeCombo("genre", {
+  placeholder:"Pilih genre",
+  items: GENRES.map(g => ({ value:g, label:g })),
+  empty: q => "Genre “" + q + "” tidak ditemukan."
+});
+
+
+/* ===== upload ===== */
+function uploadFile(file, onProgress, onDone){
+  const fd = new FormData();
+  fd.append("file", file);
+  const xhr = new XMLHttpRequest();
+  xhr.open("POST", WORKER_URL, true);
+  xhr.upload.onprogress = e => { if(e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100)); };
+  xhr.onload = () => {
+    try{
+      if(xhr.status === 200){
+        const d = JSON.parse(xhr.responseText);
+        d.success ? onDone(d.url) : onDone(null, "Upload gagal: " + (d.error || "Unknown error"));
+      }else onDone(null, "Upload gagal (" + xhr.status + ").");
+    }catch(_){ onDone(null, "Respons upload tidak valid."); }
+  };
+  xhr.onerror = () => onDone(null, "Koneksi bermasalah saat upload.");
+  xhr.send(fd);
+  return xhr;
+}
+const up = {
+  audio:{ url:null, state:"idle", pct:0, file:null, xhr:null, token:0, error:"" },
+  cover:{ url:null, state:"idle", pct:0, file:null, xhr:null, token:0, error:"" }
+};
+let audioObjURL = null, coverObjURL = null, submitting = false;
+const isUploading = () => up.audio.state === "uploading" || up.cover.state === "uploading";
+
+function startUpload(kind, file){
+  const u = up[kind];
+  if(u.xhr){ try{ u.xhr.abort(); }catch(_){} }
+  const token = ++u.token;
+  Object.assign(u, { file, url:null, pct:0, state:"uploading" });
+  renderUpload(kind); refreshGate();
+  u.xhr = uploadFile(file,
+    p => { if(token !== u.token) return; u.pct = p; renderUpload(kind); },
+    (url, err) => {
+      if(token !== u.token) return;
+      u.xhr = null;
+      if(url){ u.url = url; u.state = "done"; u.pct = 100; }
+      else{ u.state = "error"; u.error = err || "Upload gagal."; toast(u.error); }
+      renderUpload(kind); refreshGate();
+    });
+}
+function setCoverInfo(n, s){ $("coverName").textContent = n; $("coverSub").textContent = s; }
+function renderUpload(kind){
+  const u = up[kind];
+  const retry = '<button type="button" class="btn sm" data-retry="' + kind + '">' + icon("refresh") + 'Coba lagi</button>';
+  const status = $(kind + "Status"), drop = $(kind + "Drop");
+  $(kind === "audio" ? "audioWave" : "coverBar").style.width = u.pct + "%";
+  $(kind + "Pct").textContent = u.pct + "%";
+  drop.classList.toggle("busy", u.state === "uploading");
+  drop.classList.toggle("done", u.state === "done");
+  drop.classList.toggle("fail", u.state === "error");
+  drop.classList.toggle("locked", u.state !== "idle");
+  /* ikon hapus: tidak tampil saat upload berjalan, tampil setelah berhasil atau gagal */
+  $(kind + "Rm").hidden = !(u.state === "done" || u.state === "error");
+  const okTxt = kind === "audio" ? "Audio berhasil di-upload." : "Cover berhasil di-upload.";
+  if(u.state === "uploading") setStatus(status, "busy", "Mengunggah… " + u.pct + "%");
+  else if(u.state === "done") setStatus(status, "ok", okTxt);
+  else if(u.state === "error") setStatus(status, "bad", u.error, retry);
+  else setStatus(status, "", "");
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-retry]");
+  if(!b) return;
+  e.preventDefault();
+  const k = b.getAttribute("data-retry");
+  if(up[k].file) startUpload(k, up[k].file);
+});
+
+/* hapus file yang sudah di-upload (sekaligus minta Worker menghapusnya dari storage) */
+function deleteRemote(url){
+  if(!url) return;
+  fetch(WORKER_URL, { method:"DELETE", headers:{ "Content-Type":"application/json" }, body:JSON.stringify({ url }) }).catch(() => {});
+}
+function removeUpload(kind){
+  const u = up[kind];
+  if(u.xhr){ try{ u.xhr.abort(); }catch(_){} u.xhr = null; }
+  u.token++;
+  deleteRemote(u.url);
+  Object.assign(u, { url:null, file:null, pct:0, state:"idle", error:"" });
+  if(kind === "audio"){
+    if(audioObjURL){ URL.revokeObjectURL(audioObjURL); audioObjURL = null; }
+    $("audio").value = "";
+    $("audioPlayer").removeAttribute("src");
+    $("audioPlayer").hidden = true;
+    $("audioName").textContent = "Upload file audio";
+    $("audioSub").textContent = "MP3 atau WAV (disarankan WAV)";
+    $("audioPillTx").textContent = "Pilih file";
+  }else{
+    if(coverObjURL){ URL.revokeObjectURL(coverObjURL); coverObjURL = null; }
+    $("cover").value = "";
+    const p = $("coverPreview");
+    p.removeAttribute("src"); p.hidden = true;
+    setCoverInfo("Upload cover art", "JPG atau PNG, persegi 1:1, minimal 3000×3000 px");
+    $("coverPlaceholder").style.display = "";
+  }
+  forgetInDraft(kind);
+  renderUpload(kind); refreshGate();
+  toast(kind === "audio" ? "Audio dihapus." : "Cover dihapus.");
+}
+[["coverDrop","cover"], ["audioDrop","audio"]].forEach(([id, k]) => {
+  $(id).addEventListener("click", e => {
+    if(e.target.closest(".rm")){ e.preventDefault(); removeUpload(k); return; }
+    if(up[k].state !== "idle") e.preventDefault();
+  });
+  $(k).addEventListener("click", e => { if(up[k].state !== "idle") e.preventDefault(); });
+});
+
+function handleAudio(file){
+  if(!file) return;
+  if(up.audio.state !== "idle"){ toast("Hapus audio lama dulu sebelum mengganti."); return; }
+  const ok = /^audio\/(mpeg|mp3|wav|x-wav|wave|vnd\.wave)$/.test(file.type) || /\.(mp3|wav)$/i.test(file.name);
+  if(!ok){ toast("Pilih file audio MP3 atau WAV."); $("audio").value = ""; return; }
+  $("audioName").textContent = file.name;
+  $("audioSub").textContent = fmtSize(file.size) + " • " + (/\.wav$/i.test(file.name) ? "WAV" : "MP3");
+  $("audioPillTx").textContent = "Ganti";
+  if(audioObjURL) URL.revokeObjectURL(audioObjURL);
+  audioObjURL = URL.createObjectURL(file);
+  $("audioPlayer").src = audioObjURL;
+  $("audioPlayer").hidden = false;
+  startUpload("audio", file);
+}
+
+const MIN_COVER = 3000;
+function handleCover(file){
+  if(!file) return;
+  if(up.cover.state !== "idle"){ toast("Hapus cover lama dulu sebelum mengganti."); return; }
+  if(!/^image\/(jpeg|png)$/.test(file.type)){ toast("Cover harus berformat JPG atau PNG."); $("cover").value = ""; return; }
+  const objURL = URL.createObjectURL(file);
+  const img = new Image();
+  img.onerror = () => { URL.revokeObjectURL(objURL); $("cover").value = ""; toast("Gambar tidak bisa dibaca."); };
+  img.onload = () => {
+    const w = img.naturalWidth, h = img.naturalHeight;
+    if(w !== h || w < MIN_COVER){
+      URL.revokeObjectURL(objURL);
+      $("cover").value = "";
+      setStatus($("coverStatus"), "bad", "Cover ditolak (" + w + "×" + h + " px). Harus persegi 1:1 dan minimal " + MIN_COVER + "×" + MIN_COVER + " px.");
+      toast("Ukuran cover belum memenuhi syarat toko musik.");
+      setTimeout(() => { if(up.cover.state === "idle") renderUpload("cover"); }, 6000);
+      return;
+    }
+    if(coverObjURL) URL.revokeObjectURL(coverObjURL);
+    coverObjURL = objURL;
+    const p = $("coverPreview");
+    p.src = objURL; p.hidden = false;
+    setCoverInfo(file.name, fmtSize(file.size) + " • " + w + "×" + h + " px");
+    $("coverPlaceholder").style.display = "none";
+    startUpload("cover", file);
+  };
+  img.src = objURL;
+}
+$("audio").addEventListener("change", e => handleAudio(e.target.files[0]));
+$("cover").addEventListener("change", e => handleCover(e.target.files[0]));
+[["coverDrop", handleCover], ["audioDrop", handleAudio]].forEach(([id, fn]) => {
+  const el = $(id);
+  ["dragenter","dragover"].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev => el.addEventListener(ev, e => { e.preventDefault(); el.classList.remove("over"); }));
+  el.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if(f) fn(f); });
+});
+window.addEventListener("beforeunload", e => { if(!leaving && (isUploading() || isDirty())){ e.preventDefault(); e.returnValue = ""; } });
+
+/* ===== validasi ===== */
+const VALIDATED = ["title","songId","composer","artist","genre","tiktokStart"];
+const MSG = {
+  title:"Judul lagu tidak ditemukan. Buka lagi dari katalog.",
+  songId:"Song ID tidak ditemukan. Buka lagi dari katalog.",
+  composer:"Nama composer wajib diisi.",
+  artist:"Nama artist wajib diisi.",
+  genre:"Pilih genre.",
+  labelName:"Nama label wajib diisi."
+};
+const parseNames = v => String(v || "").split(",").map(n => n.trim()).filter(Boolean);
+function tiktok(){
+  const m = $("tiktokStart").value.match(/^(\d{2}):([0-5]\d)$/);
+  return m ? +m[1] * 60 + +m[2] : null;
+}
+const fmtClock = s => String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+
+function fieldError(f){
+  const v = $(f).value.trim();
+  if(f === "tiktokStart") return v && !/^\d{2}:[0-5]\d$/.test(v) ? "Ketik 4 angka, mis. 0030 jadi 00:30 (detik maksimal 59)." : "";
+  if(f === "composer") return parseNames(v).length ? "" : MSG.composer;
+  return v ? "" : MSG[f];
+}
+const step1Valid = () => VALIDATED.every(f => !fieldError(f));
+const step2Valid = () => up.audio.state === "done" && up.cover.state === "done" && !!up.audio.url && !!up.cover.url;
+
+function markErrors(){
+  let first = null;
+  VALIDATED.forEach(f => {
+    const msg = fieldError(f);
+    const wrap = document.querySelector('.field[data-f="' + f + '"]');
+    wrap.classList.toggle("err", !!msg);
+    wrap.querySelector(".err-msg").textContent = msg;
+    if(msg){ const a = wrap.closest(".acc"); if(a) setAcc(a, true); }
+    if(msg && !first) first = wrap;
+  });
+  syncAccErr();
+  if(first){
+    first.scrollIntoView({ behavior:"smooth", block:"center" });
+    const el = first.querySelector("input:not([type=hidden]):not([readonly]),button");
+    if(el) el.focus({ preventScroll:true });
+  }
+  return !first;
+}
+function clearError(f){
+  const w = document.querySelector('.field[data-f="' + f + '"]');
+  if(w) w.classList.remove("err");
+  syncAccErr();
+}
+
+/* ===== langkah + tombol aksi ===== */
+const ACT = {
+  1:{ back:null,      label:"Lanjut",         ic:"arrow-r" },
+  2:{ back:"Kembali", label:"Preview",        ic:"arrow-r" },
+  3:{ back:"Ubah",    label:"Kirim Rilisan",  ic:"send" }
+};
+let current = 1;
+
+function renderActions(){
+  const a = ACT[current];
+  $("backA").hidden = !a.back;
+  $("draftBtn").hidden = current === 3 || !!EDIT_RID;
+  if(a.back){
+    $("backLabel").textContent = a.back;
+    $("backA").querySelector(".i").setAttribute("class", "i " + (current === 3 ? "" : "bk"));
+    $("backA").querySelector("use").setAttribute("href", current === 3 ? "#i-edit" : "#i-back");
+  }
+  $("primaryBtn").innerHTML = submitting ? icon("loader", "spin") + "<span>Mengirim…</span>" : "<span>" + a.label + "</span>" + icon(a.ic, "go");
+  refreshGate();
+}
+
+function goTo(n){
+  if(n >= 2 && !step1Valid()){
+    toast("Lengkapi data di langkah 1 dulu.");
+    goTo(1); markErrors(); return;
+  }
+  if(n === 3 && !step2Valid()){
+    toast(isUploading() ? "Tunggu sampai upload selesai." : "Upload audio dan cover dulu.");
+    if(current !== 2) goTo(2);
+    return;
+  }
+  current = n;
+  for(let i = 1; i <= 3; i++){
+    $("step" + i).hidden = i !== n;
+    const s = $("s" + i);
+    s.classList.toggle("active", i === n);
+    s.classList.toggle("done", i < n);
+    s.setAttribute("aria-selected", String(i === n));
+  }
+  $("stepCount").textContent = "Langkah " + n + " dari 3";
+  if(n === 3) loadPreview();
+  renderActions();
+  scrollTo({ top:0, behavior:"smooth" });
+}
+
+function refreshGate(){
+  const v1 = step1Valid(), v2 = step2Valid();
+  $("s2").classList.toggle("locked", !v1);
+  $("s3").classList.toggle("locked", !(v1 && v2));
+  $("primaryBtn").disabled = submitting || (current === 2 && !v2);
+  $("backA").disabled = submitting;
+  const h = $("upHint");
+  if(v2){ h.className = "up-hint ok"; h.textContent = "Cover dan audio sudah siap. Lanjut ke preview."; }
+  else if(isUploading()){ h.className = "up-hint"; h.textContent = "Upload sedang berjalan. Tunggu sampai selesai."; }
+  else{ h.className = "up-hint"; h.textContent = "Upload cover dan audio untuk melanjutkan ke preview."; }
+}
+
+["s1","s2","s3"].forEach((id, i) => $(id).addEventListener("click", () => goTo(i + 1)));
+$("backA").addEventListener("click", () => goTo(current === 3 ? 1 : current - 1));
+$("primaryBtn").addEventListener("click", () => {
+  if(current === 1){
+    if(!markErrors()){ toast("Lengkapi semua kolom wajib."); return; }
+    goTo(2); return;
+  }
+  if(current === 2){
+    if(!step2Valid()){ toast("Tunggu sampai audio dan cover selesai di-upload."); return; }
+    goTo(3); return;
+  }
+  openTerms();
+});
+document.addEventListener("input", e => {
+  if(e.target.id === "tiktokStart"){
+    const d = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = d.length > 2 ? d.slice(0, 2) + ":" + d.slice(2) : d;
+  }
+  if(e.target.id){ clearError(e.target.id); }
+  refreshGate();
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Enter" && e.target.tagName === "INPUT" && !["file","checkbox","hidden"].includes(e.target.type) && !e.target.closest(".combo") && current === 1){
+    e.preventDefault(); $("primaryBtn").click();
+  }
+});
+
+/* ===== preview ===== */
+function loadPreview(){
+  const v = id => $(id).value.trim(), r = [], tk = tiktok();
+  r.push(["Song ID", v("songId")]);
+  r.push(["Type", TYPE_LABEL[SONG.type]]);
+  if(v("featuring")) r.push(["Featuring", v("featuring")]);
+  r.push(["Genre", v("genre")]);
+  if(v("labelName")) r.push(["Label", v("labelName")]);
+  r.push(["Composer", parseNames(v("composer")).join(", ")]);
+  r.push(["Preview TikTok", tk !== null ? fmtClock(tk) : "-"]);
+  const src = audioObjURL || up.audio.url;
+  $("previewBox").innerHTML =
+    '<div class="pv-head"><img src="' + escapeHTML(up.cover.url || "") + '" alt="Cover Artwork"><div class="tx"><strong>' + escapeHTML(v("title") || "-") + '</strong><span>' + escapeHTML(v("artist") || "-") + '</span></div></div>' +
+    '<div class="pv-list">' + r.map(x => '<div class="pv-row"><small>' + escapeHTML(x[0]) + '</small><b>' + escapeHTML(x[1]) + '</b></div>').join("") + '</div>' +
+    (src ? '<audio controls src="' + escapeHTML(src) + '"></audio>' : "");
+}
+
+/* ===== ketentuan ===== */
+const termsEl = $("terms");
+function openTerms(){
+  $("termsAgree").checked = false;
+  $("termsConfirm").disabled = true;
+  $("termsBody").scrollTop = 0;
+  termsEl.classList.add("show");
+  termsEl.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+}
+function closeTerms(){
+  termsEl.classList.remove("show");
+  termsEl.setAttribute("aria-hidden", "true");
+  if(!submitting) document.body.classList.remove("lock");
+}
+$("termsAgree").addEventListener("change", e => { $("termsConfirm").disabled = !e.target.checked; });
+$("termsCancel").addEventListener("click", closeTerms);
+termsEl.addEventListener("click", e => { if(e.target === termsEl) closeTerms(); });
+$("termsConfirm").addEventListener("click", () => { if(!$("termsAgree").checked) return; closeTerms(); submitRelease(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape" && termsEl.classList.contains("show")) closeTerms(); });
+
+/* ===== kirim ===== */
+function setSubmitting(on){ submitting = on; renderActions(); }
+
+function submitRelease(){
+  if(submitting) return;
+  if(!step1Valid()){ toast("Lengkapi data rilisan terlebih dahulu."); goTo(1); markErrors(); return; }
+  if(!step2Valid()){ toast("Pastikan audio dan cover sudah berhasil di-upload."); goTo(2); return; }
+  if(!$("termsAgree").checked){ openTerms(); return; }
+  setSubmitting(true);
+  const user = firebase.auth().currentUser;
+  if(!user){
+    setSubmitting(false);
+    toast("Sesi login tidak ditemukan. Silakan login kembali.");
+    setTimeout(() => { location.href = ROUTES.login; }, 1200);
+    return;
+  }
+  const v = id => $(id).value.trim();
+  const composer = parseNames(v("composer"));
+  const data = {
+    type: SONG.type,
+    releaseType: "single",
+    songId: v("songId"),
+    title: v("title"),
+    artist: v("artist"),
+    genre: v("genre"),
+    label: v("labelName"),
+    audio: up.audio.url,
+    cover: up.cover.url,
+    spotifyUrl: "",
+    appleUrl: "",
+    composer,
+    fullname: composer,
+    site: SITE,
+    status: "proposal",
+    termsAccepted: true,
+    termsAcceptedAt: Date.now(),
+    time: Date.now()
+  };
+  if(v("featuring")) data.featuring = v("featuring");
+  const tk = tiktok();
+  if(tk !== null) data.tiktokPreviewStart = tk;
+
+  let op;
+  if(editing){
+    ["featuring","tiktokPreviewStart"].forEach(k => { if(!(k in data)) data[k] = null; });
+    delete data.time; delete data.status;
+    data.updatedAt = Date.now();
+    op = db.ref("releases/" + user.uid + "/" + EDIT_RID).update(data);
+  }else op = db.ref("releases/" + user.uid).push(data);
+  op.then(() => {
+    leaving = true;
+    if(!editing) clearDraft();
+    else{
+      $("doneTitle").textContent = "Perubahan disimpan";
+      $("done").querySelector("p").textContent = "Rilisan kamu sudah diperbarui. Mengalihkan ke detail rilisan…";
+    }
+    $("done").classList.add("show");
+    document.body.classList.add("lock");
+    setTimeout(() => { location.href = editing ? DETAIL_URL : ROUTES.catalog; }, 1400);
+  }).catch(err => {
+    console.error("Submit release error:", err);
+    setSubmitting(false);
+    document.body.classList.remove("lock");
+    toast("Gagal mengirim rilisan. Silakan coba lagi.");
+  });
+}
+
+/* ===== draft (hanya jika kamu klik Simpan draft; tidak pernah terisi otomatis) ===== */
+const FIELDS = ["artist","featuring","genre","labelName","tiktokStart","composer"];
+const dKey = () => "dyn_ctm_draft_" + uid + "_" + SONG.id;
+function collectDraft(){
+  const f = {};
+  FIELDS.forEach(k => { f[k] = $(k).value; });
+  return {
+    f, at:Date.now(),
+    title:$("title").value, type:$("type").value, composer:$("composer").value,
+    cover: up.cover.state === "done" ? up.cover.url : null,
+    coverInfo: { name:$("coverName").textContent, sub:$("coverSub").textContent },
+    audio: up.audio.state === "done" ? { url:up.audio.url, name:$("audioName").textContent, sub:$("audioSub").textContent } : null
+  };
+}
+function saveDraft(){
+  if(EDIT_RID){ toast("Mode edit tidak menyimpan draft."); return false; }
+  if(!uid){ toast("Tunggu sebentar, sedang memuat akun."); return false; }
+  try{
+    localStorage.setItem(dKey(), JSON.stringify(collectDraft()));
+    baseline = snap();
+    toast("Draft disimpan di perangkat ini.");
+    return true;
+  }catch(_){ toast("Draft gagal disimpan."); return false; }
+}
+function checkDraft(){
+  if(!hasSong) return;
+  try{
+    const r = localStorage.getItem(dKey());
+    if(!r) return;
+    const d = JSON.parse(r);
+    const when = new Date(d.at).toLocaleDateString("id-ID", { day:"numeric", month:"short", hour:"2-digit", minute:"2-digit" });
+    $("draftTitle").textContent = "Disimpan " + when;
+    $("draftBar").hidden = false;
+    if(new URLSearchParams(location.search).get("draft")==="1") applyDraft();
+  }catch(_){}
+}
+function applyDraft(dd){
+  let d = dd;
+  if(!d){ try{ d = JSON.parse(localStorage.getItem(dKey()) || "null"); }catch(_){ d = null; } }
+  if(!d) return;
+  FIELDS.forEach(k => { if(d.f[k] != null && !(k === "composer" && $("composer").readOnly)) $(k).value = d.f[k]; });
+  [genreCombo, artistCombo, featuringCombo].forEach(x => x.sync());
+  refreshFeat();
+  if(d.cover){
+    Object.assign(up.cover, { url:d.cover, state:"done", pct:100 });
+    const p = $("coverPreview");
+    p.src = d.cover; p.hidden = false;
+    setCoverInfo((d.coverInfo && d.coverInfo.name) || "Cover art", (d.coverInfo && d.coverInfo.sub) || "Tersimpan di draft");
+    $("coverPlaceholder").style.display = "none";
+    renderUpload("cover");
+  }
+  if(d.audio){
+    Object.assign(up.audio, { url:d.audio.url, state:"done", pct:100 });
+    $("audioName").textContent = d.audio.name;
+    $("audioSub").textContent = d.audio.sub;
+    $("audioPillTx").textContent = "Ganti";
+    $("audioPlayer").src = d.audio.url;
+    $("audioPlayer").hidden = false;
+    renderUpload("audio");
+  }
+  $("draftBar").hidden = true;
+  refreshGate();
+  baseline = snap();
+  if(!dd) toast("Draft dimuat.");
+}
+function clearDraft(){ try{ localStorage.removeItem(dKey()); }catch(_){} }
+
+const mmss = n => typeof n === "number" ? String(Math.floor(n / 60)).padStart(2, "0") + ":" + String(n % 60).padStart(2, "0") : "";
+const namesOf = v => Array.isArray(v) ? v.filter(Boolean).join(", ") : (v && typeof v === "object" ? Object.values(v).filter(Boolean).join(", ") : (v || ""));
+function startEdit(u){
+  db.ref("releases/" + u + "/" + EDIT_RID).once("value").then(snap => {
+    const r = snap.val();
+    if(!r){ toast("Rilisan tidak ditemukan."); setTimeout(() => { location.href = "https://sixthgradelabs.web.id/catalog/releases"; }, 1300); return; }
+    if(String(r.status || "").toLowerCase() !== "proposal"){ toast("Rilisan ini sudah dikunci dan tidak bisa diedit."); setTimeout(() => { location.href = DETAIL_URL; }, 1300); return; }
+    editing = true;
+    const f = { artist:r.artist || "", featuring:r.featuring || "", genre:r.genre || "", labelName:r.label || "",
+      tiktokStart:mmss(r.tiktokPreviewStart), composer:namesOf(r.composer) };
+    applyDraft({ f, rights:true,
+      cover: r.cover || null, coverInfo:{ name:"Cover art", sub:"Dari rilisan kamu" },
+      audio: r.audio ? { url:r.audio, name:"Audio rilisan", sub:"Dari rilisan kamu" } : null });
+    ACT[3].label = "Simpan Perubahan"; renderActions();
+    toast("Mengedit: " + (r.title || "rilisan"));
+  }).catch(e => { console.error("Gagal memuat rilisan:", e); toast("Gagal memuat rilisan untuk diedit."); });
+}
+function forgetInDraft(kind){
+  try{
+    const r = localStorage.getItem(dKey());
+    if(!r) return;
+    const d = JSON.parse(r);
+    d[kind] = null;
+    localStorage.setItem(dKey(), JSON.stringify(d));
+  }catch(_){}
+}
+$("draftBtn").addEventListener("click", saveDraft);
+$("draftUse").addEventListener("click", applyDraft);
+$("draftDel").addEventListener("click", () => { clearDraft(); $("draftBar").hidden = true; toast("Draft dihapus."); });
+
+/* ===== accordion step 1 ===== */
+function setAcc(a, open){
+  a.classList.toggle("open", open);
+  a.querySelector(".acc-h").setAttribute("aria-expanded", String(open));
+  a.querySelector(".acc-b").hidden = !open;
+}
+function syncAccErr(){ document.querySelectorAll(".acc").forEach(a => a.classList.toggle("has-err", !!a.querySelector(".field.err"))); }
+document.querySelectorAll(".acc").forEach(a => a.querySelector(".acc-h").addEventListener("click", () => setAcc(a, !a.classList.contains("open"))));
+
+/* ===== keluar halaman: konfirmasi bila ada isian belum tersimpan (pindah step tidak dihitung) ===== */
+let leaving = false, baseline = "", pendingLeave = null;
+const snap = () => JSON.stringify([
+  FIELDS.map(k => $(k).value),
+  up.cover.state === "idle" ? "" : (up.cover.url || up.cover.state),
+  up.audio.state === "idle" ? "" : (up.audio.url || up.audio.state)
+]);
+const isDirty = () => !leaving && !submitting && snap() !== baseline;
+const leaveEl = $("leaveModal");
+function askLeave(go){
+  pendingLeave = go;
+  leaveEl.classList.add("show");
+  leaveEl.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lock");
+}
+function closeLeave(){
+  if(!leaveEl.classList.contains("show")) return;
+  leaveEl.classList.remove("show");
+  leaveEl.setAttribute("aria-hidden", "true");
+  if(!$("drawer").classList.contains("show")) document.body.classList.remove("lock");
+}
+function proceedLeave(){ const go = pendingLeave; pendingLeave = null; leaving = true; closeLeave(); if(go) go(); }
+$("lvStay").addEventListener("click", closeLeave);
+leaveEl.addEventListener("click", e => { if(e.target === leaveEl) closeLeave(); });
+$("lvOut").addEventListener("click", proceedLeave);
+$("lvSave").addEventListener("click", () => {
+  if(isUploading()){ toast("Upload masih berjalan. Tunggu selesai agar file ikut tersimpan."); return; }
+  if(!saveDraft()) return;
+  proceedLeave();
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest("a[href]");
+  if(!a || a.target === "_blank" || /^(mailto:|tel:|#|javascript:)/i.test(a.getAttribute("href")) || !isDirty()) return;
+  e.preventDefault();
+  setProfile(false);
+  askLeave(() => { location.href = a.href; });
+});
+
+/* ===== init ===== */
+if(hasSong) renderActions();
+else $("actions").hidden = true;
+baseline = snap();
+</script>
+</body>
+</html>
