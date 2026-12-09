@@ -9,47 +9,66 @@
 <link rel="icon" type="image/jpeg" href="/assets/favicon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--bad:#ff8a9a;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--deep:#1c0a40;--royal:#4c1d95;--violet:#7c3aed;--lilac:#a78bfa;--orchid:#c084fc;--ink:#1b1033;--bad:#ff8a9a;--ease:cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%}
-body{min-height:100dvh;display:flex;flex-direction:column;font-family:"DM Sans",system-ui,sans-serif;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%) fixed}
+body{min-height:100dvh;font-family:"DM Sans",system-ui,sans-serif;color:#fff;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;background:radial-gradient(110% 90% at 80% 0%,#6d28d9 0%,#3b1585 45%,var(--deep) 100%) fixed}
+body.ld{overflow:hidden}
 a{color:inherit;text-decoration:none}
 button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
-h1,h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.04;font-weight:800}
+h1,h2{font-family:"Bricolage Grotesque","DM Sans",sans-serif;letter-spacing:-.035em;line-height:1.02}
 a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--orchid);outline-offset:3px;border-radius:12px}
 .i{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
+#waves{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0}
 .bl1{width:620px;height:620px;top:-220px;left:-180px;background:radial-gradient(circle,rgba(192,38,211,.5),transparent 65%)}
 .bl2{width:560px;height:560px;bottom:-240px;right:0;background:radial-gradient(circle,rgba(129,140,248,.5),transparent 65%)}
 .gridbg{position:fixed;inset:0;z-index:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px;-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 25%,#000 20%,transparent 75%)}
+#prog{position:fixed;top:0;left:0;height:3px;width:100%;z-index:90;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#a78bfa,#e879f9,#7c3aed);transition:transform .5s var(--ease)}
+
+.glass{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 60%);border:1px solid rgba(255,255,255,.22);border-radius:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(20,4,60,.3)}
+.spot::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(196,181,253,.28),transparent 62%)}
+.spot:hover::before{opacity:1}
 
 .nav{position:relative;z-index:5;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(16px,4vw,40px) 0}
-.nav-in{max-width:1160px;margin:0 auto;height:62px;padding:0 9px 0 20px;display:flex;align-items:center;gap:16px;border-radius:999px;background:rgba(36,12,82,.84);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.nav-in{max-width:1160px;margin:0 auto;height:62px;padding:0 9px 0 20px;display:flex;align-items:center;gap:16px;border-radius:999px;background:rgba(36,12,82,.84);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.2);animation:up .9s var(--ease) both}
 .brand img{height:32px;width:auto;max-width:190px;object-fit:contain;display:block}
 .nav-r{margin-left:auto;display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.7)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s,transform .3s var(--ease)}
-.b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 22px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap;transition:box-shadow .25s,background .25s,transform .3s var(--ease)}
+.b-glass{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);color:#fff}
 .b-glass:hover{background:rgba(255,255,255,.2)}
+.b-white{background:#fff;color:var(--royal);box-shadow:0 12px 30px rgba(20,4,60,.25)}
 
-.page{position:relative;z-index:2;flex:1;width:100%;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center}
+.page{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,70px);align-items:center;min-height:calc(100dvh - 90px)}
 
-.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500}
-.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}
-h1{margin-top:22px;font-size:clamp(42px,6.4vw,84px)}
-h1 .g{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{margin-top:20px;max-width:460px;font-size:clamp(15px,1.6vw,17px);color:rgba(255,255,255,.75)}
+/* kiri */
+.tag{display:inline-flex;align-items:center;gap:9px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:500;animation:up .9s var(--ease) both}
+.tag b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff;animation:pulse 2s infinite}
+h1{margin-top:22px;font-size:clamp(42px,6.4vw,84px);font-weight:800}
+.w{display:inline-block;opacity:0;transform:translateY(60%) rotate(5deg);animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards}
+.w.g{background:linear-gradient(100deg,#ddd1ff,#f0abfc,#a5b4fc,#ddd1ff);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:wordin 1s var(--ease) calc(.15s + var(--i)*.1s) forwards,shine 6s linear infinite}
+.lead{margin-top:20px;max-width:460px;font-size:clamp(15px,1.6vw,17px);color:rgba(255,255,255,.75);animation:up 1s var(--ease) .7s both}
+.steps{margin-top:30px;display:grid;gap:12px;max-width:420px;list-style:none}
+.steps li{display:flex;gap:14px;align-items:center;padding:14px 16px;border-radius:20px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.78);animation:up 1s var(--ease) calc(.85s + var(--i)*.12s) both}
+.steps b{display:block;color:#fff;font-weight:600;font-size:15px}
+.steps .n{width:34px;height:34px;border-radius:12px;background:linear-gradient(135deg,#a78bfa,#c026d3);display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0;box-shadow:0 8px 20px rgba(124,58,237,.5)}
+.chips{position:relative;height:70px;margin-top:26px;max-width:420px}
+.chip{position:absolute;display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;animation:float 7s ease-in-out infinite}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.c1{left:0;top:4px;--c:#86efac}.c2{left:36%;top:26px;--c:#ddd1ff;animation-delay:-2s}.c3{right:0;top:0;--c:#f9a8d4;animation-delay:-4s}
 
-.card{padding:clamp(24px,3.4vw,40px);border-radius:32px;background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.08) 60%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 34px rgba(20,4,60,.3);animation:up 1s var(--ease) both}
-.card h2{font-size:clamp(28px,3.2vw,38px)}
-.sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.7)}
+/* kartu form */
+.card{padding:clamp(24px,3.4vw,40px);border-radius:32px;transform-style:preserve-3d;transition:transform .5s var(--ease);animation:up 1.1s var(--ease) .4s both}
+.card h2{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+.card .sub{margin-top:8px;font-size:14px;color:rgba(255,255,255,.7)}
 form{margin-top:24px}
-.field{margin-bottom:15px}
+.field{margin-bottom:15px;opacity:0;transform:translateY(18px);animation:up .8s var(--ease) calc(.7s + var(--i)*.08s) forwards}
 .field label{display:block;margin-bottom:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
 .input{position:relative}
-.lead-i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:rgba(255,255,255,.5);pointer-events:none;transition:color .2s}
+.input .lead-i{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:rgba(255,255,255,.5);pointer-events:none;transition:color .2s}
 .input input{width:100%;height:54px;padding:0 16px 0 46px;border-radius:16px;border:1.5px solid rgba(255,255,255,.2);background:rgba(20,6,52,.45);font:inherit;font-size:16px;color:#fff;outline:none;transition:border-color .2s,box-shadow .2s,background .2s}
 .input input.pw{padding-right:52px}
 .input input::placeholder{color:rgba(255,255,255,.38)}
@@ -62,13 +81,17 @@ form{margin-top:24px}
 .eye .i{width:19px;height:19px}
 .fe{display:none;margin-top:7px;font-size:12px;font-weight:500;color:var(--bad)}
 .field.bad .fe{display:block}
-.caps{display:none;margin-top:7px;font-size:12px;color:#fcd34d}
-.caps.show{display:block}
-.forgot{display:flex;justify-content:flex-end;margin:-4px 0 16px;font-size:13px}
-.forgot a{color:rgba(255,255,255,.7);font-weight:500}
-.forgot a:hover{color:#fff;text-decoration:underline}
+.meter{display:flex;gap:5px;margin-top:9px}
+.meter i{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.16);transition:background .25s}
+.meter[data-s="1"] i:nth-child(-n+1){background:#ff6b7f}
+.meter[data-s="2"] i:nth-child(-n+2){background:#f59e0b}
+.meter[data-s="3"] i:nth-child(-n+3){background:#a3e635}
+.meter[data-s="4"] i:nth-child(-n+4){background:#4ade80}
+#strengthText{margin-top:6px;font-size:12px;color:rgba(255,255,255,.55);min-height:16px}
+.two{display:grid;grid-template-columns:1fr;gap:0}
 
-.submit{position:relative;overflow:hidden;width:100%;height:58px;border-radius:999px;background:linear-gradient(135deg,#a78bfa,#7c3aed 55%,#c026d3);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 32px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s var(--ease),box-shadow .25s}
+.submit{position:relative;overflow:hidden;width:100%;height:58px;margin-top:6px;border-radius:999px;background:linear-gradient(135deg,#a78bfa,#7c3aed 55%,#c026d3);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 32px rgba(124,58,237,.5),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .3s var(--ease),box-shadow .25s}
+.submit::after{content:"";position:absolute;inset:-40% -20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.35) 50%,transparent 60%);transform:translateX(-120%);animation:sheen 5s ease-in-out 1.5s infinite}
 .submit:hover{box-shadow:0 16px 40px rgba(192,38,211,.55),inset 0 1px 0 rgba(255,255,255,.4)}
 .submit:active{scale:.97}
 .submit:disabled{opacity:.7;cursor:not-allowed}
@@ -77,6 +100,7 @@ form{margin-top:24px}
 .submit.loading .spin{display:block}
 .submit.loading .arrow{display:none}
 #error{margin-top:14px;min-height:20px;font-size:13px;font-weight:500;color:var(--bad);text-align:center}
+.legal{margin-top:4px;text-align:center;font-size:12px;line-height:1.7;color:rgba(255,255,255,.5)}
 #notification{display:none;margin-top:14px;padding:15px;border-radius:18px;gap:12px;align-items:flex-start;background:rgba(255,138,154,.14);border:1px solid rgba(255,138,154,.4);animation:noticeIn .3s var(--ease)}
 #notification.show{display:flex}
 .n-icon{width:32px;height:32px;border-radius:50%;background:rgba(255,138,154,.25);color:var(--bad);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -88,21 +112,56 @@ form{margin-top:24px}
 .signup a{font-weight:700;color:#fff}
 .signup a:hover{text-decoration:underline}
 
-#loader{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(28,10,64,.88)}
-#loader.active{display:flex;animation:up .4s var(--ease) both}
-#loader .spin{display:block;width:44px;height:44px;border-width:4px}
+/* sukses */
+.done{display:none;text-align:center;padding:10px 0}
+.done.show{display:block;animation:up .8s var(--ease) both}
+.ok{position:relative;width:84px;height:84px;margin:0 auto 22px;border-radius:50%;background:linear-gradient(135deg,#a78bfa,#c026d3);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(124,58,237,.6)}
+.ok .i{width:38px;height:38px;stroke-width:3}
+.ok::before,.ok::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--lilac);animation:ripple 2.4s ease-out infinite}
+.ok::after{animation-delay:1.2s}
+.done p{margin-top:12px;font-size:15px;color:rgba(255,255,255,.75)}
+.done .btn{margin-top:24px;min-height:50px}
 
 .foot{position:relative;z-index:2;text-align:center;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));font-size:12px;color:rgba(255,255,255,.5)}
 .foot a{display:inline-flex;align-items:center;gap:6px}
 .foot a:hover{color:#fff}
 .foot .i{width:14px;height:14px}
+.credit{margin-top:10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.credit a{color:#fff;display:inline-flex;align-items:center;gap:8px}
+.credit a:hover b{text-decoration:underline}
+.credit .cl{height:18px;width:auto;max-width:120px;object-fit:contain;filter:brightness(0) invert(1)}
 
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+/* preloader & kursor */
+#pre{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 90% at 50% 40%,#5b21b6,#1c0a40);transition:transform 1s var(--ease),border-radius 1s var(--ease)}
+#pre.out{transform:translateY(-101%);border-radius:0 0 50% 50%/0 0 14% 14%;pointer-events:none}
+.pre-in{display:grid;justify-items:center;gap:26px;animation:up .8s var(--ease) both}
+.pre-in img{height:54px;width:auto;max-width:240px;object-fit:contain;filter:drop-shadow(0 8px 30px rgba(192,132,252,.7))}
+.pre-bars{display:flex;align-items:flex-end;gap:5px;height:34px}
+.pre-bars i{width:5px;height:100%;border-radius:3px;background:linear-gradient(#f0abfc,#a78bfa);transform-origin:bottom;animation:eqb 1s ease-in-out infinite}
+.pre-bars i:nth-child(2n){animation-delay:.15s}.pre-bars i:nth-child(3n){animation-delay:.3s}.pre-bars i:nth-child(5n){animation-delay:.45s}
+body.ld .tag,body.ld .w,body.ld .lead,body.ld .steps li,body.ld .card,body.ld .field,body.ld .nav-in{animation-play-state:paused}
+#cur{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;border:1.5px solid #a78bfa;pointer-events:none;z-index:150;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s}
+#cur.act{opacity:1}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(167,139,250,.35)}
+@media(pointer:coarse){#cur{display:none}}
+
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wordin{to{opacity:1;transform:none}}
+@keyframes shine{to{background-position:-250% 0}}
 @keyframes spin{to{transform:rotate(360deg)}}
+@keyframes sheen{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+@keyframes float{50%{translate:0 -10px}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff}50%{box-shadow:0 0 0 9px rgba(233,168,255,0),0 0 16px #e9a8ff}}
+@keyframes ripple{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.2);opacity:0}}
+@keyframes eqb{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
 @keyframes noticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+
+@media(min-width:1200px){.two{grid-template-columns:1fr 1fr;gap:0 12px}}
 @media(max-width:900px){
-  .page{grid-template-columns:1fr}
-  .hero{display:none}
+  .page{grid-template-columns:1fr;min-height:0}
+  .chips{display:none}
+  .steps{display:none}
+  h1{font-size:clamp(38px,11vw,60px)}
 }
 @media(max-width:600px){
   .nav-in{height:56px;padding-left:16px}
@@ -110,97 +169,71 @@ form{margin-top:24px}
   .nav-r span{display:none}
   .input input{height:52px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .w,.tag,.lead,.steps li,.card,.field,.nav-in{opacity:1!important;transform:none!important}
+}
 
+.forgot{display:block;margin:-4px 0 16px auto;font-size:13px;font-weight:600;color:#e9d5ff}
+.forgot:hover{text-decoration:underline}
+#error.ok{color:#86efac}
+.who{display:inline-flex;align-items:center;gap:8px;max-width:100%;margin-top:16px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);font-size:13px}
+.who .i{width:15px;height:15px}
+.who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:9px;margin-top:18px;font-size:13px;color:rgba(255,255,255,.8)}
+.live b{width:8px;height:8px;border-radius:50%;background:#e9a8ff;box-shadow:0 0 0 4px rgba(233,168,255,.25),0 0 16px #e9a8ff;animation:pulse 2s infinite}
+.done .row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.done .row .btn{margin-top:0}
+</style>
+<noscript><style>#pre{display:none}body.ld{overflow:auto}</style></noscript>
+</head>
+<body class="ld">
+<div id="pre" aria-hidden="true"><div class="pre-in"><img src="/assets/logo-sixthgrade.png" alt=""><div class="pre-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div id="cur" aria-hidden="true"></div>
+<div id="prog" aria-hidden="true"></div>
+<canvas id="waves" aria-hidden="true"></canvas>
 <div class="blob bl1"></div><div class="blob bl2"></div><div class="gridbg"></div>
-<div id="loader" aria-hidden="true"><span class="spin"></span></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m22 7-10 6L2 7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.2A10 10 0 0 1 12 4c6.4 0 10 8 10 8a17 17 0 0 1-3.2 4.2M6.6 6.6A16.7 16.7 0 0 0 2 12s3.6 8 10 8a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"/></symbol>
+  <symbol id="i-youtube" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
   <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-user2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
 </svg>
-
-<header class="nav">
-  <div class="nav-in">
-    <a href="/" class="brand"><img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a>
-    <div class="nav-r"><span>Belum punya akun?</span><a class="btn b-glass" href="/register">Daftar</a></div>
-  </div>
-</header>
-
+<header class="nav"><div class="nav-in"><a href="/" class="brand"><img src="/assets/logo-sixthgrade.png" alt="Sixthgrade Labs"></a><div class="nav-r"><span>Belum punya akun?</span><a class="btn b-glass" href="/register">Daftar</a></div></div></header>
 <main class="page">
-
-  <section class="hero">
-    <span class="tag"><b></b>Artist login</span>
-    <h1>Selamat <span class="g">datang kembali.</span></h1>
-    <p class="lead">Masuk untuk mengelola rilisan dan katalog musikmu di Sixthgrade Labs.</p>
-  </section>
-
-  <section class="card" id="card">
-    <h2>Masuk</h2>
-    <p class="sub">Gunakan email dan password yang kamu daftarkan.</p>
-
-    <form id="loginForm" novalidate>
-
-      <div class="field" id="f-email">
-        <label for="email">Email</label>
-        <div class="input" id="emailWrap"><svg class="i lead-i"><use href="#i-mail"/></svg>
-          <input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>
-        <div class="fe"></div>
-      </div>
-
-      <div class="field" id="f-pass">
-        <label for="password">Password</label>
-        <div class="input" id="passWrap"><svg class="i lead-i"><use href="#i-lock"/></svg>
-          <input id="password" class="pw" type="password" placeholder="Password kamu" autocomplete="current-password">
-          <button type="button" class="eye" id="eye" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button>
-        </div>
-        <div class="caps" id="caps">Caps Lock sedang aktif.</div>
-        <div class="fe"></div>
-      </div>
-
-      <div class="forgot"><a href="mailto:sixthgrade.hq@gmail.com?subject=Lupa%20password%20Sixthgrade%20Labs">Lupa password?</a></div>
-
-      <button type="submit" class="submit" id="loginBtn">
-        <span class="spin"></span>
-        <span id="btnText">Masuk</span>
-        <svg class="i arrow"><use href="#i-arrow-r"/></svg>
-      </button>
-
-      <div id="error" role="alert" aria-live="polite"></div>
-
-      <div id="notification" role="alert">
-        <div class="n-icon"><svg class="i"><use href="#i-alert"/></svg></div>
-        <div>
-          <div class="n-title" id="noticeTitle"></div>
-          <div class="n-msg" id="noticeMessage"></div>
-          <a class="n-link" href="mailto:sixthgrade.hq@gmail.com">Hubungi support</a>
-        </div>
-      </div>
-    </form>
-
-    <p class="signup">Belum punya akun? <a href="/register">Daftar</a></p>
-  </section>
+<section><span class="tag"><b></b>Masuk artist</span>
+    <h1><span class="w" style="--i:0">Selamat</span> <span class="w" style="--i:1">datang</span><br><span class="w g" style="--i:2">kembali.</span></h1>
+    <p class="lead">Masuk untuk mengelola rilisan, katalog, dan saldomu di satu tempat.</p><div class="chips" aria-hidden="true"><span class="chip glass c1">Spotify</span><span class="chip glass c2">Apple Music</span><span class="chip glass c3">TikTok</span></div></section>
+<section class="card glass spot" id="card"><h2>Masuk ke akunmu</h2>
+  <p class="sub">Gunakan email dan password yang kamu daftarkan.</p>
+  <form id="loginForm" novalidate>
+    <div class="field" id="f-email" style="--i:0"><label for="email">Email</label>
+      <div class="input"><svg class="i lead-i"><use href="#i-mail"/></svg><input id="email" type="email" placeholder="nama@email.com" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div><div class="fe"></div></div>
+    <div class="field" id="f-password" style="--i:1"><label for="password">Password</label>
+      <div class="input"><svg class="i lead-i"><use href="#i-lock"/></svg><input id="password" class="pw" type="password" placeholder="Password kamu" autocomplete="current-password">
+        <button type="button" class="eye" id="eye" aria-label="Tampilkan password" aria-pressed="false"><svg class="i"><use href="#i-eye"/></svg></button></div><div class="fe"></div></div>
+    <button type="button" class="forgot" id="forgot">Lupa password?</button>
+    <button type="submit" class="submit" id="loginBtn" data-mag><span class="spin"></span><span id="btnText">Masuk</span><svg class="i arrow"><use href="#i-arrow-r"/></svg></button>
+    <div id="error" role="alert" aria-live="polite"></div>
+    <div id="notification" role="alert"><div class="n-icon"><svg class="i"><use href="#i-alert"/></svg></div><div><div class="n-title" id="noticeTitle"></div><div class="n-msg" id="noticeMessage"></div><a class="n-link" href="/register">Daftar akun</a></div></div>
+  </form>
+  <p class="signup">Belum punya akun? <a href="/register">Daftar</a></p></section>
 </main>
-
-<div class="foot"><a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>sixthgrade.hq@gmail.com</a></div>
-
+<div class="foot"><a href="mailto:sixthgrade.hq@gmail.com"><svg class="i"><use href="#i-mail"/></svg>sixthgrade.hq@gmail.com</a><div class="credit">Created by <a href="https://dynoticcollective.com" target="_blank" rel="noopener"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="" class="cl" width="auto" height="18"><b>Dynotic Collective</b></a></div></div>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-
 <script>
-/* ================= PENGATURAN SITUS ================= */
-const SITE     = "sixthgrade";   // kunci izin di users/{uid}/access
-const HOME_URL = "/home";        // halaman setelah login berhasil
-const WAIT_URL = "/menunggu";    // halaman untuk akun yang belum diaktifkan admin
-
+const SITE_KEY = "sixthgrade";
 if(!firebase.apps.length){
   firebase.initializeApp({
     apiKey: "AIzaSyBRSkmZXbTPNupefSmjXvlKLDNsaeQ2zag",
@@ -208,183 +241,176 @@ if(!firebase.apps.length){
     databaseURL: "https://dynopay-2513c-default-rtdb.asia-southeast1.firebasedatabase.app"
   });
 }
-
-const auth = firebase.auth();
-const db = firebase.database();
+const auth = firebase.auth(), db = firebase.database();
 const $ = id => document.getElementById(id);
-const emailInput = $("email"), passInput = $("password");
-
-let loginInProgress = false;
-let checkingSession = false;
-
-/* ---------- UI ---------- */
-function clearMessages(){
-  ["f-email","f-pass"].forEach(id => {
-    $(id).classList.remove("bad");
-    $(id).querySelector(".input").classList.remove("invalid");
-  });
-  $("emailWrap").classList.remove("invalid");
-  $("passWrap").classList.remove("invalid");
-  $("error").textContent = "";
-  $("notification").classList.remove("show");
+const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine = window.matchMedia("(pointer:fine)").matches;
+let busy = false;
+const FIELDS = ["email","password"];
+function setBad(id,m){ const f=$("f-"+id); f.classList.add("bad"); f.querySelector(".input").classList.add("invalid"); f.querySelector(".fe").textContent=m; }
+function clearAll(){
+  FIELDS.forEach(id => { const f=$("f-"+id); f.classList.remove("bad"); f.querySelector(".input").classList.remove("invalid"); });
+  $("error").textContent=""; $("error").classList.remove("ok"); $("notification").classList.remove("show");
 }
-function showError(msg, field){
-  if(field){
-    const f = $(field === "email" ? "f-email" : "f-pass");
-    f.classList.add("bad");
-    f.querySelector(".input").classList.add("invalid");
-    f.querySelector(".fe").textContent = msg;
-  }else{
-    $("error").textContent = msg;
-  }
-}
-function showNotification(title, msg){
-  $("error").textContent = "";
-  $("noticeTitle").textContent = title;
-  $("noticeMessage").textContent = msg;
-  $("notification").classList.add("show");
-}
-function setLoading(on){
-  $("loginBtn").disabled = on;
-  $("loginBtn").classList.toggle("loading", on);
-  $("btnText").textContent = on ? "Memeriksa..." : "Masuk";
-}
-function resetButton(){
-  loginInProgress = false;
-  setLoading(false);
-}
-
-[emailInput, passInput].forEach(el => el.addEventListener("input", clearMessages));
-
+FIELDS.forEach(id => $(id).addEventListener("input", clearAll));
 $("eye").addEventListener("click", () => {
-  const show = passInput.type === "password";
-  passInput.type = show ? "text" : "password";
-  $("eye").setAttribute("aria-pressed", String(show));
-  $("eye").setAttribute("aria-label", show ? "Sembunyikan password" : "Tampilkan password");
-  $("eye").innerHTML = '<svg class="i"><use href="#' + (show ? "i-eye-off" : "i-eye") + '"/></svg>';
-  passInput.focus();
+  const p=$("password"), show=p.type==="password";
+  p.type=show?"text":"password";
+  $("eye").setAttribute("aria-pressed",String(show));
+  $("eye").setAttribute("aria-label",show?"Sembunyikan password":"Tampilkan password");
+  $("eye").innerHTML='<svg class="i"><use href="#'+(show?"i-eye-off":"i-eye")+'"/></svg>';
+  p.focus();
 });
+function setLoading(on){ $("loginBtn").disabled=on; $("loginBtn").classList.toggle("loading",on); $("btnText").textContent=on?"Memeriksa...":"Masuk"; }
+function notice(t,m){ $("error").textContent=""; $("noticeTitle").textContent=t; $("noticeMessage").textContent=m; $("notification").classList.add("show"); }
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function capsCheck(e){
-  $("caps").classList.toggle("show", !!(e.getModifierState && e.getModifierState("CapsLock")));
-}
-passInput.addEventListener("keydown", capsCheck);
-passInput.addEventListener("keyup", capsCheck);
-passInput.addEventListener("blur", () => $("caps").classList.remove("show"));
-
-/* ---------- VALIDASI AKUN ---------- */
-async function validateAccount(user){
-
-  const snapshot = await db.ref("users/" + user.uid).once("value");
-  const data = snapshot.val();
-
-  if(!data){
-    await auth.signOut();
-    showNotification("Data Akun Tidak Ditemukan", "Data akun kamu tidak ditemukan. Silakan hubungi support.");
-    return false;
-  }
-
-  // belum diaktifkan admin: arahkan ke halaman menunggu
-  if(data.status === "unverified"){
-    await auth.signOut();
-    window.location.replace(WAIT_URL);
-    return false;
-  }
-
-  if(data.status !== "active"){
-    await auth.signOut();
-    showNotification("Akun Dinonaktifkan", "Akun kamu sedang dinonaktifkan. Silakan hubungi support jika membutuhkan bantuan.");
-    return false;
-  }
-
-  // izin login per situs (diatur admin); akun lama tanpa field access hanya boleh Dynotic
-  const access = data.access || { dynotic:true, sixthgrade:false };
-  if(access[SITE] !== true){
-    await auth.signOut();
-    showNotification("Tidak Punya Akses", "Akun kamu tidak punya akses untuk masuk di situs ini. Silakan hubungi support.");
-    return false;
-  }
-
-  return true;
-}
-
-/* ---------- LOGIN ---------- */
 async function login(){
-
-  if(loginInProgress || $("loginBtn").disabled) return;
-  clearMessages();
-
-  const email = emailInput.value.trim();
-  const pass = passInput.value;
-
-  if(!email){ showError("Email wajib diisi.", "email"); emailInput.focus(); return; }
-  if(!pass){ showError("Password wajib diisi.", "pass"); passInput.focus(); return; }
-
-  loginInProgress = true;
-  setLoading(true);
-
+  if(busy) return;
+  clearAll();
+  const email=$("email").value.trim(), password=$("password").value;
+  let first=null;
+  if(!EMAIL_RE.test(email)){ setBad("email", email ? "Format email tidak valid." : "Email wajib diisi."); first="email"; }
+  if(!password){ setBad("password","Password wajib diisi."); first=first||"password"; }
+  if(first){ $("error").textContent="Periksa kembali data yang ditandai."; $(first).focus(); return; }
+  busy=true; setLoading(true);
   try{
-
-    await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
-    const credential = await auth.signInWithEmailAndPassword(email, pass);
-    const user = credential.user;
-
-    const ok = await validateAccount(user);
-    if(!ok){ resetButton(); return; }
-
-    try{ await db.ref("users/" + user.uid + "/lastLogin").set(Date.now()); }catch(e){ console.error(e); }
-
-    $("loader").classList.add("active");
-    $("card").style.opacity = "0";
-    setTimeout(() => { window.location.replace(HOME_URL); }, 600);
-
-  }catch(error){
-
-    switch(error.code){
-      case "auth/user-not-found":
-        showError("Email tidak ditemukan.", "email"); break;
-      case "auth/wrong-password":
-        showError("Password yang kamu masukkan salah.", "pass"); break;
-      case "auth/invalid-email":
-        showError("Format email tidak valid.", "email"); break;
-      case "auth/invalid-credential":
-        showError("Email atau password salah.");
-        $("emailWrap").classList.add("invalid");
-        $("passWrap").classList.add("invalid");
-        break;
-      case "auth/too-many-requests":
-        showError("Terlalu banyak percobaan. Silakan coba lagi nanti."); break;
-      case "auth/network-request-failed":
-        showError("Koneksi bermasalah. Periksa internet kamu lalu coba lagi."); break;
-      case "auth/user-disabled":
-        showNotification("Akun Dinonaktifkan", "Akun kamu sedang dinonaktifkan. Silakan hubungi support jika membutuhkan bantuan."); break;
-      default:
-        showError("Terjadi kesalahan. Silakan coba kembali.");
+    const cred=await auth.signInWithEmailAndPassword(email,password);
+    const snap=await db.ref("users/"+cred.user.uid).once("value");
+    const d=snap.val();
+    if(!d){ await auth.signOut(); notice("Akun tidak ditemukan","Data akunmu tidak ada. Hubungi tim Sixthgrade Labs."); busy=false; setLoading(false); return; }
+    const access=d.access||{dynotic:true,sixthgrade:false};
+    if(access[SITE_KEY]!==true){
+      await auth.signOut();
+      notice("Akun tidak terdaftar di sini","Akun ini belum punya akses ke Sixthgrade Labs. Daftar dulu lewat halaman registrasi.");
+      busy=false; setLoading(false); return;
     }
-
-    resetButton();
+    location.href = d.status==="active" ? "/home" : "/menunggu";
+  }catch(e){
+    console.error(e);
+    const c=e&&e.code;
+    if(c==="auth/invalid-credential"||c==="auth/wrong-password"||c==="auth/user-not-found") $("error").textContent="Email atau password salah.";
+    else if(c==="auth/invalid-email") setBad("email","Format email tidak valid.");
+    else if(c==="auth/user-disabled") $("error").textContent="Akun ini dinonaktifkan. Hubungi tim Sixthgrade Labs.";
+    else if(c==="auth/too-many-requests") $("error").textContent="Terlalu banyak percobaan. Coba lagi nanti.";
+    else if(c==="auth/network-request-failed") $("error").textContent="Koneksi bermasalah. Periksa internet kamu lalu coba lagi.";
+    else $("error").textContent="Gagal masuk. Silakan coba lagi.";
+    busy=false; setLoading(false);
   }
 }
-
 $("loginForm").addEventListener("submit", e => { e.preventDefault(); login(); });
 
-/* ---------- SESI YANG SUDAH ADA ---------- */
-auth.onAuthStateChanged(async user => {
-
-  if(!user || loginInProgress || checkingSession) return;
-  checkingSession = true;
-
+$("forgot").addEventListener("click", async () => {
+  clearAll();
+  const email=$("email").value.trim();
+  if(!EMAIL_RE.test(email)){ setBad("email","Isi email yang valid dulu."); $("email").focus(); return; }
   try{
-    const ok = await validateAccount(user);
-    if(ok) window.location.replace(HOME_URL);
-  }catch(error){
-    console.error("Session validation error:", error);
-    try{ await auth.signOut(); }catch(e){}
-  }finally{
-    checkingSession = false;
+    await auth.sendPasswordResetEmail(email);
+    $("error").classList.add("ok");
+    $("error").textContent="Link reset password sudah dikirim ke emailmu.";
+  }catch(e){
+    console.error(e);
+    $("error").textContent = e&&e.code==="auth/too-many-requests" ? "Terlalu banyak percobaan. Coba lagi nanti." : "Gagal mengirim link reset. Coba lagi.";
   }
 });
-</script>
 
+/* ================= ANIMASI ================= */
+
+/* preloader */
+(function(){
+  const pre = $("pre");
+  let seen = false;
+  try{ seen = sessionStorage.getItem("sg-pre") === "1"; }catch(e){}
+  function end(){
+    document.body.classList.remove("ld");
+    pre.classList.add("out");
+    setTimeout(() => { pre.style.display = "none"; }, 1100);
+    try{ sessionStorage.setItem("sg-pre", "1"); }catch(e){}
+  }
+  if(seen || still){ pre.style.display = "none"; document.body.classList.remove("ld"); }
+  else setTimeout(end, 1500);
+})();
+
+/* spotlight kartu mengikuti pointer */
+document.querySelectorAll(".spot").forEach(el => {
+  el.addEventListener("pointermove", e => {
+    const r = el.getBoundingClientRect();
+    el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    el.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+/* tombol magnetik + kartu miring halus */
+if(fine && !still){
+  document.querySelectorAll("[data-mag]").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      const r = b.getBoundingClientRect();
+      b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .08) + "px," + ((e.clientY - r.top - r.height / 2) * .22) + "px)";
+    });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
+  const card = $("card");
+  card.addEventListener("pointermove", e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+    card.style.transform = "perspective(1000px) rotateY(" + (x * 4) + "deg) rotateX(" + (-y * 4) + "deg)";
+  });
+  card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+
+  /* kursor cincin */
+  const cur = $("cur");
+  let cx = 0, cy = 0, tx = 0, ty = 0, raf = false;
+  function loop(){
+    cx += (tx - cx) * .2; cy += (ty - cy) * .2;
+    cur.style.transform = "translate(" + cx + "px," + cy + "px)";
+    if(Math.abs(tx - cx) + Math.abs(ty - cy) > .5) requestAnimationFrame(loop); else raf = false;
+  }
+  window.addEventListener("pointermove", e => {
+    tx = e.clientX; ty = e.clientY;
+    cur.classList.add("act");
+    cur.classList.toggle("big", !!e.target.closest("a,button"));
+    if(!raf){ raf = true; requestAnimationFrame(loop); }
+  }, { passive:true });
+  document.addEventListener("pointerleave", () => cur.classList.remove("act"));
+}
+
+/* gelombang + partikel di latar */
+(function(){
+  const cv = $("waves"), g = cv.getContext("2d");
+  let W = 0, H = 0, t = 0, mx = .5, my = .5, mpx = -999, mpy = -999, skip = false, run = true;
+  const P = [];
+  for(let i = 0; i < 30; i++) P.push({ x:Math.random(), y:Math.random(), v:.00012 + Math.random() * .0003, s:.6 + Math.random() * 1.8, p:Math.random() * 6 });
+  function size(){ const d = 1.25; W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0); }
+  function draw(){
+    skip = !skip;
+    if(skip && run && !still){ requestAnimationFrame(draw); return; }
+    g.clearRect(0, 0, W, H);
+    P.forEach(q => {
+      q.y -= q.v; if(q.y < -.02){ q.y = 1.02; q.x = Math.random(); }
+      const x = q.x * W, y = q.y * H, a = Math.max(.06, .3 + .3 * Math.sin(t * 2 + q.p));
+      g.fillStyle = "rgba(255,255,255," + a + ")"; g.beginPath(); g.arc(x, y, q.s, 0, 6.283); g.fill();
+      const dx = x - mpx, dy = y - mpy;
+      if(dx * dx + dy * dy < 18000){ g.strokeStyle = "rgba(240,171,252,.38)"; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y); g.lineTo(mpx, mpy); g.stroke(); }
+    });
+    for(let k = 0; k < 4; k++){
+      g.beginPath();
+      const amp = 16 + k * 8 + (1 - my) * 26, base = H * (.7 + k * .035);
+      for(let x = 0; x <= W; x += 10){
+        const y = base + Math.sin(x * .006 + t * (.8 + k * .16) + k) * amp + Math.sin(x * .014 - t * .9 + mx * 6) * amp * .45;
+        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      }
+      const gr = g.createLinearGradient(0, 0, W, 0);
+      gr.addColorStop(0, "rgba(167,139,250,0)"); gr.addColorStop(.5, "rgba(240,171,252," + (.5 - k * .07) + ")"); gr.addColorStop(1, "rgba(129,140,248,0)");
+      g.strokeStyle = gr; g.lineWidth = 1.6; g.stroke();
+    }
+    t += .024;
+    if(run && !still) requestAnimationFrame(draw);
+  }
+  size(); draw();
+  addEventListener("resize", () => { size(); if(still) draw(); });
+  addEventListener("pointermove", e => { mx = e.clientX / W; my = e.clientY / H; mpx = e.clientX; mpy = e.clientY; }, { passive:true });
+  document.addEventListener("visibilitychange", () => { const v = !document.hidden; if(v && !run && !still){ run = true; draw(); } run = v; });
+})();
+</script>
 </body>
 </html>
