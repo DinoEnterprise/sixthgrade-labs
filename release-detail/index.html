@@ -209,6 +209,48 @@ body.chk main{visibility:hidden}
   .pop{top:calc(78px + env(safe-area-inset-top,0px));right:14px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.credit{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0 6px;font-size:12px;color:var(--muted)}
+.credit a{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
+.credit a:hover b{text-decoration:underline}
+.credit .cl{height:18px;width:auto;max-width:120px;object-fit:contain}
+
+/* ===== tata letak baru ===== */
+.hero{padding-bottom:clamp(64px,9vw,120px)}
+.hb2{display:flex;flex-direction:column;align-items:flex-start;gap:10px;max-width:780px;animation:up .8s var(--ease) both}
+.dgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;align-items:start}
+.dside{position:sticky;top:96px;margin-top:-84px}
+.dside .cover{width:100%;border-radius:32px;box-shadow:0 30px 70px rgba(28,10,64,.4)}
+.dside .h-acts{flex-direction:column;margin-top:16px}
+.dside .btn{width:100%}
+.dside .b-white{background:var(--ink);color:#fff;box-shadow:none}
+.dside .b-glass{background:#fff;color:var(--ink);border:1.5px solid var(--line)}
+.dside .b-glass:not(:disabled):hover{background:var(--tint)}
+.steps2{display:flex;padding:20px 12px 16px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:0 14px 36px rgba(91,33,182,.07)}
+.steps2.rej{justify-content:center;color:#e11d48;font-weight:700;font-size:15px;padding:18px}
+.st{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;position:relative;font-size:12px;font-weight:600;color:#a79fc0;text-align:center}
+.st i{width:16px;height:16px;border-radius:50%;background:#e5dcf8;border:3px solid #fff;box-shadow:0 0 0 1.5px #e5dcf8;z-index:1}
+.st::before{content:"";position:absolute;top:7px;left:-50%;width:100%;height:3px;background:#e5dcf8}
+.st:first-child::before{display:none}
+.st.done::before,.st.now::before{background:var(--violet)}
+.st.done i{background:var(--violet);box-shadow:0 0 0 1.5px var(--violet)}
+.st.now i{background:#fff;box-shadow:0 0 0 3px var(--violet)}
+.st.done,.st.now{color:var(--ink)}
+.dmain .note{margin-top:14px}
+.tabs{display:inline-flex;max-width:100%;padding:5px;gap:2px;background:var(--tint);border-radius:999px}
+.tab{height:42px;border:0;background:none;border-radius:999px}
+.tab:hover{border-color:transparent}
+.tab.active{background:#fff;color:var(--ink);border-color:transparent;box-shadow:0 6px 16px rgba(91,33,182,.15)}
+.platgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:14px}
+.platgrid .plat{padding:12px!important;border:1px solid var(--line)!important;border-radius:22px;background:#fff}
+.platgrid .empty{grid-column:1/-1}
+@media(max-width:860px){
+  .dgrid{grid-template-columns:1fr}
+  .dside{position:static;margin-top:-76px;max-width:300px}
+  .dside .h-acts{flex-direction:row;flex-wrap:wrap}
+  .dside .btn{width:auto;flex:1 1 130px}
+}
+
 </style>
 </head>
 <body class="chk">
@@ -309,6 +351,7 @@ body.chk main{visibility:hidden}
       <span>&copy; <span id="yr">2026</span> Sixthgrade Labs</span>
       <a href="mailto:sixthgrade.hq@gmail.com">sixthgrade.hq@gmail.com</a>
     </footer>
+<div class="credit">Created by <a href="https://dynoticcollective.com" target="_blank" rel="noopener"><img src="https://dynoticcollective.com/assets/dynotic-distribution.png" alt="" class="cl" height="18"><b>Dynotic Collective</b></a></div>
   </div>
 </main>
 
@@ -530,7 +573,7 @@ function panelHtml(d, status, smart){
       plat += '<div class="plat"><span class="pi" style="--bg:' + PLATFORMS[p] + '">' + esc(p.charAt(0)) + '</span><b>' + esc(p) + '</b><span class="tag" style="--c:' + color + '">' + esc(PLAT_LABEL[key] || String(s).toUpperCase()) + '</span></div>';
     });
   }
-  return '<section class="card"><h2>Toko &amp; Layanan</h2><div style="margin-top:14px">' +
+  return '<section class="card"><h2>Toko &amp; Layanan</h2><div class="platgrid">' +
     (plat || emptyBox("i-store", "Platform belum tersedia", "Status per platform muncul setelah rilisan disetujui.")) + '</div></section>';
 }
 
@@ -548,11 +591,15 @@ function render(d){
   acts += '<button class="btn b-glass" type="button" id="takedownBtn"' + (canTakedown ? '' : ' disabled title="Takedown tersedia setelah rilisan tayang"') + '><svg class="i"><use href="#i-down"/></svg>Takedown</button>';
 
   $("heroBox").innerHTML =
-    '<div class="hero-row"><div class="cover"><img alt="Cover ' + esc(d.title || "") + '" id="coverImg"></div>' +
-    '<div class="hb"><span class="pill ' + (status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
+    '<div class="hb2"><span class="pill ' + (status === "process" ? "process" : "") + '" style="--c:' + st.color + '">' + esc(st.label) + '</span>' +
     '<h1 class="h-title">' + esc(d.title || "-") + (d.version ? ' <small>(' + esc(d.version) + ')</small>' : '') + '</h1>' +
-    '<div class="h-artist"><b>' + esc(d.artist || "-") + '</b>' + feat + '</div>' + artistLinksHtml(d) +
-    '<div class="h-acts">' + acts + '</div></div></div>';
+    '<div class="h-artist"><b>' + esc(d.artist || "-") + '</b>' + feat + '</div>' + artistLinksHtml(d) + '</div>';
+
+  const flow = [["proposal","Diajukan"],["process","Diproses"],["schedule","Dijadwalkan"],["live","Tayang"]];
+  const idx = status === "approved" ? 2 : flow.findIndex(f => f[0] === status);
+  const stepper = status === "rejected"
+    ? '<div class="steps2 rej">Rilisan ditolak</div>'
+    : '<div class="steps2" aria-label="Tahap rilisan">' + flow.map((f, i) => '<div class="st ' + (i < idx ? 'done' : i === idx ? 'now' : '') + '"><i></i><span>' + f[1] + '</span></div>').join("") + '</div>';
 
   const composer = toArr(d.composer), lyricist = toArr(d.lyricist), legacy = toArr(d.fullname);
   const composerTxt = composer.length ? composer.join(", ") : (!lyricist.length ? legacy.join(", ") : "");
@@ -598,6 +645,7 @@ function render(d){
   ].filter(Boolean);
 
   $("view").innerHTML =
+    '<div class="dgrid"><aside class="dside"><div class="cover"><img alt="Cover ' + esc(d.title || "") + '" id="coverImg"></div><div class="h-acts">' + acts + '</div></aside><div class="dmain">' + stepper +
     (st.note ? '<div class="note"><svg class="i"><use href="#i-info"/></svg><span>' + esc(st.note) + '</span></div>' : '') +
     '<section class="card"><div class="card-head"><h2>Informasi rilisan</h2>' +
       (hasMore ? '<button class="more' + (showMore ? ' open' : '') + '" type="button" id="moreBtn"><span>' + (showMore ? 'Sembunyikan' : 'Lihat lengkap') + '</span><svg class="i"><use href="#i-chev"/></svg></button>' : '') + '</div>' +
@@ -606,7 +654,7 @@ function render(d){
     '</section>' +
     '<nav class="tabs" role="tablist" aria-label="Menu rilisan">' +
       TABS.map(t => '<button class="tab' + (t.id === activeTab ? ' active' : '') + '" type="button" role="tab" aria-selected="' + (t.id === activeTab) + '" data-tab="' + t.id + '"><svg class="i"><use href="#' + t.icon + '"/></svg>' + esc(t.label) + '</button>').join("") +
-    '</nav><div class="panel" id="panel">' + panelHtml(d, status, smart) + '</div>';
+    '</nav><div class="panel" id="panel">' + panelHtml(d, status, smart) + '</div></div></div>';
 
   const img = $("coverImg");
   img.addEventListener("load", () => img.classList.add("loaded"));
